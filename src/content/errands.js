@@ -1,5 +1,6 @@
 /* Reasons to leave the house. The words for each one are in words/en.js and words/pt.js, under `goals` and `world`.
-   opens: the clock at the start, in minutes. length: of the street in meters, if not the usual. blocks: the only blocks on this street, or all of them but the freeloaders and the gossips.
+   opens: the clock at the start, in minutes. length: of the street in meters, if not the usual. blocks: the only blocks on this street, or all of them but the freeloaders, the gossips and the old ladies.
+   patience, idle, time: how much you start with, how much of it goes every second, and how many seconds there are, if not as in rules/tune.js.
    always: blocks that are on every street, somewhere.
    noParking: nobody parks here, so there is nothing to crown, call about or move, and those buttons are gone. door: what stands at the door itself (x). building: what waits at the end. */
 export const ERRANDS = {
@@ -46,11 +47,15 @@ export const ERRANDS = {
   },
   /* Instituto Horizonte, a school that does not exist: the calm, modern end of a street full of gossip. The first class is at nine */
   school: {
-    opens: 8 * 60 + 57,
-    length: 150,
+    opens: 8 * 60 + 58,
+    length: 185,
+    /* less patience and less time than usual: this is not a street for beginners */
+    patience: 60,
+    idle: 0.55,
+    time: 120,
     noParking: true,
-    always: ['gossips', 'asker', 'asker', 'ladder', 'salt', 'cat'],
-    blocks: ['gossips', 'asker', 'ladder', 'salt', 'cat', 'posts', 'doors', 'pinch', 'flowers'],
+    always: ['gossips', 'gossips', 'window', 'window', 'asker', 'asker', 'ladder', 'salt', 'cat'],
+    blocks: ['gossips', 'window', 'asker', 'ladder', 'salt', 'cat', 'posts', 'doors', 'pinch', 'flowers'],
     building(kit, m, s, x, w) {
       const { T, scene, words, house, shop, plate } = kit;
       house(m, x, w - 0.1, 6.8, '#efece2', { trim: '#8b8d90', plinth: '#8b8d90', corners: '#8b8d90', lintels: 1, shop: 1, z: -2.8 });

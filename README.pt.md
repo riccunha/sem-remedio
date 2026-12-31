@@ -10,7 +10,7 @@ Um jogo satírico para o navegador. Vais a pé da Câmara ao Instituto Horizonte
 
 ## De que trata
 
-Chegar à aula é a parte fácil de explicar. O resto é o difícil que é aprender coisas novas, ou ser diferente, onde toda a gente tem uma opinião sobre isso. A piada é com os hábitos, nunca com uma pessoa.
+Chegar à aula é a parte fácil de explicar. O resto é o difícil que é aprender coisas novas, ou ser diferente, onde toda a gente tem uma opinião sobre isso. Não há moral no fim. A piada é com os hábitos, nunca com uma pessoa.
 
 ## O nome
 
@@ -48,22 +48,28 @@ Se te apanharem, há duas respostas. «Pois é, pois é» resulta sempre, e cust
 
 ![Três vizinhas param uma mulher com um cão: «Sempre se fez assim.» Dois botões: «Pois é, pois é» e «E a senhora?»](docs/images/gossips.png)
 
-## Ideias
+## A velhota à janela
 
-Há livros e lâmpadas pela rua. Cada ideia que apanhas fica acesa por cima da tua cabeça, dá-te paciência e devolve um pouco de cor à rua. Quando as vizinhas ficam com a última palavra, apaga-se uma. Quando ficas tu, volta a acender-se. No fim, valem mais do que chegar cedo.
+Ouve-te chegar, grita «Água vai!» e despeja um balde. Chega-te ao lancil. Ela só estava a regar os gerânios.
 
-Em cada rua há também uma pessoa que só diz: «Vai lá. Depois conta-me como foi.»
+![Uma velhota despeja um balde sobre uma mulher com um cão: «É para arrefecer essas ideias.»](docs/images/window.png)
 
-![Ao fundo da rua, luzes pequenas sobem por cima dos telhados, com socalcos no horizonte](docs/images/horizon.png)
+## O que há no passeio
+
+- **Três ideias,** lâmpadas ou livros. Cada uma fica acesa por cima da tua cabeça. Quando as vizinhas ficam com a última palavra, apaga-se uma.
+- **Raridades que dão paciência:** uma fatia de bôla, um frasco de silêncio, um elogio sem «mas», a rede toda no telemóvel e um papel com os carimbos todos.
+- **Coisas que levam um golpe por ti:** fones contra as vizinhas, arruda contra o azar, um telemóvel desligado contra os aproveitadores e um guarda-chuva contra os baldes.
+
+As melhores costumam estar debaixo de escadas e de janelas.
 
 ## Em que ponto está
 
 É um fork do [Marginal](https://github.com/hugoguh/marginal), um jogo sobre os carros estacionados nos passeios dos Açores. Os carros estacionados, os sinais da câmara, as coroas e os poderes das personagens ficaram por lá.
 
-- **Feito:** as superstições, os aproveitadores, as coscuvilheiras, as ideias, o final, a cidade, os cartazes, o caminho até ao Instituto Horizonte e o nome.
+- **Feito:** as superstições, os aproveitadores, as coscuvilheiras, as velhotas, as ideias, a cidade, os cartazes, o caminho até ao Instituto Horizonte e o nome.
 - **Ainda do Marginal:** as personagens, o trânsito na estrada e as casas que ocupam o passeio todo, onde se entra por uma porta e se sai pela outra.
 - **No código, mas fora desta rua:** tudo o que tem a ver com carros estacionados. O destino `bakery` ainda o usa, tal como os testes.
-- **A seguir:** afinar a dificuldade, e mais Lamego.
+- **A seguir:** mais Lamego, e afinar a dificuldade com quem nunca jogou.
 
 ## Experimentar no computador
 

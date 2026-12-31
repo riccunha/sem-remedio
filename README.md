@@ -10,7 +10,7 @@ A satirical browser game. You are walking from the town hall to class, and class
 
 ## What it is about
 
-Getting to class is the easy part to explain. The rest is how hard it is to learn something new, or to be different, where everybody has an opinion about it. The joke is on the habits, never on a person.
+Getting to class is the easy part to explain. The rest is how hard it is to learn something new, or to be different, where everybody has an opinion about it. There is no moral at the end. The joke is on the habits, never on a person.
 
 ## The name
 
@@ -48,22 +48,28 @@ If they catch you, there are two answers. "I know, I know" always works, and cos
 
 ![Three neighbors stop a woman with a dog: "It has always been done like this." Two buttons: "I know, I know" and "And you?"](docs/images/gossips.png)
 
-## Ideas
+## The old lady at the window
 
-Books and lamps lie along the street. Each one you pick up stays lit above your head, gives you patience, and brings back a little of the color of the street. When the neighbors have the last word, one goes out. When you do, it is lit again. At the end they count for more than being early.
+She hears you coming, shouts "Look out below!" and empties a bucket. Keep to the curb. She was only watering the geraniums.
 
-There is also one person on every street who only says: "Go on. Tell me about it afterwards."
+![An old lady empties a bucket on a woman with a dog: "That will cool down those ideas."](docs/images/window.png)
 
-![At the end of the street, small lights rise over the roofs, toward hills in terraces](docs/images/horizon.png)
+## What lies on the sidewalk
+
+- **Three ideas,** lamps or books. Each one stays lit above your head. When the neighbors have the last word, one goes out.
+- **Rarities that give you patience:** a slice of bôla, a jar of silence, a compliment without a "but", full signal, and a paper with every stamp on it.
+- **Things that take one blow for you:** headphones against the neighbors, rue against bad luck, a phone that is switched off against freeloaders, and an umbrella against buckets.
+
+The best ones tend to lie under ladders and windows.
 
 ## Where it stands
 
 This is a fork of [Marginal](https://github.com/hugoguh/marginal), a game about cars parked on the sidewalk in the Azores. The parked cars, the council signs, the crowns and the character powers stayed there.
 
-- **Done:** the superstitions, the freeloaders, the gossips, the ideas, the ending, the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
+- **Done:** the superstitions, the freeloaders, the gossips, the old ladies, the ideas, the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
 - **Still from Marginal:** the characters, the traffic on the road, and the houses that take the whole sidewalk, where you go in one door and out the other.
 - **In the code, but not on this street:** everything about parked cars. The `bakery` errand still uses it, and so do the tests.
-- **Next:** tuning how hard it is, and more of Lamego.
+- **Next:** more of Lamego, and tuning how hard it is with people who have never played it.
 
 ## Run it
 

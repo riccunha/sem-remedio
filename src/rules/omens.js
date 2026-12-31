@@ -1,13 +1,14 @@
 /* Superstitions. None of them stops you: they cost patience, once each, if you walk into the bad luck.
    ladder: walk under it. salt: step in it. cat: it crosses in front of you, and its path is bad luck for a while.
-   The road is always safe, at least from this. Needs from the rules kit: G, S, W, say, hurt, endStreak, box. */
+   The road is always safe, at least from this. Needs from the rules kit: G, S, W, say, hurt, endStreak, box, shielded. */
 import { TUNE } from './tune.js';
 import { hit } from './space.js';
 
-export function createOmens({ G, S, W, say, hurt, endStreak, box }) {
+export function createOmens({ G, S, W, say, hurt, endStreak, box, shielded }) {
   const T = TUNE.omen;
   const badLuck = (o) => {
     o.done = true;
+    if (shielded('omen')) return;
     endStreak();
     hurt(o.k, o.id, T.hurt[o.k]);
     G.omens++;

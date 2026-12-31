@@ -47,11 +47,24 @@ export const TUNE = {
   seenOver: 1.5,
   /* superstitions. hurt: patience, once each. cat: it sets off when you are `near` meters away, plus `lead` seconds of walking.
      It takes `runs` seconds to cross the street, and its path is bad luck until `stays` seconds after it set off */
-  omen: { hurt: { ladder: 7, salt: 5, cat: 9 }, cat: { near: 0.8, lead: 1.2, runs: 3.2, stays: 4 } },
+  omen: { hurt: { ladder: 10, salt: 8, cat: 13 }, cat: { near: 0.8, lead: 1.1, runs: 3.2, stays: 4.4 } },
   /* freeloaders. sees: from how far, in meters. speed: meters a second. late: closer than this they stop turning. arm: how close they must get. wall: where they stand.
      talk: seconds you stand there listening. hurt: patience for that. drain: patience a second while you carry it.
      far: how many meters on it has to go, at least and at most. give: how close is close enough to hand it over */
-  asker: { sees: 4.2, speed: 0.9, late: 0.5, arm: 0.25, wall: -2.3, talk: 1.5, hurt: 3, drain: 1, thanks: 5, dodged: 3, far: [12, 26], give: 0.5 },
+  asker: {
+    sees: 4.2,
+    speed: 1.15,
+    late: 0.45,
+    arm: 0.25,
+    wall: -2.3,
+    talk: 1.5,
+    hurt: 5,
+    drain: 1.6,
+    thanks: 4,
+    dodged: 2,
+    far: [12, 26],
+    give: 0.5,
+  },
   /* gossips. sees: they start this many meters before you arrive. watch, whisper: seconds of each, in turns.
      warn: the last seconds of whispering, when they are about to look up. half: how far their circle goes each way.
      unseen: patience back for slipping through. questions: how many remarks, and `each`: seconds to answer one.
@@ -60,24 +73,26 @@ export const TUNE = {
      `more`, and is this `wide`, or this wide with steady hands */
   gossip: {
     sees: 9,
-    watch: 2.8,
-    whisper: 3.4,
-    warn: 0.8,
+    watch: 3.2,
+    whisper: 3.2,
+    warn: 0.6,
     half: 0.9,
-    unseen: 4,
+    unseen: 3,
     questions: 2,
-    each: 3.6,
-    nod: 3,
-    silent: 4,
-    rude: 6,
-    comeback: 6,
-    moment: { from: 0.42, more: 0.28, wide: 0.2, steady: 0.3 },
+    each: 3.2,
+    nod: 6,
+    silent: 8,
+    rude: 11,
+    comeback: 5,
+    moment: { from: 0.42, more: 0.28, wide: 0.16, steady: 0.3 },
   },
-  /* ideas. found, cheer: patience for picking one up, and for a kind word. near: how close the kind word is said, in meters.
-     many: at least this many on every street, `apart` meters from each other */
-  ideas: { found: 8, cheer: 12, near: 1.2, many: 6, apart: 9 },
+  /* an old lady with a bucket. lead: she hears you this many seconds of walking away. warn: seconds before the water comes.
+     pours: for how long. half, reach: how far it gets, along the street and out from the wall */
+  window: { lead: 1.4, warn: 0.75, pours: 2.4, half: 0.8, reach: -1.3, hurt: 9 },
+  /* what lies on the way to school: `ideas` of them are ideas, and so many of each other sort */
+  things: { ideas: 3, bolas: 2, treats: 2, shields: 2, apart: 9 },
   /* the first obstacle of each kind costs this much of its price: you had no way to know */
-  firstTime: 0.5,
+  firstTime: 0.7,
   /* a hit this soon after a driver could not see you, in seconds, is put down to the parked car */
   lateSight: 1,
   /* good things in a row, each within so many seconds of the last one, score more and more */

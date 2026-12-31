@@ -13,7 +13,6 @@ export function createSpace({ G, S, W }) {
     for (const c of S.signs) if (c.state === 'solid') b.push({ x: c.x, z: c.z, hx: c.hx, hz: c.hz, ref: c, k: 'sign' });
     /* whoever waits for a delivery stands against the wall */
     for (const a of S.askers) b.push({ x: a.to, z: TUNE.asker.wall, hx: 0.2, hz: 0.16, ref: a, k: 'person' });
-    if (S.friend) b.push({ x: S.friend.x, z: TUNE.asker.wall, hx: 0.2, hz: 0.16, ref: S.friend, k: 'person' });
     for (const g of S.gossips) for (const w of GOSSIPS) b.push({ x: g.x + w.dx, z: w.z, hx: 0.18, hz: 0.14, ref: g, k: 'person' });
     for (const c of S.posts) b.push({ x: c.x, z: c.z, hx: c.hx, hz: c.hz, ref: c, k: 'post' });
     for (const d of S.doors)

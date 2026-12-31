@@ -57,9 +57,16 @@ export const createLines = ({ words, me, tell, recite, shout, first, onCliff, no
   curb: () => first('curb', 3) && tell(words().curb[0]),
   cat: () => first('cat', 2) && shout(words().cat[0]),
   omen: (e) => shout(any(words().omen[e.k])),
-  idea: (e) => first(e.what, 2) && tell(any(words().idea[e.what])),
+  thing(e) {
+    /* each line once: the second bôla is only a bôla */
+    const own = [words().found[e.what]].flat(),
+      line = own.find((_, i) => first(e.what + i));
+    if (line) tell(line);
+  },
+  shield: (e) => shout(words().used[e.what]),
+  window: () => first('window') && shout(words().window[0]),
+  splash: () => shout(any(words().splash)),
   dim: (e) => tell(words().dim[e.left ? 0 : 1]),
-  cheer: () => shout(any(words().cheer)),
   gossips: () => first('gossips') && shout(words().gossips[0]),
   question: (e) => shout(words().question[e.n % words().question.length]),
   comeback: (e) => shout(words().comeback[e.n % words().comeback.length]),

@@ -37,8 +37,8 @@ test('everybody can slip through while they whisper, even with a demijohn', () =
           ahead = g.x - T.half - G.x - G.W.ox - G.W.hx,
           u = g.since === undefined ? 0 : (G.t - g.since) % (T.watch + T.whisper);
         /* wait in front of them, and go within half a second after they start */
-        const go = g.done || ahead < -0.05 || ahead > 1 || (u > T.watch + 0.35 && u < T.watch + 0.5) || (g.going && ahead > -0.05);
-        if (ahead < 1 && u > T.watch + 0.35 && u < T.watch + 0.5) g.going = true;
+        const go = g.done || ahead < -0.05 || ahead > 0.75 || (u > T.watch + 0.35 && u < T.watch + 0.5) || (g.going && ahead > -0.05);
+        if (ahead < 0.75 && u > T.watch + 0.35 && u < T.watch + 0.5) g.going = true;
         G.step(go ? { x: 1, z: Math.max(-1, Math.min(1, (-1.3 - G.z) * 4)) } : null, 1 / 60);
         events.push(...G.take());
       }
@@ -133,7 +133,7 @@ test('the first group on a street costs half', () => {
   const G = caught({}, false),
     before = G.patience;
   G.answer('back');
-  assert.equal(before - G.patience, T.rude * TUNE.firstTime);
+  assert.ok(Math.abs(before - G.patience - T.rude * TUNE.firstTime) < 1e-6);
 });
 
 test('without a clock they wait, and any moment is right', () => {

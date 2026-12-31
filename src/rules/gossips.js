@@ -4,10 +4,10 @@
    There are two answers to a remark. "I know, I know" always works: it is quick, and costs a little patience. "And you?"
    only works at the right moment, and then they have nothing more to say. At the wrong one, you are the rude one.
    If they have the last word, one of your ideas goes out.
-   Needs from the rules kit: G, S, say, feel, hurt, soothe, streak, endStreak, box, dim, relight. */
+   Needs from the rules kit: G, S, say, feel, hurt, soothe, streak, endStreak, box, dim, relight, shielded. */
 import { TUNE } from './tune.js';
 
-export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box, dim, relight }) {
+export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box, dim, relight, shielded }) {
   const T = TUNE.gossip;
   const remark = (c) => {
     /* another one each time, and not the same first one on every street */
@@ -96,6 +96,8 @@ export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box,
       const among = !G.onRoad && Math.abs(me.x - g.x) < g.hx + me.hx;
       if (among && mood === 'watch') {
         g.done = true;
+        /* you cannot hear them */
+        if (shielded('gossip')) continue;
         G.vx = G.vz = 0;
         G.lock = Math.max(G.lock, 0.1);
         G.chat = { id: g.id, left: T.questions };

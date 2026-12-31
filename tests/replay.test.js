@@ -7,18 +7,18 @@ import { fingerprint } from './walks.js';
 import { CHARACTERS } from '../src/content/characters/index.js';
 
 const RECORDED = {
-  child: 'e8073e79a2ba',
-  chair: 'f8838282229c',
-  pregnant: '1f4fe25f0090',
-  elder: '5cdd5d67a93c',
-  parent: 'f3c360b810d8',
-  walker: '3c8d8ece0d48',
-  judge: '336c251aafe5',
-  pilar: '1d085012017b',
-  surfer: 'a142262822fc',
-  bike: 'dc26ba8a4239',
-  family: '7dce45c2f90b',
-  santa: '8bbee0333e5b',
+  child: 'd06a93c192fb',
+  chair: '98fb5a17ec95',
+  pregnant: '6e249bd48b92',
+  elder: 'f0e68b126a73',
+  parent: 'd1f0d19ed410',
+  walker: 'c68cd13c1883',
+  judge: 'bddb59ef7f18',
+  pilar: 'bdc0ee7fc723',
+  surfer: '87e114deb570',
+  bike: '8ce6daed2dda',
+  family: 'a7e9a55cc0e0',
+  santa: 'c0da49f4b77c',
 };
 
 test('recorded walks still go exactly the same way', () => {
