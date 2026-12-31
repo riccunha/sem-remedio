@@ -167,14 +167,14 @@ export const BLOCKS = {
     b.ramp(a + 2.6);
     b.ramp(a + 9.8);
   },
-  /* an old lady at a window, with a bucket. What lies under it is worth thinking twice about */
+  /* an old lady at a window sill. Right under it she sees nothing, and what lies out in the open is worth thinking twice about */
   window(b) {
     const a = b.x;
     b.seg('house', 9);
     b.window(a + 4.5);
     b.ramp(a + 1);
     b.ramp(a + 8);
-    if (b.r() < 0.6) b.pastry(a + 4.5, -2);
+    if (b.r() < 0.6) b.pastry(a + 4.5, -0.8);
   },
   /* three neighbors talking. There is a way between them, for whoever picks the moment, and a ramp for the road */
   gossips(b) {

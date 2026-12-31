@@ -31,13 +31,14 @@ export const EVENTS = {
   dim: ['left'],
   relight: ['lit'],
   shield: ['what'],
-  /* the old lady leans out, and the water finds you */
+  /* an old lady comes to her window, and she sees you */
   window: ['id'],
-  splash: ['id'],
+  seen: ['id'],
   /* gossips: you see them, they start whispering, they catch you, each question, they let you go, or you slip through */
   gossips: ['id'],
   whisper: ['id'],
-  caught: ['id'],
+  /* known: the old lady at the window told them */
+  caught: ['id', 'known'],
   question: ['id', 'n'],
   /* your answer: you agree, you ask it back at the right moment, or at the wrong one */
   nod: ['id'],

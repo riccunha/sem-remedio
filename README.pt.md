@@ -50,17 +50,17 @@ Se te apanharem, há duas respostas. «Pois é, pois é» resulta sempre, e cust
 
 ## A velhota à janela
 
-Ouve-te chegar, grita «Água vai!» e despeja um balde. Chega-te ao lancil. Ela só estava a regar os gerânios.
+Tem uma almofada no parapeito e nada para fazer, a não ser ver quem passa. Vê a rua toda, menos o que está mesmo debaixo da janela: encosta-te à parede. Se te vir, as próximas vizinhas já sabem. Mas ela não está à janela. Está a arejar a casa.
 
-![Uma velhota despeja um balde sobre uma mulher com um cão: «É para arrefecer essas ideias.»](docs/images/window.png)
+![À esquerda, uma velhota no parapeito vê uma mulher com um cão. À direita, uma juíza esconde-se agachada debaixo da janela](docs/images/window.png)
 
 ## O que há no passeio
 
 - **Três ideias,** lâmpadas ou livros. Cada uma fica acesa por cima da tua cabeça. Quando as vizinhas ficam com a última palavra, apaga-se uma.
 - **Raridades que dão paciência:** uma fatia de bôla, um frasco de silêncio, um elogio sem «mas», a rede toda no telemóvel e um papel com os carimbos todos.
-- **Coisas que levam um golpe por ti:** fones contra as vizinhas, arruda contra o azar, um telemóvel desligado contra os aproveitadores e um guarda-chuva contra os baldes.
+- **Coisas que levam um golpe por ti:** fones contra as vizinhas, arruda contra o azar, um telemóvel desligado contra os aproveitadores e óculos escuros contra as janelas.
 
-As melhores costumam estar debaixo de escadas e de janelas.
+As melhores costumam estar debaixo de escadas, e bem à vista de uma janela.
 
 ## Em que ponto está
 

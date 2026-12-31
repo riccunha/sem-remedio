@@ -100,9 +100,10 @@ export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box,
         if (shielded('gossip')) continue;
         G.vx = G.vz = 0;
         G.lock = Math.max(G.lock, 0.1);
-        G.chat = { id: g.id, left: T.questions };
+        G.chat = { id: g.id, left: T.questions + (G.known ? T.told : 0) };
         endStreak();
-        say('caught', { id: g.id });
+        say('caught', { id: g.id, known: G.known });
+        G.known = false;
         remark(G.chat);
       } else if (among) g.near = true;
       else if (g.near && me.x > g.x) {
