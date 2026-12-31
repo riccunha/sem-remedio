@@ -4,7 +4,7 @@
    a missing sw.js leaves the old one, and its copies, on their devices. */
 const ON = true;
 /* only our own caches are ever removed: an address can be shared with other pages. Change the number to start afresh */
-const CACHE = 'marginal-1';
+const CACHE = 'sem-remedio-1';
 /* how long to wait for the network when there is a saved copy */
 const PATIENCE = 4000;
 /* everything the game needs; tests/content.test.js keeps the list complete */
@@ -48,8 +48,8 @@ const FILES = [
   'src/content/characters/santa.js',
   'src/content/characters/surfer.js',
   'src/content/characters/walker.js',
-  'src/content/cities/vila-barbara/index.js',
-  'src/content/cities/vila-barbara/words.js',
+  'src/content/cities/lamego/index.js',
+  'src/content/cities/lamego/words.js',
   'src/content/city.js',
   'src/content/errands.js',
   'src/content/looks.js',
@@ -109,7 +109,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
-      for (const name of await caches.keys()) if (name.startsWith('marginal-') && (!ON || name !== CACHE)) await caches.delete(name);
+      for (const name of await caches.keys()) if (name.startsWith('sem-remedio-') && (!ON || name !== CACHE)) await caches.delete(name);
       if (ON) await self.clients.claim();
       else await self.registration.unregister();
     })(),

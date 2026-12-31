@@ -7,6 +7,6 @@ export const RELEASE = {
   version: '0.6.1',
   news: ['0.6.1', '0.6.0', '0.5.5'],
   characters: ['child', 'chair', 'pregnant', 'elder', 'parent', 'walker', 'judge', 'pilar', 'surfer', 'bike', 'family', 'santa'],
-  errands: ['bakery'],
+  errands: ['school'],
   share: false,
 };

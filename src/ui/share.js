@@ -48,7 +48,7 @@ export function createShare(view, game) {
     /* phones have a share menu; everywhere else, show the picture */
     try {
       const blob = await new Promise((done) => card.toBlob(done, 'image/png')),
-        file = new File([blob], 'marginal.png', { type: 'image/png' });
+        file = new File([blob], 'sem-remedio.png', { type: 'image/png' });
       if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], text: `${text} ${location.href.split('#')[0]}` });
         return;

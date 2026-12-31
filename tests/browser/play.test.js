@@ -432,14 +432,14 @@ test('How to play says how to add it to the home screen, unless it was opened fr
 test('the home screen box has the icon, and a symbol beside what to tap', async () => {
   const { page, context, errors } = await open({ locale: 'en-GB', size: [390, 760] });
   await page.locator('[data-t="how"]').first().click();
-  assert.equal(await page.locator('#homehow b').textContent(), 'Marginal on your phone');
+  assert.equal(await page.locator('#homehow b').textContent(), 'Sem Remédio on your phone');
   assert.equal(await page.locator('#homehow img').evaluate((i) => i.naturalWidth > 0 && i.clientWidth), 36);
   assert.equal(await page.locator('#homeios svg').count(), 2);
   assert.equal(await page.locator('#homeandroid svg').count(), 0);
   assert.ok(!(await page.locator('#homehow').textContent()).includes('{'));
   await page.keyboard.press('Escape');
   await page.locator('#bLang').click();
-  assert.equal(await page.locator('#homehow b').textContent(), 'Marginal no telemóvel');
+  assert.equal(await page.locator('#homehow b').textContent(), 'Sem Remédio no telemóvel');
   assert.equal(await page.locator('#homeios svg').count(), 2);
   assert.deepEqual(errors, []);
   await context.close();

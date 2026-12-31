@@ -6,6 +6,11 @@ export default {
       win: ['Trouxe o pão', 'A padaria estava quase a fechar. O passeio já tinha fechado.'],
       closed: ['A padaria fechou', 'Perdeu contra 140 metros. A carrinha do pão está no passeio.'],
     },
+    school: {
+      start: 'Da Câmara ao Instituto Horizonte. São 140 metros e todos sabem quem lá vem.',
+      win: ['Chegou à aula', 'Está a horas. Em Lamego já se comenta.'],
+      closed: ['A aula começou', 'Entra a meio. Viram-se todos. Amanhã já a sua tia sabe.'],
+    },
   },
   tooNarrow: 'Estreito demais para si',
   say: {

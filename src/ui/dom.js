@@ -33,14 +33,14 @@ export function press(node, action) {
 export const store = {
   get(key) {
     try {
-      return localStorage.getItem('marginal.' + key);
+      return localStorage.getItem('sem-remedio.' + key);
     } catch {
       return null;
     }
   },
   set(key, value) {
     try {
-      localStorage.setItem('marginal.' + key, value);
+      localStorage.setItem('sem-remedio.' + key, value);
     } catch {
       /* not remembered */
     }

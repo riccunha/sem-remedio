@@ -1,5 +1,6 @@
 # Credits
 
+- Sem Remédio is a fork of [Marginal](https://github.com/hugoguh/marginal) by [hugoguh](https://github.com/hugoguh), MIT License. The engine, the characters, the art and most of the jokes come from there.
 - 3D drawing: [three.js](https://threejs.org) r149, MIT License (`vendor/three-LICENSE.txt`)
 - Fonts: Barlow Semi Condensed and Archivo Black, SIL Open Font License (`assets/fonts/OFL-*.txt`)
 - Models, textures, icons, portraits and sounds are made in code for this game. There are no photographs in it.

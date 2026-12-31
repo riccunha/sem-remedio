@@ -3,7 +3,7 @@
 export default {
   play: 'Start walking',
   how: 'How to play',
-  homehead: 'Marginal on your phone',
+  homehead: 'Sem Remédio on your phone',
   homeios: 'iPhone: Share {share}, then Add to Home Screen {plus}',
   homeandroid: 'Android: menu ⋮, then Add to Home screen or Install app.',
   newTitle: "What's new",
@@ -26,6 +26,15 @@ export default {
       win: ['You got the bread', 'The bakery was about to close. The sidewalk already had.'],
       closed: ['The bakery is closed', 'You lost to 140 meters. The bread van is on the sidewalk.'],
       share: 'I crowned {n} kings of the sidewalk on the way to the bakery. My narrowest gap: {cm}.',
+    },
+    school: {
+      name: 'Get to class',
+      sub: 'Town hall to the Institute, by 9:00',
+      closes: 'Class at 9:00',
+      start: 'Town hall to class. 140 meters, and everybody knows you.',
+      win: ['You made it to class', 'You are on time. The whole town is talking about it.'],
+      closed: ['Class has started', 'You walk in late. Everybody turns. Your aunt will know by tomorrow.'],
+      share: 'I crowned {n} kings of the sidewalk on the way to class. My narrowest gap: {cm}.',
     },
   },
   back: 'Back',
@@ -75,9 +84,10 @@ export default {
     },
     /* two lines of the real poem, from 1928. Then come the cars */
     stone: ['“In the middle of the way there was a stone,\nthere was a stone in the middle of the way…”\nCarlos Drummond de Andrade'],
-    cliff: ['Sea view.'],
+    cliff: ['View of the Douro.'],
     crownkind: {
       end: ['The sidewalk ends here. He made sure of the last part.'],
+      class: ['He came to class. By car. He lives one street away.'],
       bread: ['He came for bread. By car. He lives across the street.'],
       big: ['He is parked in the space. The space is just smaller than he is.', 'Made for farms and mountains. Used for bread.'],
       legal: ['Legally parked. You crown him anyway, for the rarity.'],
@@ -246,7 +256,7 @@ export default {
       scratch: 'SCRRRT',
       bill: 'WHO PAYS FOR THIS?',
     },
-    arrive: { bakery: 'BREAD!' },
-    shopSign: { bakery: 'BAKERY' },
+    arrive: { bakery: 'BREAD!', school: 'PRESENT!' },
+    shopSign: { bakery: 'BAKERY', school: 'HORIZONTE' },
   },
 };

@@ -42,4 +42,23 @@ export const ERRANDS = {
       scene.add(l);
     },
   },
+  /* Instituto Horizonte, a school that does not exist: the calm, modern end of a street full of gossip. The first class is at nine */
+  school: {
+    opens: 8 * 60 + 57,
+    /* half on the sidewalk, right at the door: somebody else came to class */
+    door(b, x) {
+      b.car(x - 1.2, -0.55, { tilt: true, kind: 'class' });
+    },
+    building(kit, m, s, x, w) {
+      const { T, scene, words, house, shop, plate } = kit;
+      house(m, x, w - 0.1, 6.8, '#efece2', { trim: '#8b8d90', plinth: '#8b8d90', corners: '#8b8d90', lintels: 1, shop: 1, z: -2.8 });
+      shop(m, x, 6.8, '#4f6d8a', '#e8edf0', { frame: '#39444f', in: '#dfeaf0', door: '#39444f' });
+      const p = plate([words.shopSign.school], '#ffffff', '#39506b', 3, { glow: 1, pad: 2, border: '#ffffff' });
+      p.position.set(x, 3.32, -2.2);
+      scene.add(p);
+      const l = new T.PointLight('#e6f0ff', 0.45, 8, 1.6);
+      l.position.set(x, 1.9, -0.9);
+      scene.add(l);
+    },
+  },
 };

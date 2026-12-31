@@ -174,10 +174,9 @@ test('shared links and installed icons point at pictures that exist', () => {
   }
 });
 
-test('every full address of the game is the one in CNAME', () => {
-  const home = `https://${read('CNAME').trim()}/`;
-  for (const file of ['index.html', 'README.md', 'README.pt.md', '.github/workflows/site.yml'])
-    assert.ok(read(file).includes(home), `${file} should point at ${home}`);
+test('every full address of the game is this one, not the one of the original', () => {
+  const home = 'https://riccunha.github.io/sem-remedio/';
+  for (const file of ['index.html', 'README.md', 'README.pt.md']) assert.ok(read(file).includes(home), `${file} should point at ${home}`);
   for (const [, url] of read('index.html').matchAll(/property="og:(?:url|image)" content="([^"]+)"/g)) assert.ok(url.startsWith(home), url);
 });
 

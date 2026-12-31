@@ -116,7 +116,7 @@ test("switched off, it removes its own copies and nobody else's", async () => {
     const off = String(await readFile(new URL('../../sw.js', import.meta.url))).replace('const ON = true;', 'const ON = false;');
     server.changed['sw.js'] = off;
     await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
-    await until(page, async () => !(await caches.keys()).includes('marginal-1') && !(await navigator.serviceWorker.getRegistration()));
+    await until(page, async () => !(await caches.keys()).includes('sem-remedio-1') && !(await navigator.serviceWorker.getRegistration()));
     assert.deepEqual(await page.evaluate(() => caches.keys()), ['somebody-else']);
     await page.reload();
     await showing(page, 'title');

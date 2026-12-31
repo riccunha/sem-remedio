@@ -2,7 +2,7 @@
 
 Cars on sidewalks are not a local problem. Everything that makes the game look like one place is in one folder, so you can make your own.
 
-1. **Copy the folder** `src/content/cities/vila-barbara/` and give it the name of your town, for example `src/content/cities/ponte-torta/`.
+1. **Copy the folder** `src/content/cities/lamego/` and give it the name of your town, for example `src/content/cities/ponte-torta/`.
 2. **Change what is in it.** In `index.js`:
    - `name`: on the council's signs. Capitals, about 15 letters. Accents are fine.
    - `crest`: the coat of arms, one letter for each pixel, with the colors below it. 18 by 18 pixels at most.
@@ -17,7 +17,7 @@ Cars on sidewalks are not a local problem. Everything that makes the game look l
 
 ## Put it on GitHub Pages
 
-Delete the `CNAME` file, which holds the address of this game. Push your copy to GitHub, then choose *Settings → Pages → Deploy from a branch → main → / (root)*. Change the addresses in the `og:` lines near the top of `index.html`, so that shared links show your picture, and the play links at the top of the READMEs.
+Push your copy to GitHub, then choose *Settings → Pages → Deploy from a branch → main → / (root)*. Change the addresses in the `og:` lines near the top of `index.html`, so that shared links show your picture, the play links at the top of the READMEs, and the address in `tests/content.test.js`.
 
 ## What needs more than this folder
 
