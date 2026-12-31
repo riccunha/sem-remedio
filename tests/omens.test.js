@@ -69,3 +69,12 @@ test('nearly every street has a superstition, and nothing is parked on it', () =
   }
   assert.ok(without < 10, `${without} of 100 streets have none`);
 });
+
+test('the way to school has superstitions and nothing parked', () => {
+  for (let seed = 1; seed <= 100; seed++) {
+    const S = buildStreet(seed, 'school');
+    assert.deepEqual([S.cars.length, S.signs.length, S.ends.length, S.stone], [0, 0, 0, null], `street ${seed}`);
+    assert.ok(S.omens.length >= 3, `street ${seed} has ${S.omens.length}`);
+    for (const { id } of CHARACTERS) assert.ok(reachable(id, S).ok, `${id}, street ${seed}`);
+  }
+});

@@ -67,9 +67,9 @@ async function open({ size = [844, 390], locale = 'en-US', touch = false, strict
   await showing(page, 'title');
   return { page, context, errors };
 }
-/* start a walk right behind a car, with everything ready to use */
+/* start a walk right behind a car, with everything ready to use. Not on the way to school: nobody parks there */
 async function behindACar(page, who, seed = 5) {
-  await page.evaluate(([w, s]) => globalThis.Game.begin(w, s), [who, seed]);
+  await page.evaluate(([w, s]) => globalThis.Game.begin(w, s, 'bakery'), [who, seed]);
   await showing(page, 'play');
   await page.evaluate(() => {
     const G = globalThis.Game.G,
@@ -272,7 +272,7 @@ test('the name never covers the billboard, also after the window changes shape',
   await context.close();
 });
 
-test('the opening screens take turns, and each one shows the walker and the car', async () => {
+test('the opening screens take turns, and each one shows the walker and the cat', async () => {
   for (const size of [
     [1280, 720],
     [390, 844],
@@ -294,9 +294,9 @@ test('the opening screens take turns, and each one shows the walker and the car'
             const under = boxes.find(([, r]) => u > r.left && u < r.right && v > r.top && v < r.bottom);
             return u < 0 || v < 0 || u > innerWidth || v > innerHeight ? 'outside' : under ? 'under ' + under[0] : 'seen';
           };
-        return { walker: at(G.x, 1.6, G.z), car: at(G.S.cars[0].x, 1.2, G.S.cars[0].z) };
+        return { walker: at(G.x, 1.6, G.z), cat: at(G.S.omens[0].x, 0.6, G.S.omens[0].from) };
       });
-      assert.deepEqual(seen, { walker: 'seen', car: 'seen' }, `opening ${turn + 1} at ${size}`);
+      assert.deepEqual(seen, { walker: 'seen', cat: 'seen' }, `opening ${turn + 1} at ${size}`);
       assert.equal(await page.evaluate(() => !!globalThis.Game.G.S.poster), !!OPENINGS[turn].poster, `turn ${turn + 1}`);
     }
     assert.deepEqual(errors, []);
@@ -532,4 +532,23 @@ test('the garage question takes over the call panel, line by line, and fits a sm
     assert.deepEqual(errors, []);
     await context.close();
   }
+});
+
+test('on the way to school there are no buttons for cars, only the door of a house', async () => {
+  const { page, context, errors } = await open({ size: [390, 844], touch: true });
+  await page.evaluate(() => globalThis.Game.begin('walker', 1));
+  await showing(page, 'play');
+  assert.equal(await page.locator('#acts button:visible').count(), 0);
+  assert.equal(await page.locator('#bCliff').isVisible(), false);
+  assert.equal(await page.locator('#chg').isVisible(), false);
+  const house = await page.evaluate(() => {
+    const { G } = globalThis.Game,
+      jut = { k: 'jut', x0: G.x + 1, x1: G.x + 8, z: -0.6 };
+    G.S.segs.push(jut);
+    return jut.x1;
+  });
+  await page.locator('#a-crown').tap();
+  await page.waitForFunction((x) => globalThis.Game.G.x > x, house);
+  assert.deepEqual(errors, []);
+  await context.close();
 });

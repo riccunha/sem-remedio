@@ -63,14 +63,15 @@ export function createOmens(kit) {
     if (o.k === 'cat') cats.push(cat(o));
   }
   /* from the wall to the other side of the road, wherever the rules say it is by now */
-  const FROM = -2.2,
-    TO = 11;
+  const TO = 11;
   const moveCats = (G) => {
     const { runs, stays } = TUNE.omen.cat;
     for (const g of cats) {
       const u = g.o.since === undefined ? 0 : G.t - g.o.since,
         k = Math.min(1, u / runs),
-        z = FROM + (TO - FROM) * k;
+        /* it waits by the wall, unless the opening screen says otherwise */
+        from = g.o.from ?? -2.2,
+        z = from + (TO - from) * k;
       g.position.set(g.o.x, z < 0 || z > 10 ? CURB : 0, z);
       g.visible = u < runs + 1;
       g.legs.forEach((leg, i) => (leg.rotation.x = k > 0 && k < 1 ? Math.sin(u * 22 + (i % 3 ? 0 : Math.PI)) * 0.7 : 0));

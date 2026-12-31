@@ -27,9 +27,9 @@ function draw(view, G) {
   write(`${i18n.who(G.who).name}: ${L.titles[titleFor(G)]}`, 50, 608, '#D9DCF2', '500 25px Barlow');
   [
     [L.stats.score, G.score()],
-    [L.stats.crowns, G.crowns],
+    G.S.noParking ? [L.stats.omens, G.omens] : [L.stats.crowns, G.crowns],
     [L.stats.narrow, narrowest(G)],
-    [L.stats.tickets, G.tickets],
+    G.S.noParking ? [L.stats.streak, G.bestStreak] : [L.stats.tickets, G.tickets],
   ].forEach(([label, value], i) => {
     const x = 620 + (i % 2) * 290,
       y = 470 + Math.floor(i / 2) * 92;
@@ -43,7 +43,7 @@ export function createShare(view, game) {
   let card = null;
   $('bShare').onclick = async () => {
     const G = game(),
-      text = fill(i18n.words.goals[G.S.goal].share, { n: G.crowns, cm: narrowest(G) });
+      text = fill(i18n.words.goals[G.S.goal].share, { n: G.S.noParking ? G.omens : G.crowns, cm: narrowest(G) });
     card = card || draw(view, G);
     /* phones have a share menu; everywhere else, show the picture */
     try {

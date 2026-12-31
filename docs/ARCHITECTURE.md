@@ -54,6 +54,7 @@ content  →  rules  →  events  →  view, sound, narrator
 | add or change a superstition | `src/rules/omens.js` for when it is bad luck, `src/content/blocks.js` for where it stands, `src/view/omens.js` for how it looks, `omen` in `src/rules/tune.js` for what it costs |
 | add a new kind of building | `kinds` in `src/view/scenery.js`, then use its name in `b.seg()` |
 | move the game to another town | `src/content/cities/`, see [CHANGE_THE_CITY.md](CHANGE_THE_CITY.md) |
+| choose what is on the way to an errand | `blocks` and `noParking` in `src/content/errands.js`. Without parking there are no cars, crowns, powers, calls or abyss |
 | add an errand | `src/content/errands.js`, then `goals` and `world` in `src/content/words/` |
 | change a joke or a translation | `src/content/words/en.js` and `pt.js`. What only makes sense in this town, like the slogans, is in its folder in `src/content/cities/` |
 | change how somebody formal is addressed | `src/content/words/pt-formal.js` holds only the lines that differ. A character asks for it with `formal: true` |

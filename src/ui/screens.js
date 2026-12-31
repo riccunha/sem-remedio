@@ -4,6 +4,7 @@ import { i18n, LANGUAGES } from './i18n.js';
 import { CHARACTERS, lineUp } from '../content/characters/index.js';
 import { titleFor } from '../content/titles.js';
 import { RELEASE } from '../content/release.js';
+import { ERRANDS } from '../content/errands.js';
 
 /* a sentence with {symbols} in it. A symbol never wraps away from the word before it */
 const symbol = (name) => $('symbols').content.querySelector(`[data-symbol="${name}"]`).cloneNode(true);
@@ -41,7 +42,7 @@ export function createScreens({ goal, onGoal, onChoose }) {
           el('b', w.name),
           el('span', w.kind),
           el('small', `${Math.round(c.body.hz * 200)} ${i18n.words.width}`),
-          el('p', null, el('b', w.power), w.joke),
+          ERRANDS[goal()].noParking ? '' : el('p', null, el('b', w.power), w.joke),
         );
       }),
     );
@@ -101,11 +102,11 @@ export function createScreens({ goal, onGoal, onChoose }) {
       $('eTitle').textContent = `${L.title}: ${L.titles[titleFor(G)]}`;
       const rows = [
         [L.stats.score, score + (score > best && best ? ' ★' : ''), 's'],
-        [L.stats.crowns, G.crowns],
+        G.S.noParking ? [L.stats.omens, G.omens] : [L.stats.crowns, G.crowns],
         [L.stats.streak, G.bestStreak],
         [L.stats.narrow, narrowest(G)],
-        [L.stats.tickets, G.tickets],
       ];
+      if (!G.S.noParking) rows.push([L.stats.tickets, G.tickets]);
       if (G.bills) rows.push([L.stats.bills, G.bills]);
       rows.push([L.stats.road, Math.round(G.roadTime)], [L.stats.dist, Math.round(Math.max(0, G.x)) + ' m']);
       $('eD').replaceChildren(

@@ -6,7 +6,7 @@ import { i18n } from './i18n.js';
 const stay = (text) => Math.max(3, text.length * 0.055);
 
 /* what to say about each event */
-export const createLines = ({ words, me, tell, recite, shout, first, onCliff }) => ({
+export const createLines = ({ words, me, tell, recite, shout, first, onCliff, noParking = () => false }) => ({
   /* the poem, one verse per car, until the poet gives up */
   meet: (e) => recite(words().poem[e.n - 1]),
   /* here is something for the council. Said once for each kind of thing */
@@ -59,7 +59,7 @@ export const createLines = ({ words, me, tell, recite, shout, first, onCliff }) 
   omen: (e) => shout(any(words().omen[e.k])),
   honk: () => first('honk') && tell(words().honk[0]),
   unseen: () => first('unseen', 2) && tell(words().unseen[0]),
-  road: () => first('road') && tell((!onCliff() && me().road) || words().road[0]),
+  road: () => first('road') && tell((!onCliff() && !noParking() && me().road) || words().road[0]),
 });
 
 /* the lines waiting for their turn. show(text) puts one on the screen, show(null) takes it away */
@@ -115,7 +115,7 @@ export function createNarrator() {
     told[key] = (told[key] || 0) + 1;
     return told[key] <= times;
   };
-  const lines = createLines({ words, me, ...queue, first, onCliff: () => G.cliff });
+  const lines = createLines({ words, me, ...queue, first, onCliff: () => G.cliff, noParking: () => G.S.noParking });
 
   return {
     start(game) {

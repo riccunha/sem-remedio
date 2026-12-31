@@ -2,7 +2,7 @@
 
 A satirical browser game. You are walking from the town hall to class, and class is about to start. It is a few minutes away, if nobody asks whose son you are.
 
-![The title screen: a woman with a dog in front of a crowned car, under a billboard for Lamego](docs/images/opening.png)
+![The title screen: a woman with a dog facing a black cat, spilled salt and a ladder, under a billboard for Lamego](docs/images/opening.png)
 
 **[Play it](https://riccunha.github.io/sem-remedio/)** in English or Portuguese, with a keyboard or on a phone.
 
@@ -24,10 +24,11 @@ None of them stops you. They cost patience, if you walk into the bad luck.
 
 ## Where it stands
 
-This is a fork of [Marginal](https://github.com/hugoguh/marginal), a game about cars parked on the sidewalk in the Azores.
+This is a fork of [Marginal](https://github.com/hugoguh/marginal), a game about cars parked on the sidewalk in the Azores. The parked cars, the council signs, the crowns and the character powers stayed there.
 
 - **Done:** the superstitions, the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
-- **Still from Marginal:** the parked cars and the council signs.
+- **Still from Marginal:** the characters, the traffic on the road, and the houses that take the whole sidewalk, where you go in one door and out the other.
+- **In the code, but not on this street:** everything about parked cars. The `bakery` errand still uses it, and so do the tests.
 - **Next:** freeloaders ("while you are at it..."), then the gossips.
 
 ## Run it
