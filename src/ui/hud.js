@@ -6,6 +6,8 @@ import { TUNE } from '../rules/tune.js';
 
 const ICON = {
   enter: 'M5 23V3h12v20M3 23h16M14 13h.1M21 9l4 4-4 4',
+  nod: 'M4 14l6 6L22 6',
+  back: 'M10 4L4 10l6 6M4 10h11q7 0 7 7v4',
   crown: 'M3 20V8l6 5 4-9 4 9 6-5v12z',
   power: 'M15 2L5 15h7l-2 10 11-14h-7z',
   call: 'M6 4l4-1 3 6-3 2q2 4 5 6l3-2 5 4-2 4Q8 23 6 4z',
@@ -22,6 +24,8 @@ function icon(path) {
   return svg;
 }
 
+/* while the neighbors wait for an answer, the first two buttons are the answers */
+const ANSWERS = { crown: 'nod', power: 'back' };
 export const ACTIONS = ['crown', 'power', 'call', 'favor'];
 const EVERY = 90; /* milliseconds between updates */
 const two = (n) => String(n).padStart(2, '0');
@@ -40,6 +44,8 @@ export function createHud({ onAction, onPowerReady }) {
         b.append(el('kbd', String(i + 1)), icon(ICON[name]), el('span', i18n.words.act[name]));
         return b;
       }),
+      /* how long you have, and when it is the right moment */
+      el('div', { id: 'moment', hidden: true }, el('i'), el('u')),
     );
   }
 
@@ -96,17 +102,20 @@ export function createHud({ onAction, onPowerReady }) {
   }
 
   function buttons(G) {
-    const can = G.can();
+    const can = G.can(),
+      chat = G.chat;
+    moment(G);
     for (const name of ACTIONS) {
       /* next to a house that sticks out, the first button is its front door */
       const b = $('a-' + name),
         door = name === 'crown' && can.enter,
-        shown = door ? 'enter' : name,
-        on = !!can[shown],
+        reply = chat && ANSWERS[name],
+        shown = reply || (door ? 'enter' : name),
+        on = reply ? chat.open : !!can[shown],
         /* the phone button says who will answer */
         who = name === 'call' && on && i18n.words.callTo[can.callTo],
         label = who || i18n.words.act[shown];
-      b.hidden = !!G.S.noParking && !door;
+      b.hidden = !!G.S.noParking && !door && !reply;
       if (b.lastChild.textContent !== label) {
         write(b.lastChild, label);
         if (who) b.setAttribute('aria-label', `${i18n.words.act.call}: ${who}`);
@@ -120,6 +129,16 @@ export function createHud({ onAction, onPowerReady }) {
       b.classList.toggle('hot', on && (name === 'crown' || name === 'power'));
       b.classList.toggle('tip', name === 'call' && can.tip);
     }
+  }
+
+  function moment({ chat, untimed }) {
+    const box = $('moment'),
+      [right, now] = box.children;
+    box.hidden = !chat?.open;
+    if (box.hidden) return;
+    right.style.left = (untimed ? 0 : chat.from * 100) + '%';
+    right.style.width = (untimed ? 1 : chat.to - chat.from) * 100 + '%';
+    now.style.left = Math.min(100, (chat.t / TUNE.gossip.each) * 100) + '%';
   }
 
   function gap(G) {

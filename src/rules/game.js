@@ -60,9 +60,10 @@ export function create(opts = {}) {
     /* what you carry for somebody else: {id, what, to, slow} */
     load: null,
     delivered: 0,
-    /* the neighbors are asking you things: {id, left, t} */
+    /* the neighbors have a remark: {id, n, left, t, open, from, to}. See gossips.js */
     chat: null,
     questions: 0,
+    comebacks: 0,
     streak: 0,
     bestStreak: 0,
     bonus: 0,
@@ -202,8 +203,8 @@ export function create(opts = {}) {
     finish();
   };
   /* what the pictures, the buttons and the tests may ask */
-  const { solids, wallAt, edge, clear, near, house, can, act, plankLeft } = kit;
-  Object.assign(G, { solids, wallAt, edge, clear, near, house, can, act, plankLeft });
+  const { solids, wallAt, edge, clear, near, house, can, act, answer, plankLeft } = kit;
+  Object.assign(G, { solids, wallAt, edge, clear, near, house, can, act, answer, plankLeft });
   G.take = () => {
     const e = G.ev;
     G.ev = [];

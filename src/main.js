@@ -162,6 +162,12 @@ function finish(done) {
 /* ---- what the player can do ---- */
 function act(name) {
   if (!walking()) return;
+  if (G.chat) {
+    if (name === 'crown' || name === 'power') G.answer(name === 'crown' ? 'nod' : 'back');
+    hud.update(G, true);
+    canvas.focus({ preventScroll: true });
+    return;
+  }
   if (name === 'crown' && G.can().enter) name = 'enter';
   else if (G.S.noParking) return;
   if (G.act(name)) {

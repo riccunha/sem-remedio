@@ -31,6 +31,10 @@ export const EVENTS = {
   whisper: ['id'],
   caught: ['id'],
   question: ['id', 'n'],
+  /* your answer: you agree, you ask it back at the right moment, or at the wrong one */
+  nod: ['id'],
+  comeback: ['id', 'n'],
+  rude: ['id'],
   released: ['id'],
   sneak: ['id'],
   /* freeloaders: one heads for you, you carry something for them, you hand it over, or you got past */

@@ -8,6 +8,10 @@ A satirical browser game. You are walking from the town hall to class, and class
 
 [Ler em português](README.pt.md)
 
+## What it is about
+
+Getting to class is the easy part to explain. The rest is how hard it is to learn something new, or to be different, where everybody has an opinion about it. The joke is on the habits, never on a person.
+
 ## The name
 
 *Sem remédio* means "beyond help". It is also a nod to Nossa Senhora dos Remédios, the sanctuary above Lamego, in the north of Portugal. Gossip, freeloaders and bad luck: there is no remedy for any of them.
@@ -32,11 +36,17 @@ They see you coming, step out from the wall and say "by the way". If they reach 
 
 Three neighbors stand on the sidewalk and take turns between watching the street and whispering.
 
-- **While there is a "!" over them,** they see everything. Walk in and you stay for two questions.
+- **While there is a "!" over them,** they see everything. Walk in and you stay for two remarks.
 - **While they whisper,** they see nobody. Slip through between them.
 - **The road** is always an option, with the traffic.
 
-![Three neighbors stop a woman with a dog: "Your light was on until late last night"](docs/images/gossips.png)
+If they catch you, there are two answers. "I know, I know" always works, and costs a little patience. "And you?" only works while the marker is on the gold, and then they have nothing more to say:
+
+> "It has always been done like this."<br>
+> *And you?*<br>
+> "No, it never worked. But it has always been done."
+
+![Three neighbors stop a woman with a dog: "It has always been done like this." Two buttons: "I know, I know" and "And you?"](docs/images/gossips.png)
 
 ## Where it stands
 
@@ -45,7 +55,7 @@ This is a fork of [Marginal](https://github.com/hugoguh/marginal), a game about 
 - **Done:** the superstitions, the freeloaders, the gossips, the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
 - **Still from Marginal:** the characters, the traffic on the road, and the houses that take the whole sidewalk, where you go in one door and out the other.
 - **In the code, but not on this street:** everything about parked cars. The `bakery` errand still uses it, and so do the tests.
-- **Next:** something to answer them with, and tuning how hard it is.
+- **Next:** ideas to pick up on the way, one person who wishes you well, and an ending that opens up.
 
 ## Run it
 

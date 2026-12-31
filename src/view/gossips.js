@@ -27,13 +27,15 @@ export function createGossips(kit) {
   const moveGossips = (G, dt, now, calm) => {
     for (const { g, women, warn } of groups) {
       const chat = G.chat?.id === g.id,
+        /* they have nothing more to say to you, and suddenly the wall is interesting */
+        away = g.silenced,
         watching = chat || (!g.done && g.mood === 'watch');
       warn.visible = !g.done && (g.mood === 'watch' || (!!g.soon && (calm || Math.sin(now * 18) > 0)));
       women.forEach((w, i) => {
         const p = w.position,
-          talks = watching ? chat && Math.floor(now * 1.2) % 3 === i : Math.floor(now * 1.6) % 3 === i;
+          talks = away ? false : watching ? chat && Math.floor(now * 1.2) % 3 === i : Math.floor(now * 1.6) % 3 === i;
         /* at you, or at the middle of the three */
-        turn(w, watching ? Math.atan2(G.x - p.x, G.z - p.z) : Math.atan2(g.x - p.x, -1.3 - p.z), dt);
+        turn(w, away ? (i === 2 ? 0 : Math.PI) : watching ? Math.atan2(G.x - p.x, G.z - p.z) : Math.atan2(g.x - p.x, -1.3 - p.z), dt);
         w.parts.body.rotation.x = watching ? 0 : 0.16;
         w.parts.armR.rotation.x = talks ? -1.3 + Math.sin(now * 9) * 0.35 : -0.35;
         w.parts.armL.rotation.x = -0.35;

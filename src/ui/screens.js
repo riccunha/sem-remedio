@@ -107,6 +107,7 @@ export function createScreens({ goal, onGoal, onChoose }) {
         [L.stats.narrow, narrowest(G)],
       ];
       if (G.questions) rows.push([L.stats.questions, G.questions]);
+      if (G.comebacks) rows.push([L.stats.comebacks, G.comebacks]);
       if (G.delivered) rows.push([L.stats.delivered, G.delivered]);
       if (!G.S.noParking) rows.push([L.stats.tickets, G.tickets]);
       if (G.bills) rows.push([L.stats.bills, G.bills]);

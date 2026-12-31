@@ -40,7 +40,7 @@ content  →  rules  →  events  →  view, sound, narrator
 | `walking.js` | movement, curbs, shutters, tight gaps, planks |
 | `omens.js` | superstitions: when the ladder, the salt and the cat bring bad luck |
 | `askers.js` | freeloaders: who comes for you, and what you carry for them |
-| `gossips.js` | the three neighbors: when they watch, when they whisper, and the questions |
+| `gossips.js` | the three neighbors: when they watch, when they whisper, their remarks and your answers |
 | `traffic.js` | moving cars, and whether they stop at a crossing |
 
 `street.js` builds a street from blocks, `tune.js` has the numbers, `events.js` the list of events.
@@ -54,7 +54,7 @@ content  →  rules  →  events  →  view, sound, narrator
 | add or change a character | `src/content/characters/`, see [ADD_A_CHARACTER.md](ADD_A_CHARACTER.md) |
 | add a way to block the sidewalk | `src/content/blocks.js` (and `props.js` for a new kind of object) |
 | add or change a superstition | `src/rules/omens.js` for when it is bad luck, `src/content/blocks.js` for where it stands, `src/view/omens.js` for how it looks, `omen` in `src/rules/tune.js` for what it costs |
-| add a question the gossips ask | `say.question` in the words, in every language and in `pt-formal.js`. Who they are and where they stand: `src/content/gossips.js`. How long they watch: `gossip` in `src/rules/tune.js` |
+| add a remark the gossips make | `say.question`, and what they say when you ask it back at the same place in `say.comeback`, in every language and in `pt-formal.js`. Who they are and where they stand: `src/content/gossips.js`. How long they watch: `gossip` in `src/rules/tune.js` |
 | add something to carry | `src/content/loads.js`, then `loads` and `say.ask` in the words. How freeloaders behave is in `asker` in `src/rules/tune.js` |
 | add a new kind of building | `kinds` in `src/view/scenery.js`, then use its name in `b.seg()` |
 | move the game to another town | `src/content/cities/`, see [CHANGE_THE_CITY.md](CHANGE_THE_CITY.md) |

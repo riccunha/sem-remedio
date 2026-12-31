@@ -8,6 +8,10 @@ Um jogo satírico para o navegador. Vais a pé da Câmara ao Instituto Horizonte
 
 [Read this in English](README.md)
 
+## De que trata
+
+Chegar à aula é a parte fácil de explicar. O resto é o difícil que é aprender coisas novas, ou ser diferente, onde toda a gente tem uma opinião sobre isso. A piada é com os hábitos, nunca com uma pessoa.
+
 ## O nome
 
 Uma piscadela de olho à Senhora dos Remédios. A coscuvilhice, os aproveitadores e o azar é que não têm remédio.
@@ -32,11 +36,17 @@ Veem-te ao longe, saem da parede e dizem «já agora». Se te apanharem, levas u
 
 Três vizinhas no passeio, que ora vigiam a rua, ora cochicham.
 
-- **Com um «!» por cima,** veem tudo. Se entrares, ficas para duas perguntas.
+- **Com um «!» por cima,** veem tudo. Se entrares, ficas para ouvir duas bocas.
 - **Enquanto cochicham,** não veem ninguém. Passa pelo meio delas.
 - **A estrada** é sempre uma opção, com o trânsito.
 
-![Três vizinhas param uma mulher com um cão: «Ontem tiveste a luz acesa até tarde»](docs/images/gossips.png)
+Se te apanharem, há duas respostas. «Pois é, pois é» resulta sempre, e custa alguma paciência. «E a senhora?» só resulta com o marcador na parte dourada, e aí ficam sem resposta:
+
+> «Sempre se fez assim.»<br>
+> *E a senhora?*<br>
+> «Não, nunca resultou. Mas sempre se fez.»
+
+![Três vizinhas param uma mulher com um cão: «Sempre se fez assim.» Dois botões: «Pois é, pois é» e «E a senhora?»](docs/images/gossips.png)
 
 ## Em que ponto está
 
@@ -45,7 +55,7 @@ Três vizinhas no passeio, que ora vigiam a rua, ora cochicham.
 - **Feito:** as superstições, os aproveitadores, as coscuvilheiras, a cidade, os cartazes, o caminho até ao Instituto Horizonte e o nome.
 - **Ainda do Marginal:** as personagens, o trânsito na estrada e as casas que ocupam o passeio todo, onde se entra por uma porta e se sai pela outra.
 - **No código, mas fora desta rua:** tudo o que tem a ver com carros estacionados. O destino `bakery` ainda o usa, tal como os testes.
-- **A seguir:** maneiras de lhes responder, e afinar a dificuldade.
+- **A seguir:** ideias para apanhar pelo caminho, uma pessoa que te deseja sorte, e um final que se abre.
 
 ## Experimentar no computador
 
