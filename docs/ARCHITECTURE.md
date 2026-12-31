@@ -40,7 +40,8 @@ content  →  rules  →  events  →  view, sound, narrator
 | `walking.js` | movement, curbs, shutters, tight gaps, planks |
 | `omens.js` | superstitions: when the ladder, the salt and the cat bring bad luck |
 | `askers.js` | freeloaders: who comes for you, and what you carry for them |
-| `ideas.js` | picking up ideas, putting one out, lighting it again, and the kind word |
+| `things.js` | picking things up, ideas that go out, and what takes a blow for you |
+| `windows.js` | the old lady: when she leans out, and where the water falls |
 | `gossips.js` | the three neighbors: when they watch, when they whisper, their remarks and your answers |
 | `traffic.js` | moving cars, and whether they stop at a crossing |
 
@@ -56,7 +57,8 @@ content  →  rules  →  events  →  view, sound, narrator
 | add a way to block the sidewalk | `src/content/blocks.js` (and `props.js` for a new kind of object) |
 | add or change a superstition | `src/rules/omens.js` for when it is bad luck, `src/content/blocks.js` for where it stands, `src/view/omens.js` for how it looks, `omen` in `src/rules/tune.js` for what it costs |
 | add a remark the gossips make | `say.question`, and what they say when you ask it back at the same place in `say.comeback`, in every language and in `pt-formal.js`. Who they are and where they stand: `src/content/gossips.js`. How long they watch: `gossip` in `src/rules/tune.js` |
-| change how grey the street starts, or the view at the end | `state.color` in `src/view/stage.js`, `win` in `src/view/reactions.js` |
+| add something to pick up | `src/content/things.js`, then `say.found` in the words. If it protects you, also `shields` and `say.used` |
+| make the way to school easier or harder | `patience`, `idle` and `time` in `src/content/errands.js`; `omen`, `asker`, `gossip`, `window` and `firstTime` in `src/rules/tune.js` |
 | add something to carry | `src/content/loads.js`, then `loads` and `say.ask` in the words. How freeloaders behave is in `asker` in `src/rules/tune.js` |
 | add a new kind of building | `kinds` in `src/view/scenery.js`, then use its name in `b.seg()` |
 | move the game to another town | `src/content/cities/`, see [CHANGE_THE_CITY.md](CHANGE_THE_CITY.md) |
@@ -101,7 +103,7 @@ A street is made from a number (the seed). Each block has dice of its own, so ch
 | `reactions.js` | what is shown for each event |
 | `omens.js` | the salt, the cat and its trail (comes before the character) |
 | `askers.js` | freeloaders, those who wait for the load, and the load (comes before the character) |
-| `ideas.js` | books and lamps, the lights above your head, the person who wishes you well (comes before the character) |
+| `things.js`, `windows.js` | what lies on the sidewalk and the ideas above your head, and the old ladies (come before the character) |
 | `gossips.js` | the three neighbors (comes before the character) |
 | `billboards.js` | the tourism boards and their photos |
 

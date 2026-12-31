@@ -3,7 +3,6 @@
    Nothing in view/ ever changes the game. */
 import { CAMERAS, SPOT, pastCorner } from '../content/cameras.js';
 import { byId } from '../content/characters/index.js';
-import { TUNE } from '../rules/tune.js';
 import { createKit } from './kit.js';
 import { createLight } from './light.js';
 import { createBuildings } from './buildings.js';
@@ -14,7 +13,8 @@ import { createPeople } from './people.js';
 import { createOmens } from './omens.js';
 import { createAskers } from './askers.js';
 import { createGossips } from './gossips.js';
-import { createIdeas } from './ideas.js';
+import { createThings } from './things.js';
+import { createWindows } from './windows.js';
 import { createEffects } from './effects.js';
 import { createVisitors } from './visitors.js';
 import { createReactions } from './reactions.js';
@@ -24,7 +24,7 @@ import { createPost } from './post.js';
 function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
   let RW = size.w,
     RH = size.h;
-  const state = { calm: !!calm, cliff: false, now: 0, shake: 0, gone: false, color: 1.16, finale: null, view: Object.keys(CAMERAS)[0] };
+  const state = { calm: !!calm, cliff: false, now: 0, shake: 0, gone: false, view: Object.keys(CAMERAS)[0] };
   const kit = { T, renderer, street, words, lang, say: words.say, character: byId[who], state, traffic: {} };
   for (const part of [
     createKit,
@@ -37,7 +37,8 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     createOmens,
     createAskers,
     createGossips,
-    createIdeas,
+    createThings,
+    createWindows,
   ])
     Object.assign(kit, part(kit));
   const me = (kit.me = kit.character.draw(kit));
@@ -56,7 +57,8 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     moveCats,
     moveAskers,
     moveGossips,
-    moveIdeas,
+    moveThings,
+    moveWindows,
     waiting,
     car,
     cars,
@@ -159,12 +161,8 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     moveCats(G);
     moveAskers(G, dt, me, state.now);
     moveGossips(G, dt, state.now, state.calm);
-    moveIdeas(G, dt, me, state.now);
-    /* a grey street, that gets its colors back with every idea you keep */
-    if (street.noParking && G.over !== 'title') {
-      const want = G.over === 'win' ? 1.4 : 0.72 + 0.5 * Math.min(1, G.ideas / TUNE.ideas.many);
-      state.color += (want - state.color) * (state.now < 0.2 ? 1 : Math.min(1, dt * 1.5));
-    }
+    moveThings(G, me, state.now);
+    moveWindows(G, state.now);
     for (const g of pastryMeshes) {
       g.visible = !g.p.got;
       g.rotation.y = state.now * 1.6;
@@ -239,9 +237,8 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     /* the street camera has its own shot for this. The others keep their angle and only move along */
     const v =
         fixed ||
-        state.finale ||
         (!spot ? own.shot(me.position, pastCorner(street.segs, me.position.x)) : behind ? SPOT(spot) : own.shot({ x: spot.x - 3, y: 0, z: spot.z })),
-      k = snap ? 1 : 1 - Math.exp(-dt * (fixed ? 2 : state.finale ? 1.3 : 6));
+      k = snap ? 1 : 1 - Math.exp(-dt * (fixed ? 2 : 6));
     CP.lerp(V.set(...v.p), k);
     CT.lerp(V.set(...v.t), k);
     let f = v.f;
@@ -273,7 +270,7 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     skyDome.position.x = CP.x + (behind || fixed ? 28 : 60);
     sun.target.position.set(me.position.x + 3, 0, 0);
     sun.position.set(me.position.x + 19, 15, 13);
-    post.render(scene, cam, { green: !!own.green && !fixed, time: state.calm ? 0 : state.now, color: state.color });
+    post.render(scene, cam, { green: !!own.green && !fixed, time: state.calm ? 0 : state.now });
   }
   return {
     sync,

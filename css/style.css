@@ -309,6 +309,12 @@ h2 {
   display: flex;
   gap: 7px;
 }
+#ideas span {
+  font-size: 15px;
+  line-height: 13px;
+  color: var(--gold);
+  white-space: nowrap;
+}
 #ideas i {
   width: 13px;
   height: 13px;

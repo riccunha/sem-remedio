@@ -15,7 +15,9 @@ import { createFinds } from './finds.js';
 import { createOmens } from './omens.js';
 import { createAskers } from './askers.js';
 import { createGossips } from './gossips.js';
-import { createIdeas } from './ideas.js';
+import { createThings } from './things.js';
+import { createWindows } from './windows.js';
+import { ERRANDS } from '../content/errands.js';
 
 export function create(opts = {}) {
   const character = byId[opts.who || 'child'];
@@ -23,6 +25,8 @@ export function create(opts = {}) {
   const S = opts.street || buildStreet(opts.seed || 1, opts.goal),
     W = { ...character.body, ...character.traits },
     r = dice((opts.seed || 1) * 31 + 7);
+  const errand = ERRANDS[S.goal] || {},
+    idle = errand.idle ?? TUNE.drain.idle;
   const G = {
     who: character.id,
     W,
@@ -34,9 +38,11 @@ export function create(opts = {}) {
     face: 1,
     moving: false,
     onRoad: false,
-    patience: TUNE.start,
+    patience: errand.patience ?? TUNE.start,
     charge: W.vip ? TUNE.charge.vipStart : TUNE.charge.start,
-    left: TUNE.time,
+    /* seconds for the whole walk, and how many are left */
+    time: errand.time ?? TUNE.time,
+    left: errand.time ?? TUNE.time,
     t: 0,
     lock: 0,
     show: 0,
@@ -65,10 +71,12 @@ export function create(opts = {}) {
     chat: null,
     questions: 0,
     comebacks: 0,
-    /* lit, and gone out */
+    splashes: 0,
+    /* ideas: lit, and gone out. shields: what you have that takes the next blow. See content/things.js */
     ideas: 0,
     dimmed: 0,
-    cheered: false,
+    shields: [],
+    found: 0,
     streak: 0,
     bestStreak: 0,
     bonus: 0,
@@ -92,11 +100,12 @@ export function create(opts = {}) {
     createActions,
     createCalls,
     createFinds,
+    createThings,
     createWalking,
     createOmens,
     createAskers,
-    createIdeas,
     createGossips,
+    createWindows,
     createTraffic,
   ]) {
     const made = part(kit);
@@ -118,7 +127,8 @@ export function create(opts = {}) {
     stepOmens,
     stepAskers,
     stepGossips,
-    stepIdeas,
+    stepThings,
+    stepWindows,
   } = kit;
 
   /* shutters stir when somebody comes into the gap beside them, open once, and stay shut after */
@@ -148,7 +158,7 @@ export function create(opts = {}) {
     G.x = h.from + (h.to - h.from) * k;
     G.z = -1.3;
     G.gap = null;
-    feel(-TUNE.drain.idle * dt);
+    feel(-idle * dt);
     if (!G.cliff) stepTraffic(dt);
     if (k >= 1) {
       G.inside = null;
@@ -190,10 +200,11 @@ export function create(opts = {}) {
       stepOmens();
       stepAskers(dt);
       stepGossips(dt);
-      stepIdeas();
+      stepWindows();
+      stepThings();
       /* on a zebra crossing you are where you should be: only the honking wears you down */
       const crossing = !G.cliff && crossingUnderfoot() !== undefined;
-      if (!crossing) feel(-TUNE.drain.idle * dt);
+      if (!crossing) feel(-idle * dt);
       if (G.onRoad && !crossing) {
         G.roadTime += dt;
         feel(-TUNE.drain.road * (W.roadCost || 1) * dt);

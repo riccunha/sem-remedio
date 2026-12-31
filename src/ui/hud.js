@@ -3,6 +3,7 @@ import { $, all, el, press } from './dom.js';
 import { i18n } from './i18n.js';
 import { ERRANDS } from '../content/errands.js';
 import { TUNE } from '../rules/tune.js';
+import { THINGS } from '../content/things.js';
 
 const ICON = {
   enter: 'M5 23V3h12v20M3 23h16M14 13h.1M21 9l4 4-4 4',
@@ -64,7 +65,7 @@ export function createHud({ onAction, onPowerReady }) {
     if (!now && t - last < EVERY) return;
     last = t;
     bars(G);
-    ideas(G);
+    kept(G);
     carry(G);
     clock(G);
     buttons(G);
@@ -88,15 +89,16 @@ export function createHud({ onAction, onPowerReady }) {
   }
 
   /* what you carry takes their place for a while: there is only so much room next to the clock */
-  function ideas(G) {
+  function kept(G) {
     const box = $('ideas'),
-      all = G.S.ideas.length;
+      all = G.S.things.filter((t) => THINGS[t.what].idea).length;
     box.hidden = !all || !!G.load;
     if (box.hidden) return;
-    while (box.children.length < all) box.append(el('i'));
-    while (box.children.length > all) box.lastChild.remove();
-    [...box.children].forEach((i, n) => (i.className = n < G.ideas ? 'lit' : n < G.ideas + G.dimmed ? 'out' : ''));
-    box.setAttribute('aria-label', `${i18n.words.stats.ideas}: ${G.ideas}`);
+    /* the ideas, and then the names of what will take a blow for you */
+    if (box.children.length !== all + 1) box.replaceChildren(...Array.from({ length: all }, () => el('i')), el('span'));
+    write(box.lastChild, G.shields.map((what) => i18n.words.shields[what]).join(' · '));
+    [...box.querySelectorAll('i')].forEach((i, n) => (i.className = n < G.ideas ? 'lit' : n < G.ideas + G.dimmed ? 'out' : ''));
+    box.setAttribute('aria-label', [`${i18n.words.stats.ideas}: ${G.ideas}`, box.lastChild.textContent].filter(Boolean).join('. '));
   }
 
   function carry(G) {
@@ -107,7 +109,7 @@ export function createHud({ onAction, onPowerReady }) {
   }
 
   function clock(G) {
-    const passed = TUNE.time - Math.ceil(G.left),
+    const passed = G.time - Math.ceil(G.left),
       minutes = ERRANDS[G.S.goal].opens + Math.floor(passed / 60);
     write($('clock'), `${Math.floor(minutes / 60)}:${two(minutes % 60)}:${two(passed % 60)}`);
     $('clock').parentNode.classList.toggle('hurry', G.left < 30);

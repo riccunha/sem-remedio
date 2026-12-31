@@ -1,11 +1,11 @@
 /* Freeloaders. They see you coming, step out from the wall and head for you. If they reach you, you carry something for
    them: slower, and less patient with every step, until you hand it over a few houses on. They are slower than you, so
    draw them to one side and pass on the other. The road is safe, and so are full hands.
-   Needs from the rules kit: G, S, W, say, feel, hurt, soothe, streak, endStreak. */
+   Needs from the rules kit: G, S, W, say, feel, hurt, soothe, streak, endStreak, shielded. */
 import { TUNE } from './tune.js';
 import { LOADS } from '../content/loads.js';
 
-export function createAskers({ G, S, W, say, feel, hurt, soothe, streak, endStreak }) {
+export function createAskers({ G, S, W, say, feel, hurt, soothe, streak, endStreak, shielded }) {
   const T = TUNE.asker;
   const toward = (from, to, most) => from + Math.max(-most, Math.min(most, to - from));
   const stepAskers = (dt) => {
@@ -26,6 +26,11 @@ export function createAskers({ G, S, W, say, feel, hurt, soothe, streak, endStre
       const ahead = a.x - G.x - W.ox - W.hx;
       if (a.state === 'waits') {
         if (!G.load && ahead > 0 && ahead < T.sees) {
+          /* sorry, you are on the phone */
+          if (shielded('asker')) {
+            a.state = 'done';
+            continue;
+          }
           a.state = 'comes';
           say('ask', { id: a.id, what: a.what });
         }

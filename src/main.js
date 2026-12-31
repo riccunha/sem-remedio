@@ -143,10 +143,10 @@ function title(again) {
       bays: [],
       pastries: [],
       omens: [],
-      ideas: [],
+      things: [],
+      windows: [],
       askers: [],
       gossips: [],
-      friend: null,
     });
     for (const { k, x, ...more } of scene.omens) {
       if (k === 'ladder') street.posts.push({ k, x: middle + x, z: -1.15, ...PROPS.ladder });
@@ -330,8 +330,7 @@ function deliver(events) {
   narrator.hear(events);
   for (const e of events) {
     Sound.play(e.t, e);
-    /* on the way to school, the end deserves a look around */
-    if (PAUSE_BEFORE_END[e.t]) setTimeout(finish, PAUSE_BEFORE_END[e.t] + (e.t === 'win' && G.S.noParking ? 2400 : 0), G);
+    if (PAUSE_BEFORE_END[e.t]) setTimeout(finish, PAUSE_BEFORE_END[e.t], G);
   }
 }
 function loop(t) {

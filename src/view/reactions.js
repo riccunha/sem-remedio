@@ -26,6 +26,7 @@ export function createReactions(kit) {
     askerPlace,
     takerPlace,
     gossipPlace,
+    windowPlace,
     getCar,
     jolt,
     escort,
@@ -300,7 +301,7 @@ export function createReactions(kit) {
       bubble('X' + n, myPlace().x - 0.5, 2.5 + Math.min(n, 6) * 0.08, myPlace().z, 0.9, me);
       if (n > 2) puff(myPlace().x, 0.6, myPlace().z, n, 2);
     },
-    idea() {
+    thing() {
       puff(myPlace().x, 1.2, myPlace().z, 5, 1.8);
     },
     dim() {
@@ -311,12 +312,20 @@ export function createReactions(kit) {
     relight() {
       puff(myPlace().x, 2.1, myPlace().z, 6, 1.4);
     },
-    cheer({ x }) {
-      bubble(say.goon, x, 2.5, -2.1, 2.4);
+    shield() {
+      const p = myPlace();
+      bubble(say.phew, p.x + 0.3, 2.7, p.z, 1.4, me);
+      puff(p.x, 1.2, p.z, 8, 2.2);
+    },
+    window({ id }) {
+      const p = windowPlace(id);
+      bubble(say.water, p.x, p.y, p.z, 1.5);
+    },
+    splash() {
+      jolt(0.35);
+      puff(myPlace().x, 1.4, myPlace().z, 12, 3);
     },
     win() {
-      /* above the roofs, where there is a horizon */
-      if (street.noParking && !state.calm) state.finale = { p: [myPlace().x - 13, 8.6, 4.6], t: [myPlace().x + 34, 5.2, 1], f: 52 };
       bubble(words.arrive[street.goal], myPlace().x + 0.3, 2.5, myPlace().z, 4, me);
       puff(myPlace().x, 1.2, myPlace().z, 14, 3);
     },

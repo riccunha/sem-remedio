@@ -26,11 +26,14 @@ export const EVENTS = {
   squeezed: ['cm'],
   pastry: ['id'],
   curb: [],
-  /* ideas: you find one, one goes out, one is lit again. cheer: somebody wishes you well */
-  idea: ['id', 'what'],
+  /* you pick something up, an idea goes out, one is lit again, or something takes a blow for you */
+  thing: ['id', 'what'],
   dim: ['left'],
   relight: ['lit'],
-  cheer: ['x'],
+  shield: ['what'],
+  /* the old lady leans out, and the water finds you */
+  window: ['id'],
+  splash: ['id'],
   /* gossips: you see them, they start whispering, they catch you, each question, they let you go, or you slip through */
   gossips: ['id'],
   whisper: ['id'],

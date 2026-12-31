@@ -5,6 +5,7 @@ import { BLOCKS, OFTEN } from '../content/blocks.js';
 import { PROPS } from '../content/props.js';
 import { ERRANDS } from '../content/errands.js';
 import { LOADS } from '../content/loads.js';
+import { SHIELDS, THINGS, TREATS } from '../content/things.js';
 
 export const dice = (seed) => {
   let s = (Math.abs(Math.floor(seed)) % 2147483646) + 1;
@@ -25,9 +26,8 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
     posts: [],
     doors: [],
     pastries: [],
-    /* books and lamps, and somebody who wishes you well */
-    ideas: [],
-    friend: null,
+    things: [],
+    windows: [],
     omens: [],
     askers: [],
     gossips: [],
@@ -87,6 +87,10 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
       const all = Object.keys(LOADS);
       S.askers.push({ id: id++, x, z: TUNE.asker.wall, what: all[Math.floor(b.r() * all.length)], state: 'waits' });
     },
+    /* an old lady upstairs from the sidewalk, more or less */
+    window(x) {
+      S.windows.push({ id: id++, x });
+    },
     /* three neighbors, with their middle at x */
     gossips(x) {
       S.gossips.push({ id: id++, x, hx: TUNE.gossip.half });
@@ -123,7 +127,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   b.seg('house', 14);
   b.ramp(-3);
   b.seg(b.plain(), 5);
-  const names = [...(errand.blocks || Object.keys(BLOCKS).filter((name) => !['asker', 'gossips'].includes(name))), ...OFTEN],
+  const names = [...(errand.blocks || Object.keys(BLOCKS).filter((name) => !['asker', 'gossips', 'window'].includes(name))), ...OFTEN],
     order = plan ? [...plan] : [];
   const mix = (c) => {
     for (let i = c.length - 1; i > 0; i--) {
@@ -168,8 +172,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   hangWires(S, b);
   placeTakers(S);
   if (S.noParking) {
-    placeFriend(S);
-    placeIdeas(S);
+    placeThings(S, dice(seed * 313 + 7));
   }
   /* the stone is only there for the poem about the car */
   if (!S.noParking) S.stone = placeStone(S, dice(seed * 101 + 5));
@@ -205,6 +208,7 @@ function hangWires(S, b) {
     near(S.omens, x, 1.6) ||
     near(S.askers, x, 1.6) ||
     near(S.gossips, x, 2.4) ||
+    near(S.windows, x, 1.8) ||
     S.segs.some((q) => q.z > -2.5 && x > q.x0 - 1.6 && x < q.x1 + 1.6);
   for (let x = -10; x < S.end; x += 19)
     for (const d of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5])
@@ -225,6 +229,7 @@ function roomy(S, x, taken = []) {
     /* the next freeloader does not see you coming while you are busy here */
     S.askers.every((q) => q.x < x - 2 || q.x > x + TUNE.asker.sees + 1) &&
     S.gossips.every((q) => Math.abs(q.x - x) > 3.2) &&
+    S.windows.every((q) => Math.abs(q.x - x) > 2.2) &&
     taken.every((q) => Math.abs(q - x) > 3)
   );
 }
@@ -243,40 +248,40 @@ function placeTakers(S) {
   });
 }
 
-/* somebody who wishes you well, when most of it is behind you. Or earlier, if there is no better place */
-function placeFriend(S) {
-  const taken = S.askers.map((a) => a.to);
-  for (const [from, to] of [
-    [0.55, 0.92],
-    [0.2, 0.55],
-  ])
-    for (let x = S.shopX * from; x < S.shopX * to; x += 0.5)
-      if (roomy(S, x, taken)) {
-        S.friend = { x };
-        return;
+/* what there is to find on the way to school. First in the tempting places, where a bakery street has pastries: under a
+   ladder, under a window, on a ledge. Then in the longest gaps between those */
+function placeThings(S, r) {
+  const T = TUNE.things,
+    mix = (list) => {
+      const c = [...list];
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(r() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
       }
-}
-
-/* ideas lie where a bakery street has pastries, one of them under a ladder now and then, and in the longest gaps between those */
-function placeIdeas(S) {
-  const idea = ({ id, x, z }) => ({ id, x, z, what: id % 2 ? 'book' : 'lamp', got: false });
-  S.ideas = S.pastries.map(idea);
-  S.pastries = [];
-  const people = [...S.askers.map((a) => a.to), ...(S.friend ? [S.friend.x] : [])],
+      return c;
+    };
+  const ideas = Array.from({ length: T.ideas }, () => (r() < 0.5 ? 'lamp' : 'book')),
+    all = mix([...ideas, ...Array(T.bolas).fill('bola'), ...mix(TREATS).slice(0, T.treats), ...mix(SHIELDS).slice(0, T.shields)]),
+    spots = mix(S.pastries).slice(0, all.length),
+    people = S.askers.map((a) => a.to),
     lanes = [-1.9, -0.8, -1.4];
-  for (let id = 9000; S.ideas.length < TUNE.ideas.many; id++) {
+  S.pastries = [];
+  while (spots.length < all.length) {
     let best = null,
-      most = TUNE.ideas.apart * 0.5;
+      most = 2.5;
     for (let x = 8; x < S.shopX - 8; x += 0.5) {
-      const gap = Math.min(...S.ideas.map((i) => Math.abs(i.x - x)), x);
+      const gap = Math.min(...spots.map((i) => Math.abs(i.x - x)), x);
       if (gap > most && roomy(S, x) && people.every((q) => Math.abs(q - x) > 1.2)) {
         most = gap;
         best = x;
       }
     }
     if (best === null) break;
-    S.ideas.push(idea({ id, x: best, z: lanes[id % 3] }));
+    spots.push({ x: best, z: lanes[spots.length % 3] });
   }
+  /* ideas first, so that a street without room for everything still has those */
+  const ranked = [...all.filter((what) => THINGS[what].idea), ...all.filter((what) => !THINGS[what].idea)].slice(0, spots.length);
+  S.things = mix(ranked).map((what, i) => ({ id: 9000 + i, x: spots[i].x, z: spots[i].z, what, got: false }));
 }
 
 /* one small stone in the middle of the way, with nothing else around it. It stops nobody. It comes early, before
