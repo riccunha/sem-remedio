@@ -15,6 +15,7 @@ import { createFinds } from './finds.js';
 import { createOmens } from './omens.js';
 import { createAskers } from './askers.js';
 import { createGossips } from './gossips.js';
+import { createIdeas } from './ideas.js';
 
 export function create(opts = {}) {
   const character = byId[opts.who || 'child'];
@@ -64,6 +65,10 @@ export function create(opts = {}) {
     chat: null,
     questions: 0,
     comebacks: 0,
+    /* lit, and gone out */
+    ideas: 0,
+    dimmed: 0,
+    cheered: false,
     streak: 0,
     bestStreak: 0,
     bonus: 0,
@@ -90,6 +95,7 @@ export function create(opts = {}) {
     createWalking,
     createOmens,
     createAskers,
+    createIdeas,
     createGossips,
     createTraffic,
   ]) {
@@ -112,6 +118,7 @@ export function create(opts = {}) {
     stepOmens,
     stepAskers,
     stepGossips,
+    stepIdeas,
   } = kit;
 
   /* shutters stir when somebody comes into the gap beside them, open once, and stay shut after */
@@ -183,6 +190,7 @@ export function create(opts = {}) {
       stepOmens();
       stepAskers(dt);
       stepGossips(dt);
+      stepIdeas();
       /* on a zebra crossing you are where you should be: only the honking wears you down */
       const crossing = !G.cliff && crossingUnderfoot() !== undefined;
       if (!crossing) feel(-TUNE.drain.idle * dt);
@@ -227,6 +235,7 @@ export function create(opts = {}) {
           /* without a clock there is no time to save */
           (won && !G.unhurried ? G.left * s.secondLeft : 0) +
           Math.max(0, G.x) * s.meter +
+          (won ? G.ideas * s.idea : 0) +
           G.crowns * s.crown +
           G.bonus +
           G.patience * s.patience +

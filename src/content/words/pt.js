@@ -25,11 +25,18 @@ export default {
       closes: 'Aula às 9:00',
       start: 'Da Câmara ao Instituto Horizonte. São 150 metros e toda a gente te conhece.',
       win: ['Chegaste à aula', 'Estás a horas. Em Lamego já se comenta.'],
-      closed: ['A aula começou', 'Entras a meio. Viram-se todos. Amanhã já a tua tia sabe.'],
-      snap: ['Voltaste para casa', 'A paciência chegou a zero. Amanhã sais com o pé direito.'],
+      closed: ['A aula começou', 'Hoje não deu. Amanhã tentas outra vez, e já sabes o caminho.'],
+      snap: ['Voltaste para casa', 'A paciência chegou a zero. Amanhã tentas outra vez.'],
       share: 'Azares a caminho da aula: {n}. A passagem mais estreita: {cm}.',
     },
   },
+  /* at school with no ideas lit, with one or two, with more. The last one is added if somebody wished you well */
+  arrived: [
+    'Sem ideias acesas, mas chegaste. É aqui que elas começam.',
+    'Nem tudo se apagou pelo caminho. Daqui já se vê alguma coisa.',
+    'Chegaste com {n} ideias acesas. Daqui vê-se o horizonte todo.',
+    'E tens a quem contar.',
+  ],
   back: 'Voltar',
   go: 'Andar',
   width: 'cm de largura',
@@ -157,6 +164,16 @@ export default {
       papers: ['“Entregas-me estes papéis? Fica-te em caminho. Fica sempre.”', '“Falta uma assinatura. Volta cá amanhã.”'],
       hen: ['“Segura-me aqui na galinha. É só até ao fundo da rua.”', '“Esta não é a minha galinha. Mas eu fico com ela.”'],
     },
+    idea: {
+      book: ['Um livro. Vão perguntar para que serve.', 'Um livro, com outros sítios lá dentro.'],
+      lamp: ['Uma ideia. Não a deixes apagar.', 'Mais uma ideia. A rua já parece outra.'],
+    },
+    dim: ['Ficaram com a última palavra. Apagou-se uma das tuas ideias.', 'Apagou-se a tua última ideia. Há mais lá à frente.'],
+    cheer: [
+      '“Vai lá. Depois conta-me como foi.”',
+      '“Acho muito bem que vás. A sério.”',
+      '“Quem me dera que me tivessem dito que eu podia. Tu podes.”',
+    ],
     gossips: ['Três vizinhas a vigiar a rua. Quando cochicham, não veem ninguém.'],
     question: [
       '“Esta juventude não quer fazer nada.”',
@@ -214,6 +231,7 @@ export default {
   title: 'Hoje foste',
   titles: {
     homebody: 'Uma pessoa mais caseira',
+    bright: 'Uma luz ao fundo da rua',
     mirror: 'Um espelho incómodo',
     news: 'O assunto da semana',
     courier: 'Um serviço de entregas, sem salário',
@@ -232,6 +250,7 @@ export default {
   stats: {
     score: 'Pontos',
     crowns: 'Reis coroados',
+    ideas: 'Ideias acesas',
     omens: 'Azares',
     questions: 'Bocas ouvidas',
     comebacks: 'Vizinhas sem resposta',
@@ -256,9 +275,9 @@ export default {
   homeandroid: 'Android: menu ⋮ e depois «Adicionar ao ecrã principal» ou «Instalar».',
   newTitle: 'Novidades',
   news: {
+    '0.12.0': 'Ideias para apanhar e manter acesas, alguém que te deseja sorte, e um horizonte.',
     '0.11.0': 'Já podes responder às vizinhas. “E a senhora?” faz milagres, na altura certa.',
     '0.10.0': 'Coscuvilheiras: três vizinhas, um passeio e perguntas para toda a gente.',
-    '0.9.0': 'Aproveitadores: já agora, levas-me isto?',
   },
   howto: [
     'Chega a horas, e antes de perderes a paciência.',
@@ -267,6 +286,7 @@ export default {
     'Três vizinhas no passeio? Espera que o «!» desapareça e passa enquanto cochicham, ou vai pela estrada.',
     'Se te apanharem, «pois é, pois é» despacha a conversa com pouco estrago. «E a senhora?» deixa-as sem resposta, mas só com o marcador na parte dourada.',
     'Finta quem te diz «já agora»: atrai essa pessoa para um lado e passa pelo outro. Se te apanhar, segue a seta amarela para te livrares do recado.',
+    'Apanha ideias: livros e lâmpadas. Dão-te paciência, e valem mais do que chegar cedo. Quando as vizinhas ficam com a última palavra, apaga-se uma.',
     'Onde uma casa ocupa o passeio todo, entra por uma porta e sai pela outra.',
     'Rodas não sobem lancis: usa as rampas amarelas.',
   ],
@@ -323,6 +343,8 @@ export default {
       luck: 'QUE AZAR!',
       meow: 'MIAU',
       psst: 'PSST PSST',
+      fade: 'PFFF',
+      goon: 'VAI LÁ!',
       oh: 'ORA ESSA!',
       manners: 'QUE MODOS!',
       lookwho: 'OLHA QUEM É!',

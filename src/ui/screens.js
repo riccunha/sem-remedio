@@ -1,5 +1,5 @@
 /* The screens around the game: title, choosing, the end, and everything that must change with the language. */
-import { $, all, el, store } from './dom.js';
+import { $, all, el, fill, store } from './dom.js';
 import { i18n, LANGUAGES } from './i18n.js';
 import { CHARACTERS, lineUp } from '../content/characters/index.js';
 import { titleFor } from '../content/titles.js';
@@ -18,6 +18,11 @@ const at = (path) => path.split('.').reduce((o, key) => o[key], i18n.words);
 export const narrowest = (G) => (G.narrow ? G.narrow + ' cm' : i18n.words.none);
 /* arriving and being late depend on the errand; running out of patience does not */
 export const endWords = (G) => i18n.words.goals[G.S.goal][G.over] || i18n.words.end[G.over];
+/* arriving on the way to school: what it was worth, and whether there is somebody to tell */
+const arrived = (G) => {
+  const [none, some, many, tell] = i18n.words.arrived;
+  return `${fill(G.ideas > 2 ? many : G.ideas ? some : none, { n: G.ideas })}${G.cheered ? ' ' + tell : ''}`;
+};
 export const show = (name) => {
   document.body.dataset.screen = name;
 };
@@ -98,14 +103,15 @@ export function createScreens({ goal, onGoal, onChoose }) {
         [title, text] = endWords(G);
       if (score > best) store.set('best', score);
       $('eT').textContent = title;
-      $('eS').textContent = text;
+      $('eS').textContent = G.S.noParking && G.over === 'win' ? arrived(G) : text;
       $('eTitle').textContent = `${L.title}: ${L.titles[titleFor(G)]}`;
       const rows = [
         [L.stats.score, score + (score > best && best ? ' ★' : ''), 's'],
-        G.S.noParking ? [L.stats.omens, G.omens] : [L.stats.crowns, G.crowns],
+        G.S.noParking ? [L.stats.ideas, `${G.ideas} / ${G.S.ideas.length}`] : [L.stats.crowns, G.crowns],
         [L.stats.streak, G.bestStreak],
         [L.stats.narrow, narrowest(G)],
       ];
+      if (G.omens) rows.push([L.stats.omens, G.omens]);
       if (G.questions) rows.push([L.stats.questions, G.questions]);
       if (G.comebacks) rows.push([L.stats.comebacks, G.comebacks]);
       if (G.delivered) rows.push([L.stats.delivered, G.delivered]);

@@ -135,7 +135,19 @@ function title(again) {
       poster = scene.poster && scene.poster[wide ? 'wide' : 'tall'],
       shot = scene[wide ? 'wide' : 'tall'];
     /* nothing else to read, and no wires in the way */
-    Object.assign(street, { boards: [], cars: [], signs: [], doors: [], bays: [], pastries: [], omens: [] });
+    Object.assign(street, {
+      boards: [],
+      cars: [],
+      signs: [],
+      doors: [],
+      bays: [],
+      pastries: [],
+      omens: [],
+      ideas: [],
+      askers: [],
+      gossips: [],
+      friend: null,
+    });
     for (const { k, x, ...more } of scene.omens) {
       if (k === 'ladder') street.posts.push({ k, x: middle + x, z: -1.15, ...PROPS.ladder });
       else street.omens.push({ id: -1, k, x: middle + x, ...more });
@@ -318,7 +330,8 @@ function deliver(events) {
   narrator.hear(events);
   for (const e of events) {
     Sound.play(e.t, e);
-    if (PAUSE_BEFORE_END[e.t]) setTimeout(finish, PAUSE_BEFORE_END[e.t], G);
+    /* on the way to school, the end deserves a look around */
+    if (PAUSE_BEFORE_END[e.t]) setTimeout(finish, PAUSE_BEFORE_END[e.t] + (e.t === 'win' && G.S.noParking ? 2400 : 0), G);
   }
 }
 function loop(t) {

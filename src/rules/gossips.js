@@ -3,10 +3,11 @@
    through. The road is always safe. Each group catches you once.
    There are two answers to a remark. "I know, I know" always works: it is quick, and costs a little patience. "And you?"
    only works at the right moment, and then they have nothing more to say. At the wrong one, you are the rude one.
-   Needs from the rules kit: G, S, say, feel, hurt, soothe, streak, endStreak, box. */
+   If they have the last word, one of your ideas goes out.
+   Needs from the rules kit: G, S, say, feel, hurt, soothe, streak, endStreak, box, dim, relight. */
 import { TUNE } from './tune.js';
 
-export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box }) {
+export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box, dim, relight }) {
   const T = TUNE.gossip;
   const remark = (c) => {
     /* another one each time, and not the same first one on every street */
@@ -27,7 +28,9 @@ export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box 
   const release = (c, quiet) => {
     G.chat = null;
     G.lock = 0;
-    if (!quiet) say('released', { id: c.id });
+    if (quiet) return;
+    say('released', { id: c.id });
+    dim();
   };
   const rightMoment = (c) => G.untimed || (c.t / T.each >= c.from - 0.03 && c.t / T.each <= c.to + 0.03);
   /* what the two buttons do. True if there was something to answer */
@@ -45,6 +48,7 @@ export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box 
       soothe(T.comeback);
       say('comeback', { id, n });
       streak();
+      relight();
       release(c, true);
     } else {
       hurt('gossip', id, T.rude);

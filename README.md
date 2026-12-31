@@ -48,14 +48,22 @@ If they catch you, there are two answers. "I know, I know" always works, and cos
 
 ![Three neighbors stop a woman with a dog: "It has always been done like this." Two buttons: "I know, I know" and "And you?"](docs/images/gossips.png)
 
+## Ideas
+
+Books and lamps lie along the street. Each one you pick up stays lit above your head, gives you patience, and brings back a little of the color of the street. When the neighbors have the last word, one goes out. When you do, it is lit again. At the end they count for more than being early.
+
+There is also one person on every street who only says: "Go on. Tell me about it afterwards."
+
+![At the end of the street, small lights rise over the roofs, toward hills in terraces](docs/images/horizon.png)
+
 ## Where it stands
 
 This is a fork of [Marginal](https://github.com/hugoguh/marginal), a game about cars parked on the sidewalk in the Azores. The parked cars, the council signs, the crowns and the character powers stayed there.
 
-- **Done:** the superstitions, the freeloaders, the gossips, the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
+- **Done:** the superstitions, the freeloaders, the gossips, the ideas, the ending, the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
 - **Still from Marginal:** the characters, the traffic on the road, and the houses that take the whole sidewalk, where you go in one door and out the other.
 - **In the code, but not on this street:** everything about parked cars. The `bakery` errand still uses it, and so do the tests.
-- **Next:** ideas to pick up on the way, one person who wishes you well, and an ending that opens up.
+- **Next:** tuning how hard it is, and more of Lamego.
 
 ## Run it
 
