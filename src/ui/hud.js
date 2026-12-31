@@ -58,6 +58,7 @@ export function createHud({ onAction, onPowerReady }) {
     if (!now && t - last < EVERY) return;
     last = t;
     bars(G);
+    carry(G);
     clock(G);
     buttons(G);
     gap(G);
@@ -77,6 +78,13 @@ export function createHud({ onAction, onPowerReady }) {
     $('chg').parentNode.classList.toggle('full', G.charge >= 100);
     if (G.charge >= 100 && !ready && G.crowns) onPowerReady();
     ready = G.charge >= 100 && (ready || G.crowns > 0);
+  }
+
+  function carry(G) {
+    const box = $('carry'),
+      load = G.load;
+    box.hidden = !load;
+    if (load) write(box, `${i18n.words.loads[load.what]}: ${Math.max(0, Math.round(Math.abs(load.to - G.x)))} m`);
   }
 
   function clock(G) {

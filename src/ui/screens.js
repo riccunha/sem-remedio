@@ -106,6 +106,7 @@ export function createScreens({ goal, onGoal, onChoose }) {
         [L.stats.streak, G.bestStreak],
         [L.stats.narrow, narrowest(G)],
       ];
+      if (G.delivered) rows.push([L.stats.delivered, G.delivered]);
       if (!G.S.noParking) rows.push([L.stats.tickets, G.tickets]);
       if (G.bills) rows.push([L.stats.bills, G.bills]);
       rows.push([L.stats.road, Math.round(G.roadTime)], [L.stats.dist, Math.round(Math.max(0, G.x)) + ' m']);

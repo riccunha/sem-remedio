@@ -4,6 +4,7 @@ import { TUNE, CAR, PICKUP, SIGN } from './tune.js';
 import { BLOCKS, OFTEN } from '../content/blocks.js';
 import { PROPS } from '../content/props.js';
 import { ERRANDS } from '../content/errands.js';
+import { LOADS } from '../content/loads.js';
 
 export const dice = (seed) => {
   let s = (Math.abs(Math.floor(seed)) % 2147483646) + 1;
@@ -25,6 +26,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
     doors: [],
     pastries: [],
     omens: [],
+    askers: [],
     ramps: [],
     crossings: [],
     bays: [],
@@ -76,6 +78,11 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
     omen(k, x, z, hx, hz) {
       S.omens.push({ id: id++, k, x, z, hx, hz });
     },
+    /* a freeloader. Who gets what they make you carry is decided when the whole street is there */
+    asker(x) {
+      const all = Object.keys(LOADS);
+      S.askers.push({ id: id++, x, z: TUNE.asker.wall, what: all[Math.floor(b.r() * all.length)], state: 'waits' });
+    },
     /* a ladder against the wall, with its feet at z. The bad luck is between them */
     ladder(x, z) {
       b.prop('ladder', x, z);
@@ -108,16 +115,18 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   b.seg('house', 14);
   b.ramp(-3);
   b.seg(b.plain(), 5);
-  const names = [...(errand.blocks || Object.keys(BLOCKS)), ...OFTEN],
+  const names = [...(errand.blocks || Object.keys(BLOCKS).filter((name) => name !== 'asker')), ...OFTEN],
     order = plan ? [...plan] : [];
-  const deal = () => {
-    const c = [...names];
+  const mix = (c) => {
     for (let i = c.length - 1; i > 0; i--) {
       const j = Math.floor(shuffle() * (i + 1));
       [c[i], c[j]] = [c[j], c[i]];
     }
     return c;
   };
+  const deal = () => mix([...names]);
+  /* what is on every street comes among the first, with two others to keep it guessing */
+  if (!plan && errand.always) order.push(...mix([...errand.always, ...deal().slice(0, 2)]));
   const stop = TUNE.length - 14;
   for (let slot = 0; b.x < stop; slot++) {
     if (!order.length) order.push(...deal());
@@ -149,6 +158,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   S.end = b.x;
   for (let x = 23; x < S.end - 20; x += 36) if (!S.crossings.some((c) => Math.abs(c - x) < 15)) S.crossings.push(x);
   hangWires(S, b);
+  placeTakers(S);
   /* the stone is only there for the poem about the car */
   if (!S.noParking) S.stone = placeStone(S, dice(seed * 101 + 5));
   hangShutters(S);
@@ -181,6 +191,7 @@ function hangWires(S, b) {
     ) ||
     near(S.ramps, x, 1.3) ||
     near(S.omens, x, 1.6) ||
+    near(S.askers, x, 1.6) ||
     S.segs.some((q) => q.z > -2.5 && x > q.x0 - 1.6 && x < q.x1 + 1.6);
   for (let x = -10; x < S.end; x += 19)
     for (const d of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5])
@@ -189,6 +200,28 @@ function hangWires(S, b) {
         b.prop('pole2', x + d, -0.36);
         break;
       }
+}
+
+/* somebody to take each load, some houses on, with nothing else around. No place, no freeloader */
+function placeTakers(S) {
+  const [least, most] = TUNE.asker.far,
+    taken = [];
+  const free = (x) =>
+    S.segs.every((q) => q.z < -2.5 || x < q.x0 - 1.5 || x > q.x1 + 1.5) &&
+    [S.cars, S.signs, S.posts, S.pastries, S.omens, S.boards].every((list) =>
+      list.every((q) => Math.abs(q.x - x) > (q.hx || (list === S.cars ? CAR.hx : list === S.boards ? 1.6 : 0)) + 1),
+    ) &&
+    /* the next one does not see you coming while you hand it over */
+    S.askers.every((q) => q.x < x - 2 || q.x > x + TUNE.asker.sees + 1) &&
+    taken.every((q) => Math.abs(q - x) > 3);
+  S.askers = S.askers.filter((a) => {
+    for (let x = a.x + least; x < Math.min(a.x + most, S.shopX - 8); x += 0.5)
+      if (free(x)) {
+        taken.push((a.to = x));
+        return true;
+      }
+    return false;
+  });
 }
 
 /* one small stone in the middle of the way, with nothing else around it. It stops nobody. It comes early, before

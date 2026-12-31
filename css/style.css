@@ -303,6 +303,13 @@ h2 {
   font-size: 17px;
   line-height: 1.25;
 }
+/* what you carry for somebody else, and how far it still has to go */
+#carry {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.25;
+  color: var(--gold);
+}
 .bar {
   display: block;
   height: 14px;

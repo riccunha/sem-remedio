@@ -552,3 +552,26 @@ test('on the way to school there are no buttons for cars, only the door of a hou
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('what you carry fits on every screen, next to the clock', async () => {
+  for (const [name, size] of Object.entries(SCREENS)) {
+    const { page, context, errors } = await open({ size, locale: 'pt-PT', touch: size[0] < 1200 });
+    await page.evaluate(() => globalThis.Game.begin('family', 1));
+    await showing(page, 'play');
+    await page.evaluate(() => {
+      const { G } = globalThis.Game,
+        a = G.S.askers[0];
+      G.untimed = true;
+      G.x = a.x - 1.2;
+      G.z = -1.8;
+    });
+    await page.keyboard.down('ArrowUp');
+    await page.waitForFunction(() => globalThis.Game.G.load);
+    await page.keyboard.up('ArrowUp');
+    await page.locator('#carry').waitFor({ state: 'visible' });
+    await page.waitForTimeout(300);
+    assert.deepEqual(await clashes(page, ['#bView', '#bSound', '#bPause', '.me', '.info', '#gap.on', '#say.on']), [], name);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+});

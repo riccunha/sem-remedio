@@ -23,6 +23,8 @@ export function createReactions(kit) {
     bubble,
     hush,
     myPlace,
+    askerPlace,
+    takerPlace,
     getCar,
     jolt,
     escort,
@@ -211,6 +213,22 @@ export function createReactions(kit) {
     },
     curb() {
       jolt(0.1);
+    },
+    ask({ id }) {
+      const p = askerPlace(id);
+      bubble(say.byway, p.x, 2.5, p.z, 1.6);
+    },
+    load() {
+      jolt(0.08);
+    },
+    deliver({ id }) {
+      const p = takerPlace(id);
+      bubble(say.thanks, p.x, 2.5, p.z, 1.8);
+      puff(p.x, 1.1, p.z + 0.4, 6, 1.8);
+    },
+    dodge({ id }) {
+      const p = askerPlace(id);
+      bubble(say.hey, p.x, 2.5, p.z, 1.4);
     },
     cat({ x }) {
       bubble(say.meow, x, 1.9, -1.9, 1.1);

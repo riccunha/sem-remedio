@@ -159,6 +159,14 @@ export const BLOCKS = {
     b.ramp(a + 3.5);
     b.ramp(a + 8.8);
   },
+  /* somebody at the door who has been waiting for a pair of hands. Room to get past, on either side */
+  asker(b) {
+    const a = b.x;
+    b.seg(b.plain(), 11);
+    b.asker(a + 7);
+    b.ramp(a + 2.6);
+    b.ramp(a + 9.8);
+  },
   /* the wall comes closer and closer, and then there is no sidewalk. A car has the last of it */
   deadend(b) {
     const a = b.x + 4.5;
