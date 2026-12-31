@@ -12,6 +12,7 @@ import { createSigns } from './signs.js';
 import { createPeople } from './people.js';
 import { createOmens } from './omens.js';
 import { createAskers } from './askers.js';
+import { createGossips } from './gossips.js';
 import { createEffects } from './effects.js';
 import { createVisitors } from './visitors.js';
 import { createReactions } from './reactions.js';
@@ -23,7 +24,18 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     RH = size.h;
   const state = { calm: !!calm, cliff: false, now: 0, shake: 0, gone: false, view: Object.keys(CAMERAS)[0] };
   const kit = { T, renderer, street, words, lang, say: words.say, character: byId[who], state, traffic: {} };
-  for (const part of [createKit, createLight, createBuildings, createScenery, createVehicles, createSigns, createPeople, createOmens, createAskers])
+  for (const part of [
+    createKit,
+    createLight,
+    createBuildings,
+    createScenery,
+    createVehicles,
+    createSigns,
+    createPeople,
+    createOmens,
+    createAskers,
+    createGossips,
+  ])
     Object.assign(kit, part(kit));
   const me = (kit.me = kit.character.draw(kit));
   kit.scene.add(me);
@@ -40,6 +52,7 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     pastryMeshes,
     moveCats,
     moveAskers,
+    moveGossips,
     waiting,
     car,
     cars,
@@ -141,6 +154,7 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     }
     moveCats(G);
     moveAskers(G, dt, me, state.now);
+    moveGossips(G, dt, state.now, state.calm);
     for (const g of pastryMeshes) {
       g.visible = !g.p.got;
       g.rotation.y = state.now * 1.6;

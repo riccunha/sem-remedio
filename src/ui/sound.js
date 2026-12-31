@@ -160,6 +160,18 @@ const S = {
   omen() {
     [440, 415, 311].forEach((f, i) => tone(f, i * 0.12, 0.22, 'sawtooth', 0.25));
   },
+  whisper() {
+    for (let i = 0; i < 5; i++) noise(i * 0.13, 0.09, 0.35, 3200);
+  },
+  caught() {
+    [392, 523].forEach((f, i) => tone(f, i * 0.1, 0.18, 'square', 0.3));
+  },
+  question() {
+    [440, 494, 659].forEach((f, i) => tone(f, 0.15 + i * 0.09, 0.12, 'triangle', 0.4));
+  },
+  sneak() {
+    [659, 784, 988].forEach((f, i) => tone(f, i * 0.07, 0.14, 'triangle', 0.35));
+  },
   ask() {
     [330, 392].forEach((f, i) => tone(f, i * 0.14, 0.16, 'triangle', 0.4));
   },

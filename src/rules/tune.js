@@ -52,6 +52,10 @@ export const TUNE = {
      talk: seconds you stand there listening. hurt: patience for that. drain: patience a second while you carry it.
      far: how many meters on it has to go, at least and at most. give: how close is close enough to hand it over */
   asker: { sees: 4.2, speed: 0.9, late: 0.5, arm: 0.25, wall: -2.3, talk: 1.5, hurt: 3, drain: 1, thanks: 5, dodged: 3, far: [12, 26], give: 0.5 },
+  /* gossips. sees: they start this many meters before you arrive. watch, whisper: seconds of each, in turns.
+     warn: the last seconds of whispering, when they are about to look up. half: how far their circle goes each way.
+     questions: how many, `each` seconds long, and `hurt` patience each. unseen: patience back for slipping through */
+  gossip: { sees: 9, watch: 2.8, whisper: 3.4, warn: 0.8, half: 0.9, questions: 2, each: 2, hurt: 4, unseen: 4 },
   /* a hit this soon after a driver could not see you, in seconds, is put down to the parked car */
   lateSight: 1,
   /* good things in a row, each within so many seconds of the last one, score more and more */

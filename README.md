@@ -28,14 +28,24 @@ They see you coming, step out from the wall and say "by the way". If they reach 
 
 ![A woman with a pie stops a girl on the sidewalk](docs/images/pie.png)
 
+## Gossips
+
+Three neighbors stand on the sidewalk and take turns between watching the street and whispering.
+
+- **While there is a "!" over them,** they see everything. Walk in and you stay for two questions.
+- **While they whisper,** they see nobody. Slip through between them.
+- **The road** is always an option, with the traffic.
+
+![Three neighbors stop a woman with a dog: "Your light was on until late last night"](docs/images/gossips.png)
+
 ## Where it stands
 
 This is a fork of [Marginal](https://github.com/hugoguh/marginal), a game about cars parked on the sidewalk in the Azores. The parked cars, the council signs, the crowns and the character powers stayed there.
 
-- **Done:** the superstitions, the freeloaders, the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
+- **Done:** the superstitions, the freeloaders, the gossips, the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
 - **Still from Marginal:** the characters, the traffic on the road, and the houses that take the whole sidewalk, where you go in one door and out the other.
 - **In the code, but not on this street:** everything about parked cars. The `bakery` errand still uses it, and so do the tests.
-- **Next:** the gossips.
+- **Next:** something to answer them with, and tuning how hard it is.
 
 ## Run it
 

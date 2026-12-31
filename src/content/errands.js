@@ -1,5 +1,5 @@
 /* Reasons to leave the house. The words for each one are in words/en.js and words/pt.js, under `goals` and `world`.
-   opens: the clock at the start, in minutes. blocks: the only blocks on this street, or all of them but the freeloaders.
+   opens: the clock at the start, in minutes. length: of the street in meters, if not the usual. blocks: the only blocks on this street, or all of them but the freeloaders and the gossips.
    always: blocks that are on every street, somewhere.
    noParking: nobody parks here, so there is nothing to crown, call about or move, and those buttons are gone. door: what stands at the door itself (x). building: what waits at the end. */
 export const ERRANDS = {
@@ -47,9 +47,10 @@ export const ERRANDS = {
   /* Instituto Horizonte, a school that does not exist: the calm, modern end of a street full of gossip. The first class is at nine */
   school: {
     opens: 8 * 60 + 57,
+    length: 150,
     noParking: true,
-    always: ['asker', 'asker', 'ladder', 'salt', 'cat'],
-    blocks: ['asker', 'ladder', 'salt', 'cat', 'posts', 'doors', 'pinch', 'flowers'],
+    always: ['gossips', 'asker', 'asker', 'ladder', 'salt', 'cat'],
+    blocks: ['gossips', 'asker', 'ladder', 'salt', 'cat', 'posts', 'doors', 'pinch', 'flowers'],
     building(kit, m, s, x, w) {
       const { T, scene, words, house, shop, plate } = kit;
       house(m, x, w - 0.1, 6.8, '#efece2', { trim: '#8b8d90', plinth: '#8b8d90', corners: '#8b8d90', lintels: 1, shop: 1, z: -2.8 });
