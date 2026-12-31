@@ -30,6 +30,7 @@ export function createCalls({ G, S, W, r, say, feel, soothe, newId, solids, wall
         wallAt(x - 0.4, x + 0.4) <= SIGN.z - SIGN.hz &&
         !solids().some((b) => b.k !== 'door' && Math.abs(b.x - x) < b.hx + SIGN.hx + roomToTurn) &&
         S.doors.every((d) => Math.abs(d.x - x) > 1) &&
+        S.omens.every((o) => Math.abs(o.x - x) > 1) &&
         (!inTheWay(x, about) || behindSign(x) !== undefined)
       )
         return x;

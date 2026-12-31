@@ -12,13 +12,23 @@ A satirical browser game. You are walking from the town hall to class, and class
 
 *Sem remédio* means "beyond help". It is also a nod to Nossa Senhora dos Remédios, the sanctuary above Lamego, in the north of Portugal. Gossip, freeloaders and bad luck: there is no remedy for any of them.
 
+## Superstitions
+
+None of them stops you. They cost patience, if you walk into the bad luck.
+
+- **A ladder:** go around it, not under it.
+- **Spilled salt:** pass along the wall or along the curb.
+- **A black cat:** it crosses in front of you. Wait until its trail fades, or take the road.
+
+![A black cat runs into the road, and leaves a purple trail across the sidewalk](docs/images/cat.png)
+
 ## Where it stands
 
 This is a fork of [Marginal](https://github.com/hugoguh/marginal), a game about cars parked on the sidewalk in the Azores.
 
-- **Done:** the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
-- **Still from Marginal:** what gets in your way. For now it is parked cars and council signs.
-- **Next:** superstitions (a ladder, a black cat, spilled salt), then freeloaders ("while you are at it..."), then the gossips.
+- **Done:** the superstitions, the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
+- **Still from Marginal:** the parked cars and the council signs.
+- **Next:** freeloaders ("while you are at it..."), then the gossips.
 
 ## Run it
 

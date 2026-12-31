@@ -12,13 +12,23 @@ Um jogo satírico para o navegador. Vais a pé da Câmara ao Instituto Horizonte
 
 Uma piscadela de olho à Senhora dos Remédios. A coscuvilhice, os aproveitadores e o azar é que não têm remédio.
 
+## Superstições
+
+Nenhuma te impede de passar. Custam paciência, se fores ter com o azar.
+
+- **Uma escada:** contorna-a, não passes por baixo.
+- **Sal entornado:** passa junto à parede ou junto ao lancil.
+- **Um gato preto:** atravessa-se à tua frente. Espera que o rasto se apague, ou vai pela estrada.
+
+![Um gato preto corre para a estrada e deixa um rasto roxo no passeio](docs/images/cat.png)
+
 ## Em que ponto está
 
 É um fork do [Marginal](https://github.com/hugoguh/marginal), um jogo sobre os carros estacionados nos passeios dos Açores.
 
-- **Feito:** a cidade, os cartazes, o caminho até ao Instituto Horizonte e o nome.
-- **Ainda do Marginal:** o que se mete no caminho. Por agora, são carros estacionados e sinais da câmara.
-- **A seguir:** superstições (uma escada, um gato preto, sal entornado), depois os aproveitadores («já agora...») e por fim as coscuvilheiras.
+- **Feito:** as superstições, a cidade, os cartazes, o caminho até ao Instituto Horizonte e o nome.
+- **Ainda do Marginal:** os carros estacionados e os sinais da câmara.
+- **A seguir:** os aproveitadores («já agora...») e por fim as coscuvilheiras.
 
 ## Experimentar no computador
 

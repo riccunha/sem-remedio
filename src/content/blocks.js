@@ -2,7 +2,10 @@
    b.x is where the block starts; b.seg() adds a piece of building and moves b.x along.
    z is measured from the curb: 0 is the edge, -2.6 is the wall, so a gap of 0.6 m has edges 0.6 apart.
    b.bay() paints a free legal space across the road, and b.inset() one cut into the sidewalk.
+   b.ladder() and b.omen() are bad luck: they stop nobody, but cost patience.
    Always leave a way around: a ramp on each side, for wheels. The tests check that everyone can finish. */
+import { TUNE } from '../rules/tune.js';
+
 export const BLOCKS = {
   /* a car across the whole sidewalk, sometimes with a free legal space right there */
   full(b) {
@@ -131,6 +134,31 @@ export const BLOCKS = {
     b.ramp(a + 1.2);
     b.ramp(a + 10.8);
   },
+  /* a ladder against a house. Under it there is room, and seven years of bad luck. Outside it leaves about a meter */
+  ladder(b) {
+    const a = b.x;
+    b.seg('house', 9);
+    b.ladder(a + 4.5, -1.15);
+    b.ramp(a + 1);
+    b.ramp(a + 8);
+    if (b.r() < 0.6) b.pastry(a + 4.5, -2.1);
+  },
+  /* spilled salt in the middle: along the wall or along the curb, but not straight on */
+  salt(b) {
+    const a = b.x;
+    b.seg(b.plain(), 8);
+    b.omen('salt', a + 4, -1.35, 0.55, 0.45);
+    b.ramp(a + 1);
+    b.ramp(a + 7);
+  },
+  /* a black cat that waits for somebody to cross in front of. Wait, or take the road */
+  cat(b) {
+    const a = b.x;
+    b.seg(b.plain(), 10);
+    b.omen('cat', a + 6.5, TUNE.wall / 2, 0.2, -TUNE.wall / 2);
+    b.ramp(a + 3.5);
+    b.ramp(a + 8.8);
+  },
   /* the wall comes closer and closer, and then there is no sidewalk. A car has the last of it */
   deadend(b) {
     const a = b.x + 4.5;
@@ -145,3 +173,6 @@ export const BLOCKS = {
     b.needsRoom();
   },
 };
+
+/* these come up twice as often: they are what this town is about */
+export const OFTEN = ['ladder', 'salt', 'cat'];
