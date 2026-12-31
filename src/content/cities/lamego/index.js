@@ -61,6 +61,33 @@ export default {
     { wall: '#b9b6ad', height: 3.95, trim: '#8b8d90', plinth: '#7d7f83', chimney: 1, closed: 1, oldTiles: 1, stains: '#a3a097' },
     { wall: '#e3b7a2', height: 6.2, trim: '#f3f1ea', plinth: '#8b8d90', corners: '#8b8d90', balcony: 1, stains: '#cfa08a' },
     { wall: '#f1eee6', height: 4, trim: '#8b8d90', plinth: '#8b8d90', doorColor: '#7a2f38', doorPanels: '#5f232b' },
+    /* town houses: granite all over, and yellow with a balcony */
+    { wall: '#a39d90', height: 6.6, trim: '#c0b9aa', plinth: '#857f74', balcony: 1, lintels: 1, oldTiles: 1, stains: '#918b7f' },
+    { wall: '#dfc07e', height: 6.8, trim: '#8f8a7f', plinth: '#8f8a7f', corners: '#8f8a7f', balcony: 1, lintels: 1, stains: '#cbab69' },
+  ],
+  /* the walk from the town hall to the school, in the order of the real streets. The game's street is shorter, so this keeps
+     the proportions. See view/landmarks.js for everything that can be on it.
+     meters: how long the real one is (from OpenStreetMap). name: on the sign where it starts, in pixel letters
+     houses: which of the houses above. green: may have hedges. cobbles: granite cubes on the road. lamps: iron street lamps
+     across: what is on the other side of the road, and how many meters wide. Without `wide` it takes all that is left
+     above: what looks down on it from behind the houses */
+  route: [
+    { meters: 100, houses: [0, 2, 7], green: true, across: [{ is: 'garden' }] },
+    { meters: 90, name: 'PRAÇA DO COMÉRCIO', houses: [6, 7, 0, 4], lamps: true, across: [] },
+    {
+      meters: 200,
+      name: 'RUA DE ALMACAVE',
+      houses: [6, 2, 1, 5, 0],
+      cobbles: true,
+      lamps: true,
+      across: [
+        { is: 'church', wide: 15 },
+        { is: 'friary', wide: 13 },
+      ],
+      above: 'castle',
+    },
+    { meters: 120, name: 'RUA DA OLARIA', houses: [3, 1, 5, 6], cobbles: true, lamps: true, across: [{ is: 'stores' }] },
+    { meters: 60, name: 'AVENIDA', houses: [7, 0, 6, 2], green: true, across: [{ is: 'avenue' }] },
   ],
   /* walls of granite: the mortar, the stones, and what grows on top */
   stone: {
@@ -82,9 +109,13 @@ export default {
     hedges: '#7a6a4c',
     walls: '#fbf6ee',
     roofs: '#c4694a',
+    /* the church at the top of all those steps, on the hill at the end of the view */
+    sanctuary: { x: 108, z: 11 },
+    /* the castle, seen over the roofs from the town hall */
+    tower: { x: 74, z: 0.6 },
     /* the hills. Each one: how high, where its top is (x, z), and how far it spreads each way */
     hills: [
-      { high: 19, x: 112, z: 6, dx: 420, dz: 330 },
+      { high: 19, x: 112, z: 10, dx: 420, dz: 330 },
       { high: 16, x: 104, z: -40, dx: 520, dz: 380 },
       { high: 10, x: 122, z: -8, dx: 300, dz: 120 },
       { high: 9, x: 112, z: 74, dx: 600, dz: 300 },

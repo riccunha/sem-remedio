@@ -50,6 +50,7 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     sun,
     farSide,
     skyDome,
+    walkPast,
     thin,
     plank,
     doorMeshes,
@@ -273,6 +274,7 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     farSide.visible = CP.z < 10;
     billboards.far.visible = farSide.visible;
     skyDome.position.x = CP.x + (behind || fixed ? 28 : 60);
+    walkPast(CP.x);
     sun.target.position.set(me.position.x + 3, 0, 0);
     sun.position.set(me.position.x + 19, 15, 13);
     post.render(scene, cam, { green: !!own.green && !fixed, time: state.calm ? 0 : state.now });

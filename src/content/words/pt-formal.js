@@ -7,7 +7,7 @@ export default {
       closed: ['A padaria fechou', 'Perdeu contra 140 metros. A carrinha do pão está no passeio.'],
     },
     school: {
-      start: 'Da Câmara ao Instituto Horizonte. São 180 metros e todos sabem quem lá vem.',
+      start: 'Da Câmara ao Instituto Horizonte. Nem são 200 metros, e todos sabem quem lá vem.',
       win: ['Chegou à aula', 'Está a horas. Em Lamego já se comenta.'],
       snap: ['Voltou para casa', 'A paciência chegou a zero. Elas bem disseram.'],
       closed: ['A aula começou', 'Entra a meio. Viram-se todos. Amanhã já a sua tia sabe.'],

@@ -2,7 +2,8 @@
    opens: the clock at the start, in minutes. length: of the street in meters, if not the usual. blocks: the only blocks on this street, or all of them but the freeloaders, the gossips and the old ladies.
    patience, idle, time: how much you start with, how much of it goes every second, and how many seconds there are, if not as in rules/tune.js.
    always: blocks that are on every street, somewhere.
-   noParking: nobody parks here, so there is nothing to crown, call about or move, and those buttons are gone. door: what stands at the door itself (x). building: what waits at the end. */
+   noParking: nobody parks here, so there is nothing to crown, call about or move, and those buttons are gone. door: what stands at the door itself (x). building: what waits at the end.
+   from: the building where the walk starts, if it is not a house like the others. */
 export const ERRANDS = {
   bakery: {
     opens: 12 * 60 + 57,
@@ -48,7 +49,8 @@ export const ERRANDS = {
   /* Instituto Horizonte, a school that does not exist: the calm, modern end of a street full of gossip. The first class is at nine */
   school: {
     opens: 8 * 60 + 58,
-    length: 185,
+    length: 193,
+    from: 'hall',
     /* less patience and less time than usual: this is not a street for beginners */
     patience: 60,
     idle: 0.55,

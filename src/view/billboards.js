@@ -15,7 +15,7 @@ const INK = CITY.poster;
    vehicles.js keeps these places free of parked cars */
 export function farBoards({ seed, end, farBoards: wanted = true }, slogans = 5) {
   if (!wanted) return [];
-  return [seed % 5 && { x: 28 + (seed % 4) * 5, ad: 0 }, { x: 88 + (seed % 3) * 4, ad: 1 + ((seed + 3) % (slogans - 1)) }].filter(
+  return [seed % 5 && { x: 28 + (seed % 4) * 5, ad: 0 }, { x: 98 + (seed % 3) * 2, ad: 1 + ((seed + 3) % (slogans - 1)) }].filter(
     (b) => b && b.x < end - 10,
   );
 }

@@ -23,7 +23,7 @@ export default {
       name: 'Ir à aula',
       sub: 'Da Câmara ao Instituto, até às 9:00',
       closes: 'Aula às 9:00',
-      start: 'Da Câmara ao Instituto Horizonte. São 180 metros e toda a gente te conhece.',
+      start: 'Da Câmara ao Instituto Horizonte. Nem são 200 metros, e toda a gente te conhece.',
       win: ['Chegaste à aula', 'Estás a horas. Em Lamego já se comenta.'],
       closed: ['A aula começou', 'Entras a meio. Viram-se todos. Amanhã já a tua tia sabe.'],
       snap: ['Voltaste para casa', 'A paciência chegou a zero. Elas bem disseram.'],
@@ -303,9 +303,9 @@ export default {
   homeandroid: 'Android: menu ⋮ e depois «Adicionar ao ecrã principal» ou «Instalar».',
   newTitle: 'Novidades',
   news: {
+    '0.15.0': 'O caminho verdadeiro: a Câmara, o castelo, duas igrejas e a avenida.',
     '0.14.0': 'As velhotas arrumaram os baldes. Agora só espreitam, que é pior.',
     '0.13.0': 'Velhotas à janela, coisas estranhas no passeio, e uma rua mais difícil.',
-    '0.12.0': 'Ideias para apanhar, e para as vizinhas apagarem.',
   },
   howto: [
     'Chega a horas, e antes de perderes a paciência.',
@@ -388,5 +388,6 @@ export default {
     },
     arrive: { bakery: 'PÃO!', school: 'PRESENTE!' },
     shopSign: { bakery: 'PADARIA', school: 'HORIZONTE' },
+    hall: 'CÂMARA MUNICIPAL',
   },
 };
