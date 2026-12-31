@@ -9,10 +9,16 @@ export default {
     school: {
       start: 'Da Câmara ao Instituto Horizonte. São 150 metros e todos sabem quem lá vem.',
       win: ['Chegou à aula', 'Está a horas. Em Lamego já se comenta.'],
-      snap: ['Voltou para casa', 'A paciência chegou a zero. Amanhã sai com o pé direito.'],
-      closed: ['A aula começou', 'Entra a meio. Viram-se todos. Amanhã já a sua tia sabe.'],
+      snap: ['Voltou para casa', 'A paciência chegou a zero. Amanhã tenta outra vez.'],
+      closed: ['A aula começou', 'Hoje não deu. Amanhã tenta outra vez, e já sabe o caminho.'],
     },
   },
+  arrived: [
+    'Sem ideias acesas, mas chegou. É aqui que elas começam.',
+    'Nem tudo se apagou pelo caminho. Daqui já se vê alguma coisa.',
+    'Chegou com {n} ideias acesas. Daqui vê-se o horizonte todo.',
+    'E tem a quem contar.',
+  ],
   tooNarrow: 'Estreito demais para si',
   say: {
     crownkind: {
@@ -40,6 +46,13 @@ export default {
       papers: ['“Entrega-me estes papéis? Fica-lhe em caminho. Fica sempre.”', '“Falta uma assinatura. Volte cá amanhã.”'],
       hen: ['“Segure-me aqui na galinha. É só até ao fundo da rua.”', '“Esta não é a minha galinha. Mas eu fico com ela.”'],
     },
+    idea: { lamp: ['Uma ideia. Não a deixe apagar.', 'Mais uma ideia. A rua já parece outra.'] },
+    dim: ['Ficaram com a última palavra. Apagou-se uma das suas ideias.', 'Apagou-se a sua última ideia. Há mais lá à frente.'],
+    cheer: [
+      '“Vá lá. Depois conte-me como foi.”',
+      '“Acho muito bem que vá. A sério.”',
+      '“Quem me dera que me tivessem dito que eu podia. Pode mesmo.”',
+    ],
     question: [
       '“Esta gente nova não quer fazer nada.”',
       '“Mas para que quer estudar mais?”',
@@ -76,8 +89,8 @@ export default {
   },
   end: { snap: ['Comprou um carro', 'A paciência chegou a zero. Já sabe onde o estacionar.'] },
   news: {
+    '0.12.0': 'Ideias para apanhar e manter acesas, alguém que lhe deseja sorte, e um horizonte.',
     '0.11.0': 'Já pode responder às vizinhas. “E a senhora?” faz milagres, na altura certa.',
-    '0.9.0': 'Aproveitadores: já agora, leva-me isto?',
   },
   title: 'Hoje foi',
   stats: { bills: 'Pinturas pagas por si' },
@@ -89,6 +102,7 @@ export default {
     'Três vizinhas no passeio? Espere que o «!» desapareça e passe enquanto cochicham, ou vá pela estrada.',
     'Se a conversa for consigo, «pois é, pois é» despacha-a com pouco estrago. «E a senhora?» deixa-as sem resposta, mas só com o marcador na parte dourada.',
     'Finte quem lhe diz «já agora»: atraia essa pessoa para um lado e passe pelo outro. Se o recado lhe calhar, siga a seta amarela para se livrar dele.',
+    'Apanhe ideias: livros e lâmpadas. Dão-lhe paciência, e valem mais do que chegar cedo. Quando as vizinhas ficam com a última palavra, apaga-se uma.',
     'Onde uma casa ocupa o passeio todo, entre por uma porta e saia pela outra.',
     'Rodas não sobem lancis: use as rampas amarelas.',
   ],

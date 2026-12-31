@@ -26,6 +26,11 @@ export const EVENTS = {
   squeezed: ['cm'],
   pastry: ['id'],
   curb: [],
+  /* ideas: you find one, one goes out, one is lit again. cheer: somebody wishes you well */
+  idea: ['id', 'what'],
+  dim: ['left'],
+  relight: ['lit'],
+  cheer: ['x'],
   /* gossips: you see them, they start whispering, they catch you, each question, they let you go, or you slip through */
   gossips: ['id'],
   whisper: ['id'],

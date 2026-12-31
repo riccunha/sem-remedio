@@ -64,6 +64,7 @@ export function createHud({ onAction, onPowerReady }) {
     if (!now && t - last < EVERY) return;
     last = t;
     bars(G);
+    ideas(G);
     carry(G);
     clock(G);
     buttons(G);
@@ -84,6 +85,18 @@ export function createHud({ onAction, onPowerReady }) {
     $('chg').parentNode.classList.toggle('full', G.charge >= 100);
     if (G.charge >= 100 && !ready && G.crowns) onPowerReady();
     ready = G.charge >= 100 && (ready || G.crowns > 0);
+  }
+
+  /* what you carry takes their place for a while: there is only so much room next to the clock */
+  function ideas(G) {
+    const box = $('ideas'),
+      all = G.S.ideas.length;
+    box.hidden = !all || !!G.load;
+    if (box.hidden) return;
+    while (box.children.length < all) box.append(el('i'));
+    while (box.children.length > all) box.lastChild.remove();
+    [...box.children].forEach((i, n) => (i.className = n < G.ideas ? 'lit' : n < G.ideas + G.dimmed ? 'out' : ''));
+    box.setAttribute('aria-label', `${i18n.words.stats.ideas}: ${G.ideas}`);
   }
 
   function carry(G) {

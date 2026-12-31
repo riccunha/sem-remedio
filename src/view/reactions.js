@@ -300,7 +300,23 @@ export function createReactions(kit) {
       bubble('X' + n, myPlace().x - 0.5, 2.5 + Math.min(n, 6) * 0.08, myPlace().z, 0.9, me);
       if (n > 2) puff(myPlace().x, 0.6, myPlace().z, n, 2);
     },
+    idea() {
+      puff(myPlace().x, 1.2, myPlace().z, 5, 1.8);
+    },
+    dim() {
+      const p = myPlace();
+      bubble(say.fade, p.x + 0.3, 2.9, p.z, 1.3, me);
+      jolt(0.08);
+    },
+    relight() {
+      puff(myPlace().x, 2.1, myPlace().z, 6, 1.4);
+    },
+    cheer({ x }) {
+      bubble(say.goon, x, 2.5, -2.1, 2.4);
+    },
     win() {
+      /* above the roofs, where there is a horizon */
+      if (street.noParking && !state.calm) state.finale = { p: [myPlace().x - 13, 8.6, 4.6], t: [myPlace().x + 34, 5.2, 1], f: 52 };
       bubble(words.arrive[street.goal], myPlace().x + 0.3, 2.5, myPlace().z, 4, me);
       puff(myPlace().x, 1.2, myPlace().z, 14, 3);
     },

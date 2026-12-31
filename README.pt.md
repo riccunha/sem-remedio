@@ -48,14 +48,22 @@ Se te apanharem, há duas respostas. «Pois é, pois é» resulta sempre, e cust
 
 ![Três vizinhas param uma mulher com um cão: «Sempre se fez assim.» Dois botões: «Pois é, pois é» e «E a senhora?»](docs/images/gossips.png)
 
+## Ideias
+
+Há livros e lâmpadas pela rua. Cada ideia que apanhas fica acesa por cima da tua cabeça, dá-te paciência e devolve um pouco de cor à rua. Quando as vizinhas ficam com a última palavra, apaga-se uma. Quando ficas tu, volta a acender-se. No fim, valem mais do que chegar cedo.
+
+Em cada rua há também uma pessoa que só diz: «Vai lá. Depois conta-me como foi.»
+
+![Ao fundo da rua, luzes pequenas sobem por cima dos telhados, com socalcos no horizonte](docs/images/horizon.png)
+
 ## Em que ponto está
 
 É um fork do [Marginal](https://github.com/hugoguh/marginal), um jogo sobre os carros estacionados nos passeios dos Açores. Os carros estacionados, os sinais da câmara, as coroas e os poderes das personagens ficaram por lá.
 
-- **Feito:** as superstições, os aproveitadores, as coscuvilheiras, a cidade, os cartazes, o caminho até ao Instituto Horizonte e o nome.
+- **Feito:** as superstições, os aproveitadores, as coscuvilheiras, as ideias, o final, a cidade, os cartazes, o caminho até ao Instituto Horizonte e o nome.
 - **Ainda do Marginal:** as personagens, o trânsito na estrada e as casas que ocupam o passeio todo, onde se entra por uma porta e se sai pela outra.
 - **No código, mas fora desta rua:** tudo o que tem a ver com carros estacionados. O destino `bakery` ainda o usa, tal como os testes.
-- **A seguir:** ideias para apanhar pelo caminho, uma pessoa que te deseja sorte, e um final que se abre.
+- **A seguir:** afinar a dificuldade, e mais Lamego.
 
 ## Experimentar no computador
 

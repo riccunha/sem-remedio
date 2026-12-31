@@ -73,6 +73,9 @@ export const TUNE = {
     comeback: 6,
     moment: { from: 0.42, more: 0.28, wide: 0.2, steady: 0.3 },
   },
+  /* ideas. found, cheer: patience for picking one up, and for a kind word. near: how close the kind word is said, in meters.
+     many: at least this many on every street, `apart` meters from each other */
+  ideas: { found: 8, cheer: 12, near: 1.2, many: 6, apart: 9 },
   /* the first obstacle of each kind costs this much of its price: you had no way to know */
   firstTime: 0.5,
   /* a hit this soon after a driver could not see you, in seconds, is put down to the parked car */
@@ -83,7 +86,7 @@ export const TUNE = {
   trafficEvery: { least: 2.6, more: 3.2 },
   plank: 2.6,
   /* points. narrowFrom: gaps below this many centimeters count */
-  score: { win: 500, secondLeft: 3, meter: 4, crown: 60, patience: 3, narrowFrom: 120, narrowCm: 3, roadSecond: 4, bill: 20 },
+  score: { win: 500, idea: 150, secondLeft: 3, meter: 4, crown: 60, patience: 3, narrowFrom: 120, narrowCm: 3, roadSecond: 4, bill: 20 },
   /* where the sidewalk stops: from how far you can report it, and how far before it the sign goes */
   deadEnd: 9.5,
   endSign: 7.1,

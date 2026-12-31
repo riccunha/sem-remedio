@@ -263,6 +263,24 @@ export function createScenery(kit) {
   }
   const road = new T.Group(),
     farSide = new T.Group();
+  /* fields behind the houses, for when the camera rises above the roofs at the end */
+  if (street.noParking)
+    for (const side of [-1, 1]) {
+      const m = new MeshBuilder();
+      for (let x = X0; x < X1 + 90; x += 15)
+        for (let k = 0; k < 7; k++)
+          m.box(
+            x + 7.5,
+            -0.7 - k * 0.02,
+            side * (26 + k * 15) + 5,
+            15,
+            0.4,
+            15,
+            CITY.horizon.fields[(((x / 15) * 3 + k * 5 + 600) % CITY.horizon.fields.length) | 0],
+            { e: 1 },
+          );
+      (side > 0 ? farSide : scene).add(m.done());
+    }
   for (const i in chunks) {
     scene.add(chunks[i].g.done());
     road.add(chunks[i].rd.done());

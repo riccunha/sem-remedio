@@ -25,6 +25,9 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
     posts: [],
     doors: [],
     pastries: [],
+    /* books and lamps, and somebody who wishes you well */
+    ideas: [],
+    friend: null,
     omens: [],
     askers: [],
     gossips: [],
@@ -164,6 +167,10 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   for (let x = 23; x < S.end - 20; x += 36) if (!S.crossings.some((c) => Math.abs(c - x) < 15)) S.crossings.push(x);
   hangWires(S, b);
   placeTakers(S);
+  if (S.noParking) {
+    placeFriend(S);
+    placeIdeas(S);
+  }
   /* the stone is only there for the poem about the car */
   if (!S.noParking) S.stone = placeStone(S, dice(seed * 101 + 5));
   hangShutters(S);
@@ -208,27 +215,68 @@ function hangWires(S, b) {
       }
 }
 
-/* somebody to take each load, some houses on, with nothing else around. No place, no freeloader */
-function placeTakers(S) {
-  const [least, most] = TUNE.asker.far,
-    taken = [];
-  const free = (x) =>
+/* is there open sidewalk here, with nothing and nobody else around? taken: places already given away */
+function roomy(S, x, taken = []) {
+  return (
     S.segs.every((q) => q.z < -2.5 || x < q.x0 - 1.5 || x > q.x1 + 1.5) &&
     [S.cars, S.signs, S.posts, S.pastries, S.omens, S.boards].every((list) =>
       list.every((q) => Math.abs(q.x - x) > (q.hx || (list === S.cars ? CAR.hx : list === S.boards ? 1.6 : 0)) + 1),
     ) &&
-    /* the next one does not see you coming while you hand it over */
+    /* the next freeloader does not see you coming while you are busy here */
     S.askers.every((q) => q.x < x - 2 || q.x > x + TUNE.asker.sees + 1) &&
     S.gossips.every((q) => Math.abs(q.x - x) > 3.2) &&
-    taken.every((q) => Math.abs(q - x) > 3);
+    taken.every((q) => Math.abs(q - x) > 3)
+  );
+}
+
+/* somebody to take each load, some houses on, with nothing else around. No place, no freeloader */
+function placeTakers(S) {
+  const [least, most] = TUNE.asker.far,
+    taken = [];
   S.askers = S.askers.filter((a) => {
     for (let x = a.x + least; x < Math.min(a.x + most, S.shopX - 8); x += 0.5)
-      if (free(x)) {
+      if (roomy(S, x, taken)) {
         taken.push((a.to = x));
         return true;
       }
     return false;
   });
+}
+
+/* somebody who wishes you well, when most of it is behind you. Or earlier, if there is no better place */
+function placeFriend(S) {
+  const taken = S.askers.map((a) => a.to);
+  for (const [from, to] of [
+    [0.55, 0.92],
+    [0.2, 0.55],
+  ])
+    for (let x = S.shopX * from; x < S.shopX * to; x += 0.5)
+      if (roomy(S, x, taken)) {
+        S.friend = { x };
+        return;
+      }
+}
+
+/* ideas lie where a bakery street has pastries, one of them under a ladder now and then, and in the longest gaps between those */
+function placeIdeas(S) {
+  const idea = ({ id, x, z }) => ({ id, x, z, what: id % 2 ? 'book' : 'lamp', got: false });
+  S.ideas = S.pastries.map(idea);
+  S.pastries = [];
+  const people = [...S.askers.map((a) => a.to), ...(S.friend ? [S.friend.x] : [])],
+    lanes = [-1.9, -0.8, -1.4];
+  for (let id = 9000; S.ideas.length < TUNE.ideas.many; id++) {
+    let best = null,
+      most = TUNE.ideas.apart * 0.5;
+    for (let x = 8; x < S.shopX - 8; x += 0.5) {
+      const gap = Math.min(...S.ideas.map((i) => Math.abs(i.x - x)), x);
+      if (gap > most && roomy(S, x) && people.every((q) => Math.abs(q - x) > 1.2)) {
+        most = gap;
+        best = x;
+      }
+    }
+    if (best === null) break;
+    S.ideas.push(idea({ id, x: best, z: lanes[id % 3] }));
+  }
 }
 
 /* one small stone in the middle of the way, with nothing else around it. It stops nobody. It comes early, before
