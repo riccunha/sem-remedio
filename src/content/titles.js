@@ -3,6 +3,7 @@ export const TITLES = [
   ['homebody', (G) => G.S.noParking && G.over === 'snap'],
   ['parker', (G) => G.over === 'snap'],
   ['eel', (G) => G.narrow !== null && G.narrow <= G.W.hz * 200 + 6],
+  ['mirror', (G) => G.comebacks >= 2],
   ['news', (G) => G.questions >= 4],
   ['courier', (G) => G.delivered >= 2],
   ['jinxed', (G) => G.omens >= 3],

@@ -586,3 +586,40 @@ test('what you carry fits on every screen, next to the clock', async () => {
     await context.close();
   }
 });
+
+test('the two answers appear when the neighbors catch you, and work with a finger and with keys', async () => {
+  for (const [name, size] of Object.entries(SCREENS)) {
+    const touch = size[0] < 1200,
+      { page, context, errors } = await open({ size, locale: 'pt-PT', touch });
+    const caught = async () => {
+      await page.evaluate(() => globalThis.Game.begin('walker', 1));
+      await showing(page, 'play');
+      await page.evaluate(() => {
+        const { G } = globalThis.Game,
+          g = G.S.gossips[0];
+        /* they wait for an answer, so that a slow machine changes nothing */
+        G.untimed = true;
+        g.since = G.t;
+        G.x = g.x - 0.4;
+        G.z = -1.3;
+      });
+      await page.locator('#a-power').waitFor({ state: 'visible' });
+      await page.waitForTimeout(200);
+    };
+    await caught();
+    assert.equal(await page.locator('#acts button:visible').count(), 2);
+    assert.deepEqual(await clashes(page, ['#acts button', '#moment', '#bView', '#bSound', '#bPause', '.me', '.info', '#say.on']), [], name);
+    if (touch) await page.locator('#a-power').tap();
+    else await page.keyboard.press('2');
+    await page.waitForFunction(() => globalThis.Game.G.comebacks === 1 && !globalThis.Game.G.chat);
+    await page.waitForTimeout(150);
+    assert.equal(await page.locator('#acts button:visible').count(), 0);
+    if (!touch) {
+      await caught();
+      await page.keyboard.press('1');
+      await page.waitForFunction(() => globalThis.Game.G.questions === 2);
+    }
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+});

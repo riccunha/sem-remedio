@@ -224,6 +224,16 @@ export function createReactions(kit) {
       jolt(0.12);
       bubble(say.lookwho, p.x, p.y, p.z, 1.6);
     },
+    comeback({ id }) {
+      const p = gossipPlace(id);
+      jolt(0.1);
+      bubble(say.oh, p.x, p.y, p.z, 2);
+      puff(p.x, 1.4, p.z, 7, 2);
+    },
+    rude({ id }) {
+      const p = gossipPlace(id);
+      bubble(say.manners, p.x, p.y, p.z, 1.4);
+    },
     sneak() {
       puff(myPlace().x, 0.4, myPlace().z, 4, 1.2);
     },

@@ -17,10 +17,16 @@ export function createMood({ G, W, say }) {
     G.bonus += TUNE.streak.points * G.streak;
     say('streak', { n: G.streak });
   };
+  /* patience for something this street is about. Learning costs less: the first `id` of each kind is cheaper */
+  const met = {};
+  const hurt = (kind, id, n) => {
+    met[kind] ??= id;
+    feel(-n * (met[kind] === id ? TUNE.firstTime : 1));
+  };
   const soothe = (n) => feel(n * (W.soothe || 1));
   /* an accident ends the streak */
   const endStreak = () => {
     streakEnds = 0;
   };
-  return { feel, soothe, streak, endStreak };
+  return { feel, hurt, soothe, streak, endStreak };
 }

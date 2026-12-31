@@ -563,6 +563,36 @@ h2 {
     inset 0 -5px 0 #c98f1c,
     0 0 0 3px var(--deep);
 }
+/* the time to answer. The gold part is when asking it back works */
+#moment {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 10px;
+  background: var(--deep);
+  box-shadow: 0 0 0 2px #fff;
+}
+/* it needs a little room under what is being said */
+#say:has(~ #acts #moment:not([hidden])) {
+  margin-bottom: 26px;
+}
+#moment i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--gold);
+}
+#moment u {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 5px;
+  margin-left: -2px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--deep);
+  transition: left 0.09s linear;
+}
 /* something for the council: the blue of its own signs */
 #acts .tip {
   background: #1f6fb5;

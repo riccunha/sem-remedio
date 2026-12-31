@@ -1,27 +1,72 @@
 /* Gossips: three neighbors with the whole sidewalk between them. They take turns between watching the street and whispering.
-   Walk in while they watch and you stay for the questions. While they whisper they see nobody, so that is the time to
-   slip through. The road is always safe. Each group asks once.
-   Needs from the rules kit: G, S, say, feel, soothe, streak, endStreak, box. */
+   Walk in while they watch and you stay for two remarks. While they whisper they see nobody, so that is the time to slip
+   through. The road is always safe. Each group catches you once.
+   There are two answers to a remark. "I know, I know" always works: it is quick, and costs a little patience. "And you?"
+   only works at the right moment, and then they have nothing more to say. At the wrong one, you are the rude one.
+   Needs from the rules kit: G, S, say, feel, hurt, soothe, streak, endStreak, box. */
 import { TUNE } from './tune.js';
 
-export function createGossips({ G, S, say, feel, soothe, streak, endStreak, box }) {
+export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box }) {
   const T = TUNE.gossip;
-  const question = (id) => {
-    feel(-T.hurt);
-    /* a different one each time, and not the same first one on every street */
-    say('question', { id, n: S.seed + G.questions });
-    G.questions++;
+  const remark = (c) => {
+    /* another one each time, and not the same first one on every street */
+    c.n = S.seed + G.questions++;
+    c.t = 0;
+    c.open = true;
+    /* the right moment, as parts of the time there is: never at once, since the remark has to be read first */
+    c.from = T.moment.from + (((c.n * 37) % 11) / 10) * T.moment.more;
+    c.to = c.from + (G.steady ? T.moment.steady : T.moment.wide);
+    say('question', { id: c.id, n: c.n });
   };
-  /* the questions, one after the other, while you stand there */
+  /* the remark is dealt with. A short silence, and then the next one, or you may go */
+  const settle = (c, pause) => {
+    c.open = false;
+    c.left--;
+    c.pause = pause;
+  };
+  const release = (c, quiet) => {
+    G.chat = null;
+    G.lock = 0;
+    if (!quiet) say('released', { id: c.id });
+  };
+  const rightMoment = (c) => G.untimed || (c.t / T.each >= c.from - 0.03 && c.t / T.each <= c.to + 0.03);
+  /* what the two buttons do. True if there was something to answer */
+  const answer = (how) => {
+    const c = G.chat;
+    if (!c || !c.open) return false;
+    const { id, n } = c;
+    if (how === 'nod') {
+      hurt('gossip', id, T.nod);
+      say('nod', { id });
+      settle(c, 0.35);
+    } else if (rightMoment(c)) {
+      G.comebacks++;
+      S.gossips.find((g) => g.id === id).silenced = true;
+      soothe(T.comeback);
+      say('comeback', { id, n });
+      streak();
+      release(c, true);
+    } else {
+      hurt('gossip', id, T.rude);
+      say('rude', { id });
+      settle(c, 1.4);
+    }
+    return true;
+  };
   const stepChat = (dt) => {
     const c = G.chat;
-    c.t += dt;
-    if (c.t < T.each) return;
-    c.t = 0;
-    if (--c.left > 0) question(c.id);
-    else {
-      G.chat = null;
-      say('released', { id: c.id });
+    G.lock = Math.max(G.lock, 0.1);
+    if (c.open) {
+      /* without a clock, they wait for you */
+      if (!G.untimed) c.t += dt;
+      if (c.t < T.each) return;
+      hurt('gossip', c.id, T.silent);
+      settle(c, 0.2);
+    } else {
+      c.pause -= dt;
+      if (c.pause > 0) return;
+      if (c.left > 0) remark(c);
+      else release(c);
     }
   };
   const stepGossips = (dt) => {
@@ -48,11 +93,11 @@ export function createGossips({ G, S, say, feel, soothe, streak, endStreak, box 
       if (among && mood === 'watch') {
         g.done = true;
         G.vx = G.vz = 0;
-        G.lock = Math.max(G.lock, T.each * T.questions);
-        G.chat = { id: g.id, left: T.questions, t: 0 };
+        G.lock = Math.max(G.lock, 0.1);
+        G.chat = { id: g.id, left: T.questions };
         endStreak();
         say('caught', { id: g.id });
-        question(g.id);
+        remark(G.chat);
       } else if (among) g.near = true;
       else if (g.near && me.x > g.x) {
         /* out on the other side, and nobody noticed */
@@ -65,5 +110,5 @@ export function createGossips({ G, S, say, feel, soothe, streak, endStreak, box 
       } else g.near = false;
     }
   };
-  return { stepGossips };
+  return { stepGossips, answer };
 }

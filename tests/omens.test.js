@@ -19,7 +19,7 @@ test('each superstition costs patience once, and stops nobody', () => {
       assert.equal(on(events, 'omen').length, 1, `${who} ${k}`);
       assert.equal(G.omens, 1);
       const idle = 5 * TUNE.drain.idle;
-      assert.ok(Math.abs(100 - G.patience - TUNE.omen.hurt[k] - idle) < 0.1, `${who} ${k}: ${G.patience}`);
+      assert.ok(Math.abs(100 - G.patience - TUNE.omen.hurt[k] * TUNE.firstTime - idle) < 0.1, `${who} ${k}: ${G.patience}`);
       assert.ok(G.x > 7, `${who} was stopped`);
     }
 });

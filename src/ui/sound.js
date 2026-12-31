@@ -169,6 +169,16 @@ const S = {
   question() {
     [440, 494, 659].forEach((f, i) => tone(f, 0.15 + i * 0.09, 0.12, 'triangle', 0.4));
   },
+  nod() {
+    tone(330, 0, 0.1, 'triangle', 0.35);
+    tone(294, 0.1, 0.14, 'triangle', 0.35);
+  },
+  comeback() {
+    [523, 659, 988, 1319].forEach((f, i) => tone(f, i * 0.08, 0.24, 'square', 0.35));
+  },
+  rude() {
+    tone(196, 0, 0.3, 'sawtooth', 0.3, 130);
+  },
   sneak() {
     [659, 784, 988].forEach((f, i) => tone(f, i * 0.07, 0.14, 'triangle', 0.35));
   },
