@@ -8,9 +8,9 @@ export default {
   homeandroid: 'Android: menu ⋮, then Add to Home screen or Install app.',
   newTitle: "What's new",
   news: {
+    '0.15.0': 'The real way down: the town hall, the castle, two churches and the avenue.',
     '0.14.0': 'The old ladies put their buckets away. Now they only look, which is worse.',
     '0.13.0': 'Old ladies at the windows, strange things on the sidewalk, and a harder street.',
-    '0.12.0': 'Ideas to pick up, and to keep the neighbors from putting out.',
   },
   self: 'English',
   fiction: 'A work of fiction. The superstitions are based on a true story.',
@@ -31,7 +31,7 @@ export default {
       name: 'Get to class',
       sub: 'Town hall to the Institute, by 9:00',
       closes: 'Class at 9:00',
-      start: 'Town hall to class. 180 meters, and everybody knows you.',
+      start: 'Town hall to class. Not even 200 meters, and everybody knows you.',
       win: ['You made it to class', 'You are on time. The whole town is talking about it.'],
       closed: ['Class has started', 'You walk in late. Everybody turns. Your aunt will know by tomorrow.'],
       snap: ['You went back home', 'Patience hit zero. They always said you would.'],
@@ -395,5 +395,6 @@ export default {
     },
     arrive: { bakery: 'BREAD!', school: 'PRESENT!' },
     shopSign: { bakery: 'BAKERY', school: 'HORIZONTE' },
+    hall: 'TOWN HALL',
   },
 };

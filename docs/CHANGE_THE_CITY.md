@@ -8,7 +8,9 @@ Cars on sidewalks are not a local problem. Everything that makes the game look l
    - `crest`: the coat of arms, one letter for each pixel, with the colors below it. 18 by 18 pixels at most.
    - `houses`: colors and heights, in the order they line up. The options are at the top of `src/view/buildings.js`: old roof tiles, balconies, shutters, chimneys.
    - `stone`: the walls. Dark for lava, grey for granite, pale for limestone.
-   - `flowers`, `sky`, `poster` (the billboards) and `horizon`: the water, the fields and the hills at the end of the street. No hills? Leave the list empty.
+   - `flowers`, `sky`, `poster` (the billboards) and `horizon`: the water, the fields and the hills at the end of the street. No hills? Leave the list empty. `sanctuary` and `tower` are optional: a church on a hill far away, and a castle over the roofs.
+
+   - `route`: the walk itself, one stretch after another. For each one, how many meters it is in real life, its street sign, which `houses` it has, and what is across the road: a garden, a church, shops. The street of the game is shorter and keeps the proportions. What can go there is drawn in `src/view/landmarks.js`: change it, or leave `across` empty and there will be houses.
 
    In `words.js`, in every language: `sender` (who pays for the billboards), `slogans` (two lines each, five or more, the best one first) and `flowers` (what is said when you bump into them).
 3. **Switch to it.** `src/content/city.js` has one line. Change the name of the folder there.

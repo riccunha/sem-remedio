@@ -124,9 +124,12 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
       wide = true;
     },
   };
-  b.seg('house', 14);
+  if (errand.from && !plan) b.seg(errand.from, 27);
+  else {
+    b.seg('house', 14);
+    b.seg(b.plain(), 5);
+  }
   b.ramp(-3);
-  b.seg(b.plain(), 5);
   const names = [...(errand.blocks || Object.keys(BLOCKS).filter((name) => !['asker', 'gossips', 'window'].includes(name))), ...OFTEN],
     order = plan ? [...plan] : [];
   const mix = (c) => {

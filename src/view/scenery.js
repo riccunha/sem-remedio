@@ -3,6 +3,7 @@ import { TUNE } from '../rules/tune.js';
 import { PROPS } from '../content/props.js';
 import { ERRANDS } from '../content/errands.js';
 import { CITY } from '../content/city.js';
+import { createLandmarks, stretches } from './landmarks.js';
 
 export function createScenery(kit) {
   const { T, words, street, scene, plate, MeshBuilder, glow, random, pick, tuft, house, stoneWall, hedge, bush, hydra, pole, wire } = kit;
@@ -15,12 +16,40 @@ export function createScenery(kit) {
       const i = Math.floor(x / CH);
       return (chunks[i] = chunks[i] || { g: new MeshBuilder(), rd: new MeshBuilder(), far: new MeshBuilder() });
     };
+  /* which part of the walk this is */
+  const landmarks = createLandmarks(kit),
+    route = stretches(CITY.route, X0, street.shopX, X1),
+    on = (x) => route.find((r) => x < r.x1) || route[route.length - 1];
   for (let x = X0; x < X1; x += 8) {
     const c = ck(x + 4);
     c.g.box(x + 4, -0.3, -2, 8, 0.42, 4, '#77766f');
     c.g.box(x + 4, -0.25, -14, 8, 0.3, 22, '#7ba05a');
-    c.rd.box(x + 4, -0.4, 5, 8, 0.4, 9.98, '#4e525c');
+    c.rd.box(x + 4, -0.4, 5, 8, 0.4, 9.98, on(x + 4).cobbles ? '#5b5a58' : '#4e525c');
     c.g.box(x + 4, -0.3, 12, 8, 0.42, 4, '#77766f');
+  }
+  /* old streets are paved with little cubes of granite */
+  const setts = [];
+  if (route.some((r) => r.cobbles)) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 96;
+    const q = c.getContext('2d');
+    q.fillStyle = '#45443f';
+    q.fillRect(0, 0, 96, 96);
+    for (let i = 0; i < 16; i++)
+      for (let j = 0; j < 17; j++) {
+        q.fillStyle = pick(['#6a6965', '#64635f', '#716f6a', '#5e5d5a', '#696560']);
+        q.fillRect(i * 6, j * 6 - (i % 2) * 3, 5, 5);
+      }
+    for (const r of route.filter((p) => p.cobbles)) {
+      const t = new T.CanvasTexture(c);
+      t.wrapS = t.wrapT = T.RepeatWrapping;
+      t.repeat.set((r.x1 - r.x0) / 2.6, 9.9 / 2.6);
+      const m = new T.Mesh(new T.PlaneGeometry(r.x1 - r.x0, 9.9), new T.MeshLambertMaterial({ map: t }));
+      m.rotation.x = -Math.PI / 2;
+      m.position.set((r.x0 + r.x1) / 2, 0.004, 5);
+      m.receiveShadow = true;
+      setts.push(m);
+    }
   }
   for (const z of [-0.1, 10.1])
     for (let x = X0; x < X1;) {
@@ -36,7 +65,16 @@ export function createScenery(kit) {
   }
   for (let i = 0; i < (X1 - X0) * 4; i++) {
     const x = X0 + random() * (X1 - X0);
-    ck(x).rd.box(x, 0, 0.2 + random() * 9.6, 0.1 + random() * 0.9, 0.006, 0.05 + random() * 0.16, pick(['#565b66', '#484c56', '#5d626d', '#525762']));
+    if (!on(x).cobbles)
+      ck(x).rd.box(
+        x,
+        0,
+        0.2 + random() * 9.6,
+        0.1 + random() * 0.9,
+        0.006,
+        0.05 + random() * 0.16,
+        pick(['#565b66', '#484c56', '#5d626d', '#525762']),
+      );
   }
   {
     const c = document.createElement('canvas');
@@ -135,7 +173,8 @@ export function createScenery(kit) {
   /* a house with the next look in line */
   const dwelling = ({ m, s, w, x, o }, looks, more) => {
     hp = (hp + 1 + (s.v % 2)) % HS.length;
-    HS[looks ? looks[hp % 2] : hp](m, x, w - 0.1, { ...o, doorIndex: s.v % Math.max(2, Math.round((w - 0.1) / 2.3)), ...more });
+    const own = looks || on(x).houses;
+    HS[own[hp % own.length]](m, x, w - 0.1, { ...o, doorIndex: s.v % Math.max(2, Math.round((w - 0.1) / 2.3)), ...more });
   };
   const garageDoor = (m, s) => {
     const X = s.garage;
@@ -197,9 +236,14 @@ export function createScenery(kit) {
         .box(s.x0 + 7.62, 2.42, -6.51, 0.2, 0.18, 0.02, '#ffffff');
       for (let i = 0; i < 4; i++) bush(m, s.x0 + 1.6 + i * 3.1, 1.4, -8.6, 1.3);
     },
-    hedge({ m, s, w, far, o }) {
+    hedge(place) {
+      const { m, s, w, far, o } = place;
+      if (!on(place.x).green) return kinds.wall(place);
       hedge(m, s.x0 + 0.05, s.x1 - 0.05, 2.5 + (s.v % 4) * 0.15, o);
       for (let i = 0; i < w / 4; i++) bush(m, s.x0 + 2 + i * 4, 2.2, far ? 17 : -5.4, 1.2 + random() * 0.5);
+    },
+    hall({ m, s }) {
+      landmarks.hall(m, s);
     },
     shop({ m, s, w, x }) {
       ERRANDS[street.goal].building(kit, m, s, x, w);
@@ -219,11 +263,30 @@ export function createScenery(kit) {
     }
   }
   for (const s of street.segs) build(ck((s.x0 + s.x1) / 2).g, s);
-  for (let a = X0; a < X1;) {
-    const k = pick(['house', 'house', 'house', 'wall', 'hedge']),
-      w = 8 + random() * 3;
-    build(ck(a + w / 2).far, { k, x0: a, x1: a + w, z: 14, v: (random() * 99) | 0 }, 1);
-    a += w;
+  /* across the road: what the town has there, in order, and houses in what is left */
+  for (const r of route) {
+    let a = r.x0;
+    const houses = (to) => {
+      while (to - a > 0.5) {
+        const w = to - a < 14 ? to - a : 8 + random() * 3;
+        build(ck(a + w / 2).far, { k: w < 5 ? 'wall' : 'house', x0: a, x1: a + w, z: 14, v: (random() * 99) | 0 }, 1);
+        a += w;
+      }
+    };
+    const planned = r.across.reduce((n, q) => n + (q.wide || 0), 0),
+      gap = Math.max(0, r.x1 - r.x0 - planned) / (r.across.length + 1);
+    for (const { is, wide } of r.across) {
+      if (wide) houses(a + gap);
+      const to = wide ? a + wide : r.x1;
+      landmarks.across[is](ck((a + to) / 2).far, a, to, street.shopX - 7);
+      a = to;
+    }
+    houses(r.x1);
+    if (r.above) landmarks.above[r.above](ck((r.x0 + r.x1) / 2).g, r.x0 + (r.x1 - r.x0) * 0.6);
+    if (r.lamps) for (let x = r.x0 + 5; x < r.x1; x += 13) landmarks.lamp(ck(x).far, x, 11);
+    /* its name, on the first house with room for it */
+    const first = r.name && street.segs.find((s) => s.x0 >= r.x0 && s.z < -2.5);
+    if (first) landmarks.streetSign(ck(first.x0).g, r.name, first.x0 + 0.3);
   }
   for (let x = X0; x < X1; x += 4.6)
     bush(
@@ -277,6 +340,7 @@ export function createScenery(kit) {
     for (let i = 0; i < 6; i++) m.box(x, 0, 0.9 + i * 1.5, 2 * TUNE.crossing, 0.014, 0.75, '#e4e6ea');
     road.add((crosswalks[x] = m.done()));
   }
+  setts.forEach((m) => road.add(m));
   scene.add(road, farSide);
   /* hills, sea and sky travel with you */
   const sky = new MeshBuilder(),
@@ -307,19 +371,32 @@ export function createScenery(kit) {
           .box(x + 1.3, (a + d) / 2, z + 1.3, 1.1, 0.8, 1.4, horizon.walls, { e: 1 })
           .box(x + 1.3, (a + d) / 2 + 0.8, z + 1.3, 1.2, 0.4, 1.5, horizon.roofs, { e: 1 });
     }
+  if (horizon.sanctuary) landmarks.sanctuary(sky, horizon.sanctuary.x, horizon.sanctuary.z, hh);
   for (let i = 0; i < 16; i++) {
     const z = -60 + i * 9 + random() * 6,
       y = 17 + random() * 13;
     for (let k = 0; k < 5; k++)
       sky.box(168, y + random() * 1.6, z + k * 2.6, 1, 1.1 + random() * 1.4, 3.6 + random() * 3, pick(['#ffffff', '#e6ebee', '#d5dde3']), { e: 1 });
   }
-  const skyDome = sky.done();
-  skyDome.children.forEach((m) => {
-    m.material = glow.clone();
-    m.material.fog = false;
-    m.material.side = T.DoubleSide;
-    m.frustumCulled = false;
-  });
+  const skyDome = sky.done(),
+    flat = (m) => {
+      m.material = glow.clone();
+      m.material.fog = false;
+      m.material.side = T.DoubleSide;
+      m.frustumCulled = false;
+    };
+  skyDome.children.forEach(flat);
+  /* what is far, but not so far that you never get past it: it slides off behind the houses on the way */
+  const passing = new MeshBuilder();
+  if (horizon.tower) landmarks.tower(passing, horizon.tower);
+  const passed = passing.done();
+  passed.children.forEach(flat);
+  skyDome.add(passed);
+  const walkPast = (x) => {
+    const k = Math.max(0, x) / 100;
+    passed.position.z = -30 * k * k;
+    passed.visible = k < 1.3;
+  };
   scene.add(skyDome);
   /* the street as an abyss: built the first time it is asked for */
   let cliffG = null;
@@ -422,5 +499,5 @@ export function createScenery(kit) {
     group.p = p;
     return group;
   });
-  return { X0, X1, farSide, skyDome, thin, plank, doorMeshes, pastryMeshes, crosswalks, showCliff };
+  return { X0, X1, farSide, skyDome, walkPast, thin, plank, doorMeshes, pastryMeshes, crosswalks, showCliff };
 }

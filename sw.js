@@ -97,6 +97,7 @@ const FILES = [
   'src/view/effects.js',
   'src/view/gossips.js',
   'src/view/kit.js',
+  'src/view/landmarks.js',
   'src/view/light.js',
   'src/view/omens.js',
   'src/view/people.js',

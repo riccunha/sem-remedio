@@ -5,6 +5,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { CITY } from '../src/content/city.js';
 import { LANGUAGES } from '../src/ui/i18n.js';
 import { createKit } from '../src/view/kit.js';
+import { createLandmarks, stretches } from '../src/view/landmarks.js';
+import { buildStreet } from '../src/rules/street.js';
 
 const src = new URL('../src/', import.meta.url),
   cities = readdirSync(new URL('content/cities/', src));
@@ -37,7 +39,11 @@ const HOUSE = [
 ];
 const shape = (v) =>
   Array.isArray(v) ? 'list' : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).map((k) => [k, shape(v[k])])) : typeof v;
-const { F } = createKit({ T: new Proxy({}, { get: () => class {} }), street: { seed: 1 } });
+const kit = createKit({ T: new Proxy({}, { get: () => class {} }), street: { seed: 1 } }),
+  { F } = kit,
+  { across, above } = createLandmarks(kit);
+/* a town may have these on its horizon, or not */
+const MAYBE = ['sanctuary', 'tower'];
 
 for (const name of cities) {
   const { default: city } = await import(`../src/content/cities/${name}/index.js`);
@@ -61,7 +67,8 @@ for (const name of cities) {
     assert.ok(rows.length <= 18 && rows[0].length <= 18, 'the crest does not fit on the sign');
     for (const [part, needs] of Object.entries(NEEDS)) {
       assert.ok(city[part], `${part} is missing`);
-      assert.deepEqual(shape(city[part]), needs, part);
+      const found = Object.fromEntries(Object.entries(city[part]).filter(([key]) => !MAYBE.includes(key)));
+      assert.deepEqual(shape(found), needs, part);
       for (const [key, v] of Object.entries(city[part])) if (Array.isArray(v) && key !== 'hills') assert.ok(v.length, `${part}.${key} is empty`);
     }
     assert.ok(city.houses.length > 3 && city.houses.every((h) => h.wall && h.height), 'houses');
@@ -73,6 +80,36 @@ for (const name of cities) {
       }
   });
 }
+
+for (const name of cities) {
+  const { default: city } = await import(`../src/content/cities/${name}/index.js`);
+  test(`the walk through ${name} can be drawn`, () => {
+    for (const { meters, name: sign, houses, across: there, above: up } of city.route) {
+      assert.ok(meters > 0 && houses.length, 'meters and houses');
+      for (const i of houses) assert.ok(city.houses[i], `there is no house number ${i}`);
+      for (const letter of sign || '') assert.ok(letter === ' ' || F[letter], `no pixel letter for "${letter}" in ${sign}`);
+      for (const { is } of there) assert.ok(across[is], `nothing draws "${is}" across the road`);
+      if (up) assert.ok(above[up], `nothing draws "${up}" above the houses`);
+    }
+    const { shopX, end } = buildStreet(1, 'school'),
+      parts = stretches(city.route, -40, shopX, end);
+    assert.equal(parts[0].x0, -40);
+    assert.equal(parts[parts.length - 1].x1, end);
+    for (const [i, part] of parts.entries()) {
+      if (i) assert.ok(Math.abs(part.x0 - parts[i - 1].x1) < 1e-9, 'one stretch starts where the last one stops');
+      const wide = part.across.reduce((n, q) => n + (q.wide || 0), 0);
+      assert.ok(wide <= part.x1 - part.x0, `${part.name}: more across the road than fits`);
+    }
+  });
+}
+
+test('the walk to school starts at the town hall', () => {
+  for (const seed of [1, 2, 3]) {
+    const [first] = buildStreet(seed, 'school').segs;
+    assert.equal(first.k, 'hall');
+    assert.ok(first.x0 < 0 && first.x1 > 0, 'right behind you');
+  }
+});
 
 test('the name, the slogans and the sender of the billboards are only in the town folder', () => {
   const own = Object.values(CITY.words).flatMap(({ sender, slogans, flowers }) => [sender, flowers, ...slogans.map((lines) => lines[0])]);

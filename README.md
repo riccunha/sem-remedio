@@ -62,6 +62,14 @@ She has a cushion on the sill and nothing to do but look. She sees the whole str
 
 The best ones tend to lie under ladders, and in full view of a window.
 
+## The walk
+
+The street follows the real way down from the town hall, a third as long: the garden, Praça do Comércio, Rua de Almacave with its two churches under the castle, the shops of Rua da Olaria, and the avenue with trees down the middle. The steps of the sanctuary are always at the end of the view.
+
+![Four views of the walk: the town hall, a church with a bell tower, the shops, and a fountain where two stone neighbors whisper](docs/images/walk.jpg)
+
+It is a caricature and not a map: everything is on one straight street, and the fountain on the avenue is invented, although the town does have statues known for whispering.
+
 ## Where it stands
 
 This is a fork of [Marginal](https://github.com/hugoguh/marginal), a game about cars parked on the sidewalk in the Azores. The parked cars, the council signs, the crowns and the character powers stayed there.
@@ -81,7 +89,7 @@ This is a fork of [Marginal](https://github.com/hugoguh/marginal), a game about 
 
 ## Fiction
 
-The street, the school and everyone in it are invented. It is not the real route, and the billboards and the coat of arms are parody. The game has no link to any town council, school or tourism body.
+The school and everyone on the street are invented. The walk borrows the names and the order of real streets, but it is a caricature of them, and the school is not a portrait of any real one. The billboards and the coat of arms are parody. The game has no link to any town council, school or tourism body.
 
 ## License
 

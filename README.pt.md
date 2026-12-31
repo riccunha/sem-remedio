@@ -62,6 +62,14 @@ Tem uma almofada no parapeito e nada para fazer, a não ser ver quem passa. Vê 
 
 As melhores costumam estar debaixo de escadas, e bem à vista de uma janela.
 
+## O caminho
+
+A rua segue a descida verdadeira desde a Câmara, com um terço do comprimento: o jardim, a Praça do Comércio, a Rua de Almacave com as duas igrejas por baixo do castelo, as lojas da Rua da Olaria e a avenida com as árvores ao meio. O escadório do santuário está sempre ao fundo.
+
+![Quatro vistas do caminho: a Câmara, uma igreja com torre sineira, as lojas e uma fonte onde duas vizinhas de pedra cochicham](docs/images/walk.jpg)
+
+É uma caricatura e não um mapa: está tudo numa rua só e a direito, e a fonte da avenida é inventada, embora a cidade tenha mesmo estátuas com fama de cochichar.
+
 ## Em que ponto está
 
 É um fork do [Marginal](https://github.com/hugoguh/marginal), um jogo sobre os carros estacionados nos passeios dos Açores. Os carros estacionados, os sinais da câmara, as coroas e os poderes das personagens ficaram por lá.
@@ -77,7 +85,7 @@ As melhores costumam estar debaixo de escadas, e bem à vista de uma janela.
 
 ## Ficção
 
-A rua, a escola e quem lá anda são inventados. Não é o percurso real, e os cartazes e o brasão são uma paródia. O jogo não tem ligação a nenhuma câmara, escola ou entidade de turismo.
+A escola e quem anda na rua são inventados. O caminho usa os nomes e a ordem de ruas verdadeiras, mas é uma caricatura delas, e a escola não retrata nenhuma escola real. Os cartazes e o brasão são uma paródia. O jogo não tem ligação a nenhuma câmara, escola ou entidade de turismo.
 
 ## Licença
 
