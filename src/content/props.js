@@ -52,6 +52,31 @@ export const PROPS = {
       }
     },
   },
+  /* A painter's ladder, leaning on the wall. Only its feet are solid; see omens.js for what is under it. */
+  ladder: {
+    belongs: true,
+    hx: 0.34,
+    hz: 0.08,
+    draw(kit, m, p) {
+      const top = 3.3,
+        reach = -2.68 - p.z,
+        n = 22;
+      for (let i = 0; i < n; i++)
+        for (const s of [-1, 1]) m.box(p.x + s * 0.29, 0.15 + (i * top) / n, p.z + (reach * (i + 0.5)) / n, 0.08, top / n + 0.02, 0.13, '#d9a052');
+      for (let i = 1; i < 10; i++) m.box(p.x, 0.15 + (i * top) / 10, p.z + (reach * i) / 10, 0.54, 0.06, 0.09, '#b9803a');
+      /* the pot of paint, on a hook, and some of it on the sidewalk */
+      m.cyl(p.x + 0.44, 1.3, p.z + reach * 0.42, 0.12, 0.22, '#e8ecef', { n: 10 }).box(
+        p.x + 0.44,
+        1.52,
+        p.z + reach * 0.42,
+        0.2,
+        0.03,
+        0.2,
+        '#3f8fd0',
+      );
+      m.box(p.x + 0.5, 0.155, p.z - 0.75, 0.24, 0.015, 0.18, '#3f8fd0').box(p.x + 0.3, 0.155, p.z - 0.95, 0.1, 0.015, 0.1, '#3f8fd0');
+    },
+  },
   /* A tree in a square hole. */
   tree: {
     hx: 0.42,

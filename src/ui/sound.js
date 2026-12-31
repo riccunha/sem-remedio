@@ -153,6 +153,13 @@ const S = {
   curb() {
     tone(110, 0, 0.12, 'square', 0.4);
   },
+  cat() {
+    tone(620, 0, 0.16, 'triangle', 0.4, 940);
+    tone(940, 0.16, 0.3, 'triangle', 0.4, 520);
+  },
+  omen() {
+    [440, 415, 311].forEach((f, i) => tone(f, i * 0.12, 0.22, 'sawtooth', 0.25));
+  },
   door() {
     tone(180, 0, 0.35, 'sawtooth', 0.18, 330);
   },

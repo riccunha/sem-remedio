@@ -26,6 +26,10 @@ export const EVENTS = {
   squeezed: ['cm'],
   pastry: ['id'],
   curb: [],
+  /* a black cat sets off, about to cross in front of you */
+  cat: ['id', 'x'],
+  /* bad luck. k: ladder, salt or cat */
+  omen: ['id', 'k', 'x'],
   road: [],
   sidewalk: [],
   honk: ['id'],

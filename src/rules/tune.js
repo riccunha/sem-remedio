@@ -45,6 +45,9 @@ export const TUNE = {
      0: drivers always see you. Infinity: a parked car hides everybody */
   blind: 5,
   seenOver: 1.5,
+  /* superstitions. hurt: patience, once each. cat: it sets off when you are `near` meters away, plus `lead` seconds of walking.
+     It takes `runs` seconds to cross the street, and its path is bad luck until `stays` seconds after it set off */
+  omen: { hurt: { ladder: 7, salt: 5, cat: 9 }, cat: { near: 0.8, lead: 1.2, runs: 3.2, stays: 4 } },
   /* a hit this soon after a driver could not see you, in seconds, is put down to the parked car */
   lateSight: 1,
   /* good things in a row, each within so many seconds of the last one, score more and more */

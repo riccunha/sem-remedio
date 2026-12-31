@@ -212,6 +212,14 @@ export function createReactions(kit) {
     curb() {
       jolt(0.1);
     },
+    cat({ x }) {
+      bubble(say.meow, x, 1.9, -1.9, 1.1);
+    },
+    omen() {
+      jolt(0.2);
+      bubble(say.luck, myPlace().x + 0.3, 2.6, myPlace().z, 1.6, me);
+      puff(myPlace().x, 0.8, myPlace().z, 6, 2);
+    },
     honk({ id }) {
       const t = traffic[id];
       if (t) bubble(say.honk, t.position.x, 2.4, t.position.z, 1.1, t);

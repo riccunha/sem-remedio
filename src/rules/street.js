@@ -1,7 +1,7 @@
 /* Builds a street: the same number always gives the same street.
    x runs along the street, z across it: z < 0 is sidewalk, z = 0 is the edge of the curb, z > 0 is road. */
 import { TUNE, CAR, PICKUP, SIGN } from './tune.js';
-import { BLOCKS } from '../content/blocks.js';
+import { BLOCKS, OFTEN } from '../content/blocks.js';
 import { PROPS } from '../content/props.js';
 import { ERRANDS } from '../content/errands.js';
 
@@ -24,6 +24,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
     posts: [],
     doors: [],
     pastries: [],
+    omens: [],
     ramps: [],
     crossings: [],
     bays: [],
@@ -70,6 +71,16 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
     pastry(x, z) {
       S.pastries.push({ id: id++, x, z, got: false });
     },
+    /* a superstition: k is 'salt' or 'cat'. A ladder is also something solid, so it has its own */
+    omen(k, x, z, hx, hz) {
+      S.omens.push({ id: id++, k, x, z, hx, hz });
+    },
+    /* a ladder against the wall, with its feet at z. The bad luck is between them */
+    ladder(x, z) {
+      b.prop('ladder', x, z);
+      const front = z - PROPS.ladder.hz;
+      b.omen('ladder', x, (TUNE.wall + front) / 2, 0.2, (front - TUNE.wall) / 2);
+    },
     ramp(x, more) {
       S.ramps.push({ x, hw: 0.85, ...more });
     },
@@ -96,7 +107,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   b.seg('house', 14);
   b.ramp(-3);
   b.seg(b.plain(), 5);
-  const names = Object.keys(BLOCKS),
+  const names = [...Object.keys(BLOCKS), ...OFTEN],
     order = plan ? [...plan] : [];
   const deal = () => {
     const c = [...names];
@@ -167,6 +178,7 @@ function hangWires(S, b) {
       2.7,
     ) ||
     near(S.ramps, x, 1.3) ||
+    near(S.omens, x, 1.6) ||
     S.segs.some((q) => q.z > -2.5 && x > q.x0 - 1.6 && x < q.x1 + 1.6);
   for (let x = -10; x < S.end; x += 19)
     for (const d of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5])
@@ -184,7 +196,9 @@ function placeStone(S, r) {
   for (let x = 11; x < S.shopX - 14; x += 0.5)
     if (
       S.segs.every((q) => q.z < -2.5 || x < q.x0 - 2 || x > q.x1 + 2) &&
-      [S.cars, S.signs, S.posts, S.pastries].every((list) => list.every((q) => Math.abs(q.x - x) > (q.hx || (list === S.cars ? CAR.hx : 0)) + 1.6)) &&
+      [S.cars, S.signs, S.posts, S.pastries, S.omens].every((list) =>
+        list.every((q) => Math.abs(q.x - x) > (q.hx || (list === S.cars ? CAR.hx : 0)) + 1.6),
+      ) &&
       S.bays.every((q) => Math.abs(q.x - x) > 4)
     )
       free.push(x);

@@ -68,7 +68,7 @@ async function open({ size = [844, 390], locale = 'en-US', touch = false, strict
   return { page, context, errors };
 }
 /* start a walk right behind a car, with everything ready to use */
-async function behindACar(page, who, seed = 7) {
+async function behindACar(page, who, seed = 5) {
   await page.evaluate(([w, s]) => globalThis.Game.begin(w, s), [who, seed]);
   await showing(page, 'play');
   await page.evaluate(() => {

@@ -60,7 +60,13 @@ export function createSpace({ G, S, W }) {
     for (let x = from; x < S.shopX - 9; x += 0.5) {
       const w = wallAt(x - len, x + len);
       if (w > -2.5) continue;
-      if (solids().every((b) => Math.abs(b.x - x) > b.hx + len + gap) && S.doors.every((d) => Math.abs(d.x - x) > len + 1) && fine(x)) return x;
+      if (
+        solids().every((b) => Math.abs(b.x - x) > b.hx + len + gap) &&
+        S.doors.every((d) => Math.abs(d.x - x) > len + 1) &&
+        S.omens.every((o) => Math.abs(o.x - x) > len + 1) &&
+        fine(x)
+      )
+        return x;
     }
     return null;
   };
