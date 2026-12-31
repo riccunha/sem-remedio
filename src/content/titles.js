@@ -4,7 +4,7 @@ export const TITLES = [
   ['parker', (G) => G.over === 'snap'],
   ['eel', (G) => G.narrow !== null && G.narrow <= G.W.hz * 200 + 6],
   ['danger', (G) => G.over === 'win' && G.ideas >= 3],
-  ['soaked', (G) => G.splashes >= 2],
+  ['watched', (G) => G.seen >= 2],
   ['mirror', (G) => G.comebacks >= 2],
   ['news', (G) => G.questions >= 4],
   ['courier', (G) => G.delivered >= 2],

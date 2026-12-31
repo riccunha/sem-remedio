@@ -65,7 +65,7 @@ export const createLines = ({ words, me, tell, recite, shout, first, onCliff, no
   },
   shield: (e) => shout(words().used[e.what]),
   window: () => first('window') && shout(words().window[0]),
-  splash: () => shout(any(words().splash)),
+  seen: () => shout(any(words().seen)),
   dim: (e) => tell(words().dim[e.left ? 0 : 1]),
   gossips: () => first('gossips') && shout(words().gossips[0]),
   question: (e) => shout(words().question[e.n % words().question.length]),

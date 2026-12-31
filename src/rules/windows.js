@@ -1,12 +1,14 @@
-/* An old lady at a window, with a bucket. She hears you coming, says so, and empties it on whoever is under her.
-   Keep to the curb, or let it rain. Needs from the rules kit: G, S, W, say, hurt, endStreak, box, shielded. */
+/* An old lady with her elbows on the sill. She does nothing at all, except look. She sees the whole width of the street but for the strip
+   right under her own sill. If she sees you, that costs patience, and the next neighbors down the street already know.
+   Needs from the rules kit: G, S, W, say, hurt, endStreak, box, shielded. */
 import { TUNE } from './tune.js';
-import { hit } from './space.js';
 
 export function createWindows({ G, S, W, say, hurt, endStreak, box, shielded }) {
   const T = TUNE.window;
   const stepWindows = () => {
     const me = box(G.x, G.z);
+    /* under a sill with somebody at it, you go on tiptoe, bent double */
+    G.ducks = false;
     for (const w of S.windows) {
       const ahead = w.x - T.half - me.x - me.hx;
       if (w.since === undefined) {
@@ -15,17 +17,20 @@ export function createWindows({ G, S, W, say, hurt, endStreak, box, shielded }) 
         say('window', { id: w.id });
       }
       const u = G.t - w.since;
-      /* out: how far she leans out, from 0 to 1. wet: the water is coming down */
-      w.out = Math.max(0, Math.min(1, u / 0.35, (T.warn + T.pours + 0.8 - u) / 0.35));
-      w.wet = u > T.warn && u < T.warn + T.pours;
-      if (!w.wet || w.hit || G.onRoad) continue;
-      if (hit(me, { x: w.x, z: (TUNE.wall + T.reach) / 2, hx: T.half, hz: (T.reach - TUNE.wall) / 2 })) {
-        w.hit = true;
-        if (shielded('water')) continue;
+      /* out: how far she leans out, from 0 to 1. looks: she has her elbows on the cushion and misses nothing */
+      w.out = Math.max(0, Math.min(1, u / 0.5, (T.warn + T.looks + 0.7 - u) / 0.5));
+      w.looks = u > T.warn && u < T.warn + T.looks;
+      if (w.out > 0.2 && Math.abs(me.x - w.x) < T.half && me.z + me.hz <= T.blind) G.ducks = true;
+      if (!w.looks || w.saw) continue;
+      if (Math.abs(me.x - w.x) < T.half + me.hx && me.z + me.hz > T.blind) {
+        w.saw = true;
+        /* she saw somebody. She will wonder all afternoon who it was */
+        if (shielded('eyes')) continue;
         endStreak();
         hurt('window', w.id, T.hurt);
-        G.splashes++;
-        say('splash', { id: w.id });
+        G.seen++;
+        G.known = true;
+        say('seen', { id: w.id });
       }
     }
   };

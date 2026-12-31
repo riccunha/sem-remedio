@@ -191,13 +191,13 @@ const S = {
   shield() {
     [784, 523, 784].forEach((f, i) => tone(f, i * 0.09, 0.16, 'square', 0.3));
   },
+  /* a hinge */
   window() {
-    noise(0, 0.08, 0.9, 700);
-    tone(700, 0.08, 0.3, 'triangle', 0.4, 990);
+    tone(420, 0, 0.22, 'sawtooth', 0.14, 610);
+    tone(560, 0.24, 0.2, 'sawtooth', 0.12, 470);
   },
-  splash() {
-    noise(0, 0.5, 1, 1800);
-    noise(0.15, 0.6, 0.6, 700);
+  seen() {
+    [622, 587, 622].forEach((f, i) => tone(f, i * 0.1, 0.16, 'square', 0.28));
   },
   sneak() {
     [659, 784, 988].forEach((f, i) => tone(f, i * 0.07, 0.14, 'triangle', 0.35));

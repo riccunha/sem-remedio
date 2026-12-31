@@ -47,7 +47,7 @@ const TROUBLE = {
   phones: [{ gossips: [{ id: 1, x: 9, hx: TUNE.gossip.half, since: -0.1 }] }, 'caught'],
   rue: [{ omens: [{ id: 1, k: 'salt', x: 9, z: -1.3, hx: 0.4, hz: 0.4 }] }, 'omen'],
   call: [{ askers: [{ id: 1, x: 9, z: TUNE.asker.wall, what: 'hen', state: 'waits', to: 30 }] }, 'load'],
-  umbrella: [{ windows: [{ id: 1, x: 9 }] }, 'splash'],
+  glasses: [{ windows: [{ id: 1, x: 9 }] }, 'seen'],
 };
 test('each protection takes one blow of its own sort, and is gone', () => {
   assert.deepEqual(Object.keys(TROUBLE).toSorted(), SHIELDS.toSorted());
@@ -71,26 +71,26 @@ test('each protection takes one blow of its own sort, and is gone', () => {
   }
 });
 
-test('the water finds whoever walks under the window, and nobody at the curb', () => {
+test('she sees whoever walks past, in the road too, and nobody against her wall', () => {
   for (const { id: who } of CHARACTERS) {
-    const wet = create({ who, street: street({ windows: [{ id: 1, x: 9 }] }), steady: true });
-    assert.equal(count(run(wet, { x: 1, z: 0 }, 6), 'splash'), 1, who);
-    const dry = create({ who, street: street({ windows: [{ id: 1, x: 9 }] }), steady: true });
-    dry.z = Math.min(-0.3, dry.edge - 0.02);
-    assert.equal(count(run(dry, { x: 1, z: 0 }, 6), 'splash'), 0, who);
+    const open = create({ who, street: street({ windows: [{ id: 1, x: 9 }] }), steady: true });
+    assert.equal(count(run(open, { x: 1, z: 0 }, 6), 'seen'), 1, who);
+    const hidden = create({ who, street: street({ windows: [{ id: 1, x: 9 }] }), steady: true });
+    hidden.z = -2.57 + hidden.W.hz;
+    assert.equal(count(run(hidden, { x: 1, z: 0 }, 6), 'seen'), 0, who);
   }
 });
 
-test('everybody has time to get out from under the window', () => {
+test('everybody has time to get out of her sight', () => {
   for (const { id: who } of CHARACTERS) {
     const G = create({ who, street: street({ windows: [{ id: 1, x: 12 }] }), steady: true });
     let seen = null;
     for (let k = 0; k < 60 * 8; k++) {
-      /* a quarter of a second to notice, and then to the curb */
+      /* a quarter of a second to notice, and then to the wall */
       const move = seen !== null && G.t - seen > 0.25;
-      G.step({ x: 1, z: move ? Math.max(-1, Math.min(1, (Math.min(-0.3, G.edge - 0.02) - G.z) * 6)) : 0 }, 1 / 60);
+      G.step({ x: 1, z: move ? Math.max(-1, Math.min(1, (-2.57 + G.W.hz - G.z) * 6)) : 0 }, 1 / 60);
       for (const e of G.take()) {
-        assert.notEqual(e.t, 'splash', who);
+        assert.notEqual(e.t, 'seen', who);
         if (e.t === 'window') seen = G.t;
       }
     }
@@ -125,4 +125,22 @@ test('everything has its words, in every language', () => {
     assert.deepEqual(Object.keys(words.shields).toSorted(), SHIELDS.toSorted());
     assert.equal(words.arrived.length, TUNE.things.ideas + 1);
   }
+});
+
+test('what she saw reaches the next neighbors, once', () => {
+  const G = create({
+    who: 'walker',
+    street: street({ windows: [{ id: 1, x: 6 }], gossips: [16, 26].map((x, i) => ({ id: i + 2, x, hx: TUNE.gossip.half })) }),
+    steady: true,
+  });
+  assert.equal(count(run(G, { x: 1, z: 0 }, 2.5), 'seen'), 1);
+  const asked = [0, 1].map((n) => {
+    G.x = G.S.gossips[n].x - 0.5;
+    G.S.gossips[n].since = G.t;
+    G.patience = 100;
+    const events = run(G, null, 16);
+    assert.equal(events.find((e) => e.t === 'caught').known, n === 0);
+    return count(events, 'question');
+  });
+  assert.deepEqual(asked, [TUNE.gossip.questions + TUNE.gossip.told, TUNE.gossip.questions]);
 });

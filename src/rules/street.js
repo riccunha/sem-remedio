@@ -87,7 +87,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
       const all = Object.keys(LOADS);
       S.askers.push({ id: id++, x, z: TUNE.asker.wall, what: all[Math.floor(b.r() * all.length)], state: 'waits' });
     },
-    /* an old lady upstairs from the sidewalk, more or less */
+    /* an old lady at her window */
     window(x) {
       S.windows.push({ id: id++, x });
     },
@@ -229,7 +229,7 @@ function roomy(S, x, taken = []) {
     /* the next freeloader does not see you coming while you are busy here */
     S.askers.every((q) => q.x < x - 2 || q.x > x + TUNE.asker.sees + 1) &&
     S.gossips.every((q) => Math.abs(q.x - x) > 3.2) &&
-    S.windows.every((q) => Math.abs(q.x - x) > 2.2) &&
+    S.windows.every((q) => Math.abs(q.x - x) > 2.8) &&
     taken.every((q) => Math.abs(q - x) > 3)
   );
 }

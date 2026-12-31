@@ -220,10 +220,10 @@ export function createReactions(kit) {
       const p = gossipPlace(id);
       bubble(say.psst, p.x, p.y, p.z, 2);
     },
-    caught({ id }) {
+    caught({ id, known }) {
       const p = gossipPlace(id);
       jolt(0.12);
-      bubble(say.lookwho, p.x, p.y, p.z, 1.6);
+      bubble(known ? say.told : say.lookwho, p.x, p.y, p.z, 1.6);
     },
     comeback({ id }) {
       const p = gossipPlace(id);
@@ -319,11 +319,12 @@ export function createReactions(kit) {
     },
     window({ id }) {
       const p = windowPlace(id);
-      bubble(say.water, p.x, p.y, p.z, 1.5);
+      bubble(say.well, p.x, p.y, p.z, 1.6);
     },
-    splash() {
-      jolt(0.35);
-      puff(myPlace().x, 1.4, myPlace().z, 12, 3);
+    seen({ id }) {
+      const p = windowPlace(id);
+      jolt(0.12);
+      bubble(say.sawyou, p.x, p.y, p.z, 1.6);
     },
     win() {
       bubble(words.arrive[street.goal], myPlace().x + 0.3, 2.5, myPlace().z, 4, me);

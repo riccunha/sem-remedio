@@ -41,7 +41,7 @@ content  →  rules  →  events  →  view, sound, narrator
 | `omens.js` | superstitions: when the ladder, the salt and the cat bring bad luck |
 | `askers.js` | freeloaders: who comes for you, and what you carry for them |
 | `things.js` | picking things up, ideas that go out, and what takes a blow for you |
-| `windows.js` | the old lady: when she leans out, and where the water falls |
+| `windows.js` | the old lady: when she looks, what she cannot see, and who she tells |
 | `gossips.js` | the three neighbors: when they watch, when they whisper, their remarks and your answers |
 | `traffic.js` | moving cars, and whether they stop at a crossing |
 

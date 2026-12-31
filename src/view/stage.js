@@ -83,6 +83,8 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     fixed = null;
   const post = createPost(T, renderer, cam, RW, RH);
   /* walking, and holding out both arms where it gets narrow */
+  const tall = me.scale.y;
+  let duck = 0;
   let walkT = 0,
     edge = 0,
     ang = Math.PI / 2;
@@ -127,6 +129,9 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     me.position.set(G.x + off.x, gy + off.y, (G.inside ? 1.5 : G.z) + off.z);
     me.rotation.set(0, ang, off.rz + (G.gap < 1.4 && sp > 0.3 && !state.calm && !me.seated ? Math.sin(state.now * 5) * 0.05 : 0));
     me.visible = !state.gone && !G.inside;
+    /* bent double, under a window sill */
+    duck += ((G.ducks ? 1 : 0) - duck) * Math.min(1, dt * 9);
+    me.scale.y = tall * (1 - 0.42 * duck);
     if (me.visible) pose(dt, sp, G.gap < 2 * G.W.hz + 0.6 && !G.onRoad && sp > 0.2, G);
     for (const c of G.traffic) {
       let m = traffic[c.id];
@@ -162,7 +167,7 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     moveAskers(G, dt, me, state.now);
     moveGossips(G, dt, state.now, state.calm);
     moveThings(G, me, state.now);
-    moveWindows(G, state.now);
+    moveWindows(G, state.now, state.calm);
     for (const g of pastryMeshes) {
       g.visible = !g.p.got;
       g.rotation.y = state.now * 1.6;

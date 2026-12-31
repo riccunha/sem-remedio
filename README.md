@@ -50,17 +50,17 @@ If they catch you, there are two answers. "I know, I know" always works, and cos
 
 ## The old lady at the window
 
-She hears you coming, shouts "Look out below!" and empties a bucket. Keep to the curb. She was only watering the geraniums.
+She has a cushion on the sill and nothing to do but look. She sees the whole street, except the strip right under her window: keep to the wall. If she sees you, the next neighbors already know. She is not at the window, mind you. She is airing the house.
 
-![An old lady empties a bucket on a woman with a dog: "That will cool down those ideas."](docs/images/window.png)
+![On the left, an old lady on her window sill sees a woman with a dog. On the right, a judge hides under the sill, bent double](docs/images/window.png)
 
 ## What lies on the sidewalk
 
 - **Three ideas,** lamps or books. Each one stays lit above your head. When the neighbors have the last word, one goes out.
 - **Rarities that give you patience:** a slice of bôla, a jar of silence, a compliment without a "but", full signal, and a paper with every stamp on it.
-- **Things that take one blow for you:** headphones against the neighbors, rue against bad luck, a phone that is switched off against freeloaders, and an umbrella against buckets.
+- **Things that take one blow for you:** headphones against the neighbors, rue against bad luck, a phone that is switched off against freeloaders, and dark glasses against windows.
 
-The best ones tend to lie under ladders and windows.
+The best ones tend to lie under ladders, and in full view of a window.
 
 ## Where it stands
 

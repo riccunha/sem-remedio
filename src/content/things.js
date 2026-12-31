@@ -1,7 +1,7 @@
 /* What lies on the sidewalk on the way to school. The words are under `say.found`, and `say.used` for what protects you.
    gain: patience for picking it up.
    idea: it stays lit above your head, until the neighbors talk it out of you. There are never more than three.
-   shield: you keep it, and it takes the next blow of that sort: 'gossip', 'omen', 'asker' or 'water'.
+   shield: you keep it, and it takes the next blow of that sort: 'gossip', 'omen', 'asker' or 'eyes'.
    draw(m) adds boxes to the mesh m, around the middle of the thing, about 40 cm wide. e: 1 makes them glow. */
 export const THINGS = {
   lamp: {
@@ -98,12 +98,15 @@ export const THINGS = {
         .box(0, -0.2, 0.03, 0.05, 0.03, 0.02, '#ffffff');
     },
   },
-  umbrella: {
+  /* dark glasses. A perfect disguise, where everybody knows you */
+  glasses: {
     gain: 2,
-    shield: 'water',
+    shield: 'eyes',
     draw(m) {
-      m.cyl(0, 0.02, 0, 0.3, 0.1, '#3f6fb0', { n: 10, r2: 0.2 }).cyl(0, 0.12, 0, 0.2, 0.08, '#5f8fd0', { n: 10, r2: 0.04 });
-      m.box(0, -0.26, 0, 0.03, 0.3, 0.03, '#8a5b3a').box(0.04, -0.28, 0, 0.1, 0.03, 0.03, '#8a5b3a');
+      for (const s of [-1, 1])
+        m.box(s * 0.14, -0.1, 0, 0.23, 0.18, 0.04, '#17182c').box(s * 0.17, 0.02, 0.022, 0.06, 0.03, 0.01, '#8fb0d0', { rz: 0.5, e: 1 });
+      m.box(0, -0.01, 0, 0.1, 0.04, 0.04, '#17182c').box(0, 0.06, 0, 0.52, 0.04, 0.05, '#c98f1c');
+      for (const s of [-1, 1]) m.box(s * 0.25, 0.04, -0.15, 0.03, 0.04, 0.3, '#c98f1c');
     },
   },
 };

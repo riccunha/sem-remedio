@@ -71,7 +71,10 @@ export function create(opts = {}) {
     chat: null,
     questions: 0,
     comebacks: 0,
-    splashes: 0,
+    /* by old ladies at windows, and whether the next gossips have heard */
+    seen: 0,
+    known: false,
+    ducks: false,
     /* ideas: lit, and gone out. shields: what you have that takes the next blow. See content/things.js */
     ideas: 0,
     dimmed: 0,

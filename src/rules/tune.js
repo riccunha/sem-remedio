@@ -79,6 +79,8 @@ export const TUNE = {
     half: 0.9,
     unseen: 3,
     questions: 2,
+    /* so many more if an old lady at a window told them about you */
+    told: 1,
     each: 3.2,
     nod: 6,
     silent: 8,
@@ -86,9 +88,10 @@ export const TUNE = {
     comeback: 5,
     moment: { from: 0.42, more: 0.28, wide: 0.16, steady: 0.3 },
   },
-  /* an old lady with a bucket. lead: she hears you this many seconds of walking away. warn: seconds before the water comes.
-     pours: for how long. half, reach: how far it gets, along the street and out from the wall */
-  window: { lead: 1.4, warn: 0.75, pours: 2.4, half: 0.8, reach: -1.3, hurt: 9 },
+  /* an old lady with nothing to do but look. lead: she hears you this many seconds of walking away. warn: seconds until she
+     has her elbows on the cushion. looks: for how long. half: how far she sees along the street, each way.
+     blind: closer to her wall than this she sees nothing */
+  window: { lead: 1.5, warn: 0.85, looks: 3, half: 1.5, blind: -1.7, hurt: 8 },
   /* what lies on the way to school: `ideas` of them are ideas, and so many of each other sort */
   things: { ideas: 3, bolas: 2, treats: 2, shields: 2, apart: 9 },
   /* the first obstacle of each kind costs this much of its price: you had no way to know */
