@@ -22,14 +22,20 @@ None of them stops you. They cost patience, if you walk into the bad luck.
 
 ![A black cat runs into the road, and leaves a purple trail across the sidewalk](docs/images/cat.png)
 
+## Freeloaders
+
+They see you coming, step out from the wall and say "by the way". If they reach you, you carry a sack of potatoes, a pie, a demijohn, papers or somebody's hen, slower and with less patience, until you hand it over a few houses on. Draw them to one side and pass on the other. They never ask twice, and never when your hands are full.
+
+![A woman with a pie stops a girl on the sidewalk](docs/images/pie.png)
+
 ## Where it stands
 
 This is a fork of [Marginal](https://github.com/hugoguh/marginal), a game about cars parked on the sidewalk in the Azores. The parked cars, the council signs, the crowns and the character powers stayed there.
 
-- **Done:** the superstitions, the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
+- **Done:** the superstitions, the freeloaders, the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
 - **Still from Marginal:** the characters, the traffic on the road, and the houses that take the whole sidewalk, where you go in one door and out the other.
 - **In the code, but not on this street:** everything about parked cars. The `bakery` errand still uses it, and so do the tests.
-- **Next:** freeloaders ("while you are at it..."), then the gossips.
+- **Next:** the gossips.
 
 ## Run it
 

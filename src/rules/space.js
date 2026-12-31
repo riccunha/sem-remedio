@@ -10,6 +10,8 @@ export function createSpace({ G, S, W }) {
     const b = [];
     for (const c of S.cars) if (c.state === 'solid') b.push({ x: c.x, z: c.z, hx: c.hx || CAR.hx, hz: c.hz || CAR.hz, ref: c, k: 'car' });
     for (const c of S.signs) if (c.state === 'solid') b.push({ x: c.x, z: c.z, hx: c.hx, hz: c.hz, ref: c, k: 'sign' });
+    /* whoever waits for a delivery stands against the wall */
+    for (const a of S.askers) b.push({ x: a.to, z: TUNE.asker.wall, hx: 0.2, hz: 0.16, ref: a, k: 'person' });
     for (const c of S.posts) b.push({ x: c.x, z: c.z, hx: c.hx, hz: c.hz, ref: c, k: 'post' });
     for (const d of S.doors)
       if (d.open > 0.25) b.push({ x: d.x, z: d.z + (d.reach * d.open) / 2, hx: d.hx, hz: (d.reach * d.open) / 2, ref: d, k: 'door' });

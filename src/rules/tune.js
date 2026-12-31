@@ -48,6 +48,10 @@ export const TUNE = {
   /* superstitions. hurt: patience, once each. cat: it sets off when you are `near` meters away, plus `lead` seconds of walking.
      It takes `runs` seconds to cross the street, and its path is bad luck until `stays` seconds after it set off */
   omen: { hurt: { ladder: 7, salt: 5, cat: 9 }, cat: { near: 0.8, lead: 1.2, runs: 3.2, stays: 4 } },
+  /* freeloaders. sees: from how far, in meters. speed: meters a second. late: closer than this they stop turning. arm: how close they must get. wall: where they stand.
+     talk: seconds you stand there listening. hurt: patience for that. drain: patience a second while you carry it.
+     far: how many meters on it has to go, at least and at most. give: how close is close enough to hand it over */
+  asker: { sees: 4.2, speed: 0.9, late: 0.5, arm: 0.25, wall: -2.3, talk: 1.5, hurt: 3, drain: 1, thanks: 5, dodged: 3, far: [12, 26], give: 0.5 },
   /* a hit this soon after a driver could not see you, in seconds, is put down to the parked car */
   lateSight: 1,
   /* good things in a row, each within so many seconds of the last one, score more and more */

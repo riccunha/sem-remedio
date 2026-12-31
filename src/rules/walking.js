@@ -66,9 +66,10 @@ export function createWalking({ G, W, say, feel, soothe, streak, endStreak, soli
       iz /= m;
     }
     if (G.lock > 0) ix = iz = 0;
-    const a = Math.min(1, dt * (W.wheels ? 6 : 11));
-    G.vx += (ix * W.v - G.vx) * a;
-    G.vz += (iz * W.v * 0.72 - G.vz) * a;
+    const a = Math.min(1, dt * (W.wheels ? 6 : 11)),
+      v = W.v * (G.load ? G.load.slow : 1);
+    G.vx += (ix * v - G.vx) * a;
+    G.vz += (iz * v * 0.72 - G.vz) * a;
     G.moving = Math.hypot(G.vx, G.vz) > 0.25;
     if (Math.abs(ix) > 0.2) G.face = Math.sign(ix);
     G.gap = clear().w;

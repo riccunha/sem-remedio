@@ -22,14 +22,20 @@ Nenhuma te impede de passar. Custam paciência, se fores ter com o azar.
 
 ![Um gato preto corre para a estrada e deixa um rasto roxo no passeio](docs/images/cat.png)
 
+## Aproveitadores
+
+Veem-te ao longe, saem da parede e dizem «já agora». Se te apanharem, levas um saco de batatas, uma bôla, um garrafão, uns papéis ou uma galinha alheia, mais devagar e com menos paciência, até entregares tudo umas casas à frente. Atrai-os para um lado e passa pelo outro. Nunca pedem duas vezes, nem quando já tens as mãos ocupadas.
+
+![Uma senhora com uma bôla para uma rapariga no passeio](docs/images/pie.png)
+
 ## Em que ponto está
 
 É um fork do [Marginal](https://github.com/hugoguh/marginal), um jogo sobre os carros estacionados nos passeios dos Açores. Os carros estacionados, os sinais da câmara, as coroas e os poderes das personagens ficaram por lá.
 
-- **Feito:** as superstições, a cidade, os cartazes, o caminho até ao Instituto Horizonte e o nome.
+- **Feito:** as superstições, os aproveitadores, a cidade, os cartazes, o caminho até ao Instituto Horizonte e o nome.
 - **Ainda do Marginal:** as personagens, o trânsito na estrada e as casas que ocupam o passeio todo, onde se entra por uma porta e se sai pela outra.
 - **No código, mas fora desta rua:** tudo o que tem a ver com carros estacionados. O destino `bakery` ainda o usa, tal como os testes.
-- **A seguir:** os aproveitadores («já agora...») e por fim as coscuvilheiras.
+- **A seguir:** as coscuvilheiras.
 
 ## Experimentar no computador
 

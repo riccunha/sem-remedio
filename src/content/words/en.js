@@ -8,6 +8,7 @@ export default {
   homeandroid: 'Android: menu ⋮, then Add to Home screen or Install app.',
   newTitle: "What's new",
   news: {
+    '0.9.0': 'Freeloaders: since you are going that way, would you carry this?',
     '0.8.0': 'The parked cars, the council signs and their buttons are gone. More room for bad luck.',
     '0.7.0': 'Superstitions: a ladder, spilled salt and a black cat. Not that you believe in any of it.',
   },
@@ -41,6 +42,8 @@ export default {
   go: 'Walk',
   width: 'cm wide',
   patience: 'Patience',
+  /* what freeloaders make you carry */
+  loads: { potatoes: 'Sack of potatoes', bola: 'Pie', demijohn: 'Demijohn', papers: 'Papers', hen: 'Somebody’s hen' },
   power: 'Power',
   left: 'to go',
   views: { street: 'Street', city: 'City', cctv: 'Council cam' },
@@ -156,6 +159,22 @@ export default {
     fall: ['The road is not there for you.'],
     curb: ['Wheels need a ramp. Look for the yellow curb.'],
     ladder: ['The ladder is working. The painter went to lunch.'],
+    ask: {
+      potatoes: [
+        '“Since you are going that way, take this sack of potatoes to my cousin. It is right there.”',
+        '“Is that all? It used to be two sacks.”',
+      ],
+      bola: ['“Drop this pie at my cousin’s. And do not eat any of it.”', '“A piece is missing. I am not saying anything, but I noticed.”'],
+      demijohn: ['“This demijohn weighs nothing. I am just not able to lift it.”', '“That was for yesterday. But thank you.”'],
+      papers: ['“Will you hand in these papers? It is on your way. Everything is.”', '“A signature is missing. Come back tomorrow.”'],
+      hen: ['“Hold my hen for a moment. Only to the end of the street.”', '“This is not my hen. But I will keep it.”'],
+    },
+    dodge: [
+      'You got away. The favor is still looking for somebody.',
+      'You pretended not to hear. Masterful.',
+      '“Such a hurry!” The whole street heard that.',
+    ],
+    person: ['You bumped into somebody who was only standing there.'],
     cat: ['A black cat. Wait until the bad luck passes, or take the road.'],
     omen: {
       ladder: ['You walked under the ladder. A lady at the window crossed herself.', 'Under the ladder. Today, of all days.'],
@@ -178,6 +197,7 @@ export default {
   title: 'Today you were',
   titles: {
     homebody: 'Better off at home',
+    courier: 'A delivery service, unpaid',
     jinxed: 'A magnet for bad luck',
     lucky: 'Immune to the evil eye',
     parker: 'A future double parker',
@@ -194,6 +214,7 @@ export default {
     score: 'Score',
     crowns: 'Kings crowned',
     omens: 'Bad luck',
+    delivered: 'Deliveries, unpaid',
     streak: 'Best streak',
     narrow: 'Narrowest gap',
     tickets: 'Tickets “resolved”',
@@ -213,6 +234,7 @@ export default {
     'Get there in time, and before your patience runs out.',
     'Squeeze past what you can. Under your body width, only the road is left, and the road has traffic.',
     'Do not tempt fate: go around ladders and spilled salt, and wait for a black cat’s trail to fade.',
+    'Dodge anybody who says “by the way”: draw them to one side and pass on the other. If they catch you, follow the yellow arrow to get rid of the load.',
     'Where a house takes the whole sidewalk, go in one door and out the other.',
     'Wheels cannot take a curb: use the yellow ramps.',
   ],
@@ -268,6 +290,9 @@ export default {
       bill: 'WHO PAYS FOR THIS?',
       luck: 'BAD LUCK!',
       meow: 'MEOW',
+      byway: 'BY THE WAY,',
+      thanks: 'AT LAST!',
+      hey: 'HEY!',
       home: 'I GIVE UP!',
     },
     arrive: { bakery: 'BREAD!', school: 'PRESENT!' },

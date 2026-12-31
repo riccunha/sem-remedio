@@ -13,6 +13,7 @@ import { createTraffic } from './traffic.js';
 import { createCalls } from './calls.js';
 import { createFinds } from './finds.js';
 import { createOmens } from './omens.js';
+import { createAskers } from './askers.js';
 
 export function create(opts = {}) {
   const character = byId[opts.who || 'child'];
@@ -55,6 +56,9 @@ export function create(opts = {}) {
     bills: 0,
     pastries: 0,
     omens: 0,
+    /* what you carry for somebody else: {id, what, to, slow} */
+    load: null,
+    delivered: 0,
     streak: 0,
     bestStreak: 0,
     bonus: 0,
@@ -72,12 +76,26 @@ export function create(opts = {}) {
   let lastId = 999;
   /* the rules kit: every part takes what it needs from here, and adds what it makes. A part can only use the parts above it */
   const kit = { G, S, W, r, character, say, newId: () => ++lastId };
-  for (const part of [createMood, createSpace, createActions, createCalls, createFinds, createWalking, createOmens, createTraffic]) {
+  for (const part of [createMood, createSpace, createActions, createCalls, createFinds, createWalking, createOmens, createAskers, createTraffic]) {
     const made = part(kit);
     for (const name in made) if (name in kit) throw new Error('Two parts of the rules kit are called ' + name);
     Object.assign(kit, made);
   }
-  const { feel, soothe, stepPhone, look, walk, restWalking, stepPlank, newPlank, crossingUnderfoot, restTraffic, stepTraffic, stepOmens } = kit;
+  const {
+    feel,
+    soothe,
+    stepPhone,
+    look,
+    walk,
+    restWalking,
+    stepPlank,
+    newPlank,
+    crossingUnderfoot,
+    restTraffic,
+    stepTraffic,
+    stepOmens,
+    stepAskers,
+  } = kit;
 
   /* shutters stir when somebody comes into the gap beside them, open once, and stay shut after */
   const stepDoors = () => {
@@ -146,6 +164,7 @@ export function create(opts = {}) {
       walk(inp, dt);
       look();
       stepOmens();
+      stepAskers(dt);
       /* on a zebra crossing you are where you should be: only the honking wears you down */
       const crossing = !G.cliff && crossingUnderfoot() !== undefined;
       if (!crossing) feel(-TUNE.drain.idle * dt);

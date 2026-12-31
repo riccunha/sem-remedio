@@ -11,6 +11,7 @@ import { createVehicles } from './vehicles.js';
 import { createSigns } from './signs.js';
 import { createPeople } from './people.js';
 import { createOmens } from './omens.js';
+import { createAskers } from './askers.js';
 import { createEffects } from './effects.js';
 import { createVisitors } from './visitors.js';
 import { createReactions } from './reactions.js';
@@ -22,7 +23,7 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     RH = size.h;
   const state = { calm: !!calm, cliff: false, now: 0, shake: 0, gone: false, view: Object.keys(CAMERAS)[0] };
   const kit = { T, renderer, street, words, lang, say: words.say, character: byId[who], state, traffic: {} };
-  for (const part of [createKit, createLight, createBuildings, createScenery, createVehicles, createSigns, createPeople, createOmens])
+  for (const part of [createKit, createLight, createBuildings, createScenery, createVehicles, createSigns, createPeople, createOmens, createAskers])
     Object.assign(kit, part(kit));
   const me = (kit.me = kit.character.draw(kit));
   kit.scene.add(me);
@@ -38,6 +39,8 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     doorMeshes,
     pastryMeshes,
     moveCats,
+    moveAskers,
+    waiting,
     car,
     cars,
     PAINT,
@@ -137,18 +140,30 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
       g.warn.visible = !!g.d.warn || (o > 0.02 && o < 1);
     }
     moveCats(G);
+    moveAskers(G, dt, me, state.now);
     for (const g of pastryMeshes) {
       g.visible = !g.p.got;
       g.rotation.y = state.now * 1.6;
       g.position.y = 0.5 + Math.sin(state.now * 2.4 + g.p.x) * 0.07;
     }
     const hs = G.can().enter ? G.house() : null,
-      n = G.over ? null : hs ? { k: 'house', ref: { x: hs.x0 - 0.2, z: -1.32 } } : G.near();
+      taker = waiting(G),
+      n = G.over ? null : hs ? { k: 'house', ref: { x: hs.x0 - 0.2, z: -1.32 } } : taker ? { k: 'person', ref: taker } : G.near();
     mark.visible = !!n && !G.lock;
     if (n) {
       mark.position.set(
         n.ref.x,
-        (n.k === 'house' ? 2.95 : n.k === 'car' ? (n.ref.crowned ? 3.1 : 2.35) : n.ref.big || n.ref.says === 'end' ? 2.95 : 1.8) +
+        (n.k === 'house'
+          ? 2.95
+          : n.k === 'person'
+            ? 2.3
+            : n.k === 'car'
+              ? n.ref.crowned
+                ? 3.1
+                : 2.35
+              : n.ref.big || n.ref.says === 'end'
+                ? 2.95
+                : 1.8) +
           Math.sin(state.now * 4) * 0.1,
         n.ref.z,
       );
