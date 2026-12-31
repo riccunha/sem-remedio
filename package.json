@@ -1,7 +1,7 @@
 {
-  "name": "marginal",
+  "name": "sem-remedio",
   "version": "0.6.1",
-  "description": "A satirical browser game about cars parked on the sidewalk, in English and Portuguese.",
+  "description": "A satirical browser game about crossing a small Portuguese town past gossips, freeloaders and superstitions. A fork of Marginal.",
   "private": true,
   "type": "module",
   "license": "MIT",
