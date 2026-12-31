@@ -11,6 +11,7 @@ import { chromium } from 'playwright';
 import { CHARACTERS } from '../../src/content/characters/index.js';
 import { OPENINGS } from '../../src/content/openings.js';
 import { RELEASE } from '../../src/content/release.js';
+import { LANGUAGES } from '../../src/ui/i18n.js';
 
 const root = new URL('../../', import.meta.url);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2' };
@@ -570,7 +571,17 @@ test('what you carry fits on every screen, next to the clock', async () => {
     await page.keyboard.up('ArrowUp');
     await page.locator('#carry').waitFor({ state: 'visible' });
     await page.waitForTimeout(300);
-    assert.deepEqual(await clashes(page, ['#bView', '#bSound', '#bPause', '.me', '.info', '#gap.on', '#say.on']), [], name);
+    const parts = ['#bView', '#bSound', '#bPause', '.me', '.info', '#gap.on', '#say.on'];
+    assert.deepEqual(await clashes(page, parts), [], name);
+    /* and the longest question */
+    await page.evaluate(
+      (text) => {
+        document.getElementById('say').textContent = text;
+        document.getElementById('say').classList.add('on');
+      },
+      LANGUAGES.pt.say.question.reduce((a, b) => (b.length > a.length ? b : a)),
+    );
+    assert.deepEqual(await clashes(page, parts), [], `${name}, a question`);
     assert.deepEqual(errors, []);
     await context.close();
   }

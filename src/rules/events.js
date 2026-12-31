@@ -26,6 +26,13 @@ export const EVENTS = {
   squeezed: ['cm'],
   pastry: ['id'],
   curb: [],
+  /* gossips: you see them, they start whispering, they catch you, each question, they let you go, or you slip through */
+  gossips: ['id'],
+  whisper: ['id'],
+  caught: ['id'],
+  question: ['id', 'n'],
+  released: ['id'],
+  sneak: ['id'],
   /* freeloaders: one heads for you, you carry something for them, you hand it over, or you got past */
   ask: ['id', 'what'],
   load: ['id', 'what'],

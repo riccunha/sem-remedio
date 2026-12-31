@@ -1,6 +1,6 @@
 {
   "name": "sem-remedio",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "A satirical browser game about crossing a small Portuguese town past gossips, freeloaders and superstitions. A fork of Marginal.",
   "private": true,
   "type": "module",

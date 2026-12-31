@@ -25,6 +25,7 @@ export function createReactions(kit) {
     myPlace,
     askerPlace,
     takerPlace,
+    gossipPlace,
     getCar,
     jolt,
     escort,
@@ -213,6 +214,18 @@ export function createReactions(kit) {
     },
     curb() {
       jolt(0.1);
+    },
+    whisper({ id }) {
+      const p = gossipPlace(id);
+      bubble(say.psst, p.x, p.y, p.z, 2);
+    },
+    caught({ id }) {
+      const p = gossipPlace(id);
+      jolt(0.12);
+      bubble(say.lookwho, p.x, p.y, p.z, 1.6);
+    },
+    sneak() {
+      puff(myPlace().x, 0.4, myPlace().z, 4, 1.2);
     },
     ask({ id }) {
       const p = askerPlace(id);

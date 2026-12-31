@@ -27,6 +27,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
     pastries: [],
     omens: [],
     askers: [],
+    gossips: [],
     ramps: [],
     crossings: [],
     bays: [],
@@ -83,6 +84,10 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
       const all = Object.keys(LOADS);
       S.askers.push({ id: id++, x, z: TUNE.asker.wall, what: all[Math.floor(b.r() * all.length)], state: 'waits' });
     },
+    /* three neighbors, with their middle at x */
+    gossips(x) {
+      S.gossips.push({ id: id++, x, hx: TUNE.gossip.half });
+    },
     /* a ladder against the wall, with its feet at z. The bad luck is between them */
     ladder(x, z) {
       b.prop('ladder', x, z);
@@ -115,7 +120,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   b.seg('house', 14);
   b.ramp(-3);
   b.seg(b.plain(), 5);
-  const names = [...(errand.blocks || Object.keys(BLOCKS).filter((name) => name !== 'asker')), ...OFTEN],
+  const names = [...(errand.blocks || Object.keys(BLOCKS).filter((name) => !['asker', 'gossips'].includes(name))), ...OFTEN],
     order = plan ? [...plan] : [];
   const mix = (c) => {
     for (let i = c.length - 1; i > 0; i--) {
@@ -127,7 +132,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   const deal = () => mix([...names]);
   /* what is on every street comes among the first, with two others to keep it guessing */
   if (!plan && errand.always) order.push(...mix([...errand.always, ...deal().slice(0, 2)]));
-  const stop = TUNE.length - 14;
+  const stop = (errand.length || TUNE.length) - 14;
   for (let slot = 0; b.x < stop; slot++) {
     if (!order.length) order.push(...deal());
     b.r = dice(seed * 7919 + 101 * (slot + 1));
@@ -192,6 +197,7 @@ function hangWires(S, b) {
     near(S.ramps, x, 1.3) ||
     near(S.omens, x, 1.6) ||
     near(S.askers, x, 1.6) ||
+    near(S.gossips, x, 2.4) ||
     S.segs.some((q) => q.z > -2.5 && x > q.x0 - 1.6 && x < q.x1 + 1.6);
   for (let x = -10; x < S.end; x += 19)
     for (const d of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5])
@@ -213,6 +219,7 @@ function placeTakers(S) {
     ) &&
     /* the next one does not see you coming while you hand it over */
     S.askers.every((q) => q.x < x - 2 || q.x > x + TUNE.asker.sees + 1) &&
+    S.gossips.every((q) => Math.abs(q.x - x) > 3.2) &&
     taken.every((q) => Math.abs(q - x) > 3);
   S.askers = S.askers.filter((a) => {
     for (let x = a.x + least; x < Math.min(a.x + most, S.shopX - 8); x += 0.5)

@@ -1,6 +1,7 @@
 /* Where things are, and what fits: everything solid, as boxes on a flat street. Changes nothing.
    x runs along the street, z across it: below 0 is sidewalk, above 0 is road. Needs from the rules kit: G, S, W. */
 import { TUNE, CAR } from './tune.js';
+import { GOSSIPS } from '../content/gossips.js';
 
 export const hit = (a, b) => Math.abs(a.x - b.x) < a.hx + b.hx && Math.abs(a.z - b.z) < a.hz + b.hz;
 
@@ -12,6 +13,7 @@ export function createSpace({ G, S, W }) {
     for (const c of S.signs) if (c.state === 'solid') b.push({ x: c.x, z: c.z, hx: c.hx, hz: c.hz, ref: c, k: 'sign' });
     /* whoever waits for a delivery stands against the wall */
     for (const a of S.askers) b.push({ x: a.to, z: TUNE.asker.wall, hx: 0.2, hz: 0.16, ref: a, k: 'person' });
+    for (const g of S.gossips) for (const w of GOSSIPS) b.push({ x: g.x + w.dx, z: w.z, hx: 0.18, hz: 0.14, ref: g, k: 'person' });
     for (const c of S.posts) b.push({ x: c.x, z: c.z, hx: c.hx, hz: c.hz, ref: c, k: 'post' });
     for (const d of S.doors)
       if (d.open > 0.25) b.push({ x: d.x, z: d.z + (d.reach * d.open) / 2, hx: d.hx, hz: (d.reach * d.open) / 2, ref: d, k: 'door' });

@@ -167,6 +167,14 @@ export const BLOCKS = {
     b.ramp(a + 2.6);
     b.ramp(a + 9.8);
   },
+  /* three neighbors talking. There is a way between them, for whoever picks the moment, and a ramp for the road */
+  gossips(b) {
+    const a = b.x;
+    b.seg('house', 12);
+    b.gossips(a + 6.5);
+    b.ramp(a + 3.4);
+    b.ramp(a + 9.8);
+  },
   /* the wall comes closer and closer, and then there is no sidewalk. A car has the last of it */
   deadend(b) {
     const a = b.x + 4.5;
