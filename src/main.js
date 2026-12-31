@@ -2,10 +2,9 @@
    Read this first. Each step, the rules move on and report events, and everyone else reacts to them. */
 import { create } from './rules/game.js';
 import { buildStreet } from './rules/street.js';
-import { SIGN } from './rules/tune.js';
 import { CAMERAS } from './content/cameras.js';
 import { OPENINGS } from './content/openings.js';
-import { RED } from './content/looks.js';
+import { PROPS } from './content/props.js';
 import { RELEASE } from './content/release.js';
 import { createStage } from './view/stage.js';
 import { $, all, store, press } from './ui/dom.js';
@@ -21,7 +20,7 @@ import { Sound } from './ui/sound.js';
 const STEP = 1 / 60; /* the rules always move in steps of this many seconds */
 const PAUSE_BEFORE_END = { win: 2300, snap: 2300, closed: 700 };
 /* the title street is written down, so that it never changes when new blocks are added */
-const TITLE = { seed: 15, plan: ['full', 'flowers', 'sign', 'doors', 'spaces', 'posts', 'lot', 'pinch', 'pair', 'half', 'full', 'sign'] };
+const TITLE = { seed: 15, plan: ['full', 'flowers', 'sign', 'doors', 'doors', 'posts', 'lot', 'pinch', 'pair', 'half', 'full', 'sign'] };
 
 const canvas = $('view');
 const saved = (key, otherwise) => (store.get(key) === null ? otherwise : store.get(key) === '1');
@@ -84,7 +83,8 @@ function load(who, options) {
   world = stage.load({ street: G.S, who, words: i18n.words.world, lang: i18n.lang, calm: settings.calm });
 }
 
-function begin(who, seed) {
+/* errand: for the console and the tests, which also walk the streets that are not in this release */
+function begin(who, seed, errand = goal) {
   walk = { who, seed };
   paused = false;
   i18n.walker = who;
@@ -92,7 +92,8 @@ function begin(who, seed) {
   show('load');
   Sound.wake();
   afterPaint(() => {
-    load(who, { seed, goal });
+    load(who, { seed, goal: errand });
+    cliff &&= !G.S.noParking;
     world.setView(view);
     setCliff(cliff);
     show('play');
@@ -125,24 +126,25 @@ function title(again) {
   Sound.stop();
   show('load');
   afterPaint(() => {
-    const street = buildStreet(TITLE.seed, 'bakery', TITLE.plan),
-      car = street.cars[0],
-      at = (dx, y, z) => [car.x + dx, y, z],
+    const street = buildStreet(TITLE.seed, 'school', TITLE.plan),
+      /* everything is placed from here: the middle of the first wall */
+      { x: middle } = street.cars[0],
+      at = (dx, y, z) => [middle + dx, y, z],
       wide = (titleWide = isWide());
     const scene = OPENINGS[opening],
       poster = scene.poster && scene.poster[wide ? 'wide' : 'tall'],
       shot = scene[wide ? 'wide' : 'tall'];
-    car.style = RED;
     /* nothing else to read, and no wires in the way */
-    street.boards = [];
+    Object.assign(street, { boards: [], cars: [], signs: [], doors: [], bays: [], pastries: [], omens: [] });
+    for (const { k, x, ...more } of scene.omens) {
+      if (k === 'ladder') street.posts.push({ k, x: middle + x, z: -1.15, ...PROPS.ladder });
+      else street.omens.push({ id: -1, k, x: middle + x, ...more });
+    }
     street.poles = null;
-    street.poster = poster ? { ...poster, x: car.x + poster.x } : null;
+    street.poster = poster ? { ...poster, x: middle + poster.x } : null;
     street.farBoards = false;
-    street.signs = scene.sign ? [{ id: -1, x: car.x + scene.sign, ...SIGN, big: true, state: 'solid' }] : [];
-    load('walker', { street, frozenAt: { x: car.x + scene.walker.x, z: scene.walker.z } });
-    world.setCliff(!!scene.cliff);
+    load('walker', { street, frozenAt: { x: middle + scene.walker.x, z: scene.walker.z } });
     world.setFixed({ p: at(...shot.p), t: at(...shot.t), f: shot.f });
-    world.play([{ t: 'crown', id: car.id, quiet: true }]);
     world.face(scene.face);
     show('title');
     $('bPlay').focus({ preventScroll: true });
@@ -161,6 +163,7 @@ function finish(done) {
 function act(name) {
   if (!walking()) return;
   if (name === 'crown' && G.can().enter) name = 'enter';
+  else if (G.S.noParking) return;
   if (G.act(name)) {
     hud.update(G, true);
     canvas.focus({ preventScroll: true });
@@ -173,6 +176,7 @@ function nextView() {
   $('bView').textContent = i18n.words.views[view];
 }
 function setCliff(on) {
+  if (G.S.noParking) return;
   cliff = on;
   world.setCliff(on);
   G.setCliff(on);

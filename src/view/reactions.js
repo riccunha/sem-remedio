@@ -270,6 +270,10 @@ export function createReactions(kit) {
       state.gone = true;
       me.visible = false;
       hush();
+      if (street.noParking) {
+        bubble(say.home, x, 2.4, p.z, 6);
+        return;
+      }
       for (const id in cars) if (Math.abs(cars[id].position.x - x) < 4.4) cars[id].visible = false;
       const c = car('#8c3048', '#5c1f30');
       tween(

@@ -37,6 +37,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   const shuffle = dice(seed * 7919 + 13),
     errand = ERRANDS[goal];
   if (!errand) throw new Error('No such errand: ' + goal);
+  if (errand.noParking) S.noParking = true;
   let id = 1,
     wide = false;
   /* what a block may do. Each place in the row has dice of its own, so changing one block leaves the others alone */
@@ -107,7 +108,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   b.seg('house', 14);
   b.ramp(-3);
   b.seg(b.plain(), 5);
-  const names = [...Object.keys(BLOCKS), ...OFTEN],
+  const names = [...(errand.blocks || Object.keys(BLOCKS)), ...OFTEN],
     order = plan ? [...plan] : [];
   const deal = () => {
     const c = [...names];
@@ -148,7 +149,8 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   S.end = b.x;
   for (let x = 23; x < S.end - 20; x += 36) if (!S.crossings.some((c) => Math.abs(c - x) < 15)) S.crossings.push(x);
   hangWires(S, b);
-  S.stone = placeStone(S, dice(seed * 101 + 5));
+  /* the stone is only there for the poem about the car */
+  if (!S.noParking) S.stone = placeStone(S, dice(seed * 101 + 5));
   hangShutters(S);
   return S;
 }

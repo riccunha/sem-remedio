@@ -1,5 +1,6 @@
 /* Reasons to leave the house. The words for each one are in words/en.js and words/pt.js, under `goals` and `world`.
-   opens: the clock at the start, in minutes. door: what stands at the door itself (x). building: what waits at the end. */
+   opens: the clock at the start, in minutes. blocks: the only blocks on this street, or all of them.
+   noParking: nobody parks here, so there is nothing to crown, call about or move, and those buttons are gone. door: what stands at the door itself (x). building: what waits at the end. */
 export const ERRANDS = {
   bakery: {
     opens: 12 * 60 + 57,
@@ -45,10 +46,8 @@ export const ERRANDS = {
   /* Instituto Horizonte, a school that does not exist: the calm, modern end of a street full of gossip. The first class is at nine */
   school: {
     opens: 8 * 60 + 57,
-    /* half on the sidewalk, right at the door: somebody else came to class */
-    door(b, x) {
-      b.car(x - 1.2, -0.55, { tilt: true, kind: 'class' });
-    },
+    noParking: true,
+    blocks: ['ladder', 'salt', 'cat', 'posts', 'doors', 'pinch', 'flowers'],
     building(kit, m, s, x, w) {
       const { T, scene, words, house, shop, plate } = kit;
       house(m, x, w - 0.1, 6.8, '#efece2', { trim: '#8b8d90', plinth: '#8b8d90', corners: '#8b8d90', lintels: 1, shop: 1, z: -2.8 });

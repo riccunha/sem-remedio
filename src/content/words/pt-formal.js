@@ -9,6 +9,7 @@ export default {
     school: {
       start: 'Da Câmara ao Instituto Horizonte. São 140 metros e todos sabem quem lá vem.',
       win: ['Chegou à aula', 'Está a horas. Em Lamego já se comenta.'],
+      snap: ['Voltou para casa', 'A paciência chegou a zero. Amanhã sai com o pé direito.'],
       closed: ['A aula começou', 'Entra a meio. Viram-se todos. Amanhã já a sua tia sabe.'],
     },
   },
@@ -32,7 +33,6 @@ export default {
       '“Foi você que nos chamou.” Metem-se no carro e vão-se embora.',
     ],
     idle: { nocar: 'Guarde-o para um carro.', nothing: 'Nada a participar. Aproveite.' },
-    honk: ['Buzinaram. Está a estorvar os carros que estão a estorvar.'],
     fall: ['A estrada não está ali para si.'],
     cat: ['Um gato preto. Espere que o azar passe, ou vá pela estrada.'],
     omen: {
@@ -58,9 +58,6 @@ export default {
     'Chegue a horas, e antes de perder a paciência.',
     'Passe por onde couber. Quando não cabe, resta a estrada, e a estrada tem trânsito.',
     'Não tente a sorte: contorne as escadas e o sal entornado, e espere que se apague o rasto do gato preto.',
-    'Coroe os carros em cima do passeio. Não estraga nada, acalma e carrega o seu poder.',
-    'Ligue para a polícia ou para a câmara, se gosta de surpresas. Se o botão ficar azul, é assunto para a câmara.',
-    'Se nada resultar, use o Favor: o seu primo conhece alguém e faz desaparecer um carro ou um sinal. Só uma vez por rua.',
     'Onde uma casa ocupa o passeio todo, entre por uma porta e saia pela outra.',
     'Rodas não sobem lancis: use as rampas amarelas.',
   ],

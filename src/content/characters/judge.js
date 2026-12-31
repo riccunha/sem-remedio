@@ -11,7 +11,7 @@ export default {
   words: {
     en: {
       name: 'Judge Marble',
-      kind: 'Judge. Easy mode',
+      kind: 'Judge, on duty',
       power: '“Do you know who I am?”',
       joke: 'They do.',
       after: 'Ninety seconds. They even parked legally.',
@@ -19,7 +19,7 @@ export default {
     },
     pt: {
       name: 'Juíza Mármore',
-      kind: 'Juíza. Modo fácil',
+      kind: 'Juíza, em serviço',
       power: '“Sabe quem eu sou?”',
       joke: 'Sabem.',
       after: 'Noventa segundos. Até estacionaram bem.',

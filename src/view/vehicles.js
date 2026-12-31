@@ -168,7 +168,7 @@ export function createVehicles(kit) {
   for (const c of street.cars) carMesh(c);
   /* parked cars across the road */
   const boards = farBoards(street);
-  for (let x = X0 + 6, i = 0; x < X1; x += 9 + random() * 13, i++) {
+  for (let x = X0 + 6, i = 0; x < X1 && !street.noParking; x += 9 + random() * 13, i++) {
     if (street.bays.some((b) => Math.abs(b.x - x) < 5.4) || boards.some((b) => Math.abs(b.x - x) < 6)) continue;
     const p = pick(PAINT),
       m = car(p[0], p[1]),

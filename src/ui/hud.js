@@ -47,6 +47,8 @@ export function createHud({ onAction, onPowerReady }) {
     ready = false;
     $('face').src = `assets/who-${G.who}.png`;
     $('who').textContent = i18n.who(G.who).name;
+    /* where nobody parks there is no power to charge, and the road is only a road */
+    $('chg').parentNode.parentNode.hidden = $('bCliff').hidden = !!G.S.noParking;
     $('closes').textContent = i18n.words.goals[G.S.goal].closes;
     update(G, true);
   }
@@ -96,6 +98,7 @@ export function createHud({ onAction, onPowerReady }) {
         /* the phone button says who will answer */
         who = name === 'call' && on && i18n.words.callTo[can.callTo],
         label = who || i18n.words.act[shown];
+      b.hidden = !!G.S.noParking && !door;
       if (b.lastChild.textContent !== label) {
         write(b.lastChild, label);
         if (who) b.setAttribute('aria-label', `${i18n.words.act.call}: ${who}`);

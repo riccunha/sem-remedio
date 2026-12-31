@@ -6,9 +6,11 @@ import { PROPS } from '../content/props.js';
 export function createActions({ G, S, W, r, character, say, feel, soothe, streak, nearest }) {
   /* what the buttons act on: the nearest car or sign, or else a post or a tree right in front of you */
   const near = () =>
-    nearest((b) => b.k === 'car' || b.k === 'sign') ||
-    theEnd() ||
-    nearest((b) => b.k === 'post' && !PROPS[b.ref.k].belongs && Math.abs(b.z - G.z) < b.hz + W.hz + 0.1);
+    S.noParking
+      ? null
+      : nearest((b) => b.k === 'car' || b.k === 'sign') ||
+        theEnd() ||
+        nearest((b) => b.k === 'post' && !PROPS[b.ref.k].belongs && Math.abs(b.z - G.z) < b.hz + W.hz + 0.1);
   /* the place where the sidewalk stops, until somebody has reported it */
   const theEnd = () => {
     const e = S.ends.find((q) => !q.reported && q.x > G.x && q.x - G.x < TUNE.deadEnd);

@@ -2,7 +2,7 @@
 
 Um jogo satírico para o navegador. Vais a pé da Câmara ao Instituto Horizonte e a aula está quase a começar. São poucos minutos, se ninguém te perguntar de quem és filho.
 
-![O ecrã inicial: uma mulher com um cão diante de um carro coroado, debaixo de um cartaz de Lamego](docs/images/opening.png)
+![O ecrã inicial: uma mulher com um cão diante de um gato preto, sal entornado e uma escada, debaixo de um cartaz de Lamego](docs/images/opening.png)
 
 **[Joga aqui](https://riccunha.github.io/sem-remedio/)**, em português ou inglês, com teclado ou no telemóvel.
 
@@ -24,10 +24,11 @@ Nenhuma te impede de passar. Custam paciência, se fores ter com o azar.
 
 ## Em que ponto está
 
-É um fork do [Marginal](https://github.com/hugoguh/marginal), um jogo sobre os carros estacionados nos passeios dos Açores.
+É um fork do [Marginal](https://github.com/hugoguh/marginal), um jogo sobre os carros estacionados nos passeios dos Açores. Os carros estacionados, os sinais da câmara, as coroas e os poderes das personagens ficaram por lá.
 
 - **Feito:** as superstições, a cidade, os cartazes, o caminho até ao Instituto Horizonte e o nome.
-- **Ainda do Marginal:** os carros estacionados e os sinais da câmara.
+- **Ainda do Marginal:** as personagens, o trânsito na estrada e as casas que ocupam o passeio todo, onde se entra por uma porta e se sai pela outra.
+- **No código, mas fora desta rua:** tudo o que tem a ver com carros estacionados. O destino `bakery` ainda o usa, tal como os testes.
 - **A seguir:** os aproveitadores («já agora...») e por fim as coscuvilheiras.
 
 ## Experimentar no computador
