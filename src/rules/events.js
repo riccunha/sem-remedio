@@ -31,6 +31,8 @@ export const EVENTS = {
   dim: ['left'],
   relight: ['lit'],
   shield: ['what'],
+  /* what this character is good at has just helped. The line is their own, under `own` */
+  own: [],
   /* an old lady comes to her window, and she sees you */
   window: ['id'],
   seen: ['id'],

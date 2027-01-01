@@ -39,7 +39,7 @@ export function create(opts = {}) {
     face: 1,
     moving: false,
     onRoad: false,
-    patience: errand.patience ?? TUNE.start,
+    patience: W.patience ?? errand.patience ?? TUNE.start,
     charge: W.vip ? TUNE.charge.vipStart : TUNE.charge.start,
     /* seconds for the whole walk, and how many are left */
     time: errand.time ?? TUNE.time,
@@ -79,7 +79,11 @@ export function create(opts = {}) {
     /* ideas: lit, and gone out. shields: what you have that takes the next blow. See content/things.js */
     ideas: 0,
     dimmed: 0,
-    shields: [],
+    /* how many were talked about and stayed lit all the same */
+    kept: 0,
+    /* presents, so far */
+    given: 0,
+    shields: W.brings ? [W.brings] : [],
     found: 0,
     streak: 0,
     bestStreak: 0,
@@ -91,6 +95,8 @@ export function create(opts = {}) {
     safe: { x: 0, z: -1.3 },
     ev: [],
   };
+  /* somebody everybody asks for the same thing */
+  if (W.asked) for (const a of S.askers) a.what = W.asked;
   const say = (t, o) => {
     if (!EVENTS[t]) throw new Error('Not in rules/events.js: ' + t);
     G.ev.push({ t, ...o });

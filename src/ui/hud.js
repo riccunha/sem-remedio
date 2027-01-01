@@ -124,7 +124,8 @@ export function createHud({ onAction, onPowerReady }) {
       /* next to a house that sticks out, the first button is its front door */
       const b = $('a-' + name),
         door = name === 'crown' && can.enter,
-        reply = chat && ANSWERS[name],
+        /* somebody who does not speak the language can only nod */
+        reply = chat && !(G.W.mute && name === 'power') && ANSWERS[name],
         shown = reply || (door ? 'enter' : name),
         on = reply ? chat.open : !!can[shown],
         /* the phone button says who will answer */
@@ -146,10 +147,10 @@ export function createHud({ onAction, onPowerReady }) {
     }
   }
 
-  function moment({ chat, untimed }) {
+  function moment({ chat, untimed, W }) {
     const box = $('moment'),
       [right, now] = box.children;
-    box.hidden = !chat?.open;
+    box.hidden = !chat?.open || !!W.mute;
     if (box.hidden) return;
     right.style.left = (untimed ? 0 : chat.from * 100) + '%';
     right.style.width = (untimed ? 1 : chat.to - chat.from) * 100 + '%';

@@ -44,9 +44,9 @@ export function createScreens({ goal, onGoal, onChoose }) {
           el('img', { src: `assets/who-${c.id}.png`, alt: '' }),
           el('b', w.name),
           el('span', w.kind),
-          /* how wide they are, and what they do to cars, only matters where there are cars in the way */
-          ...(ERRANDS[goal()].noParking
-            ? []
+          /* what the walk is like for them. How wide they are, and what they do to cars, only matters where there are cars in the way */
+          ...(ERRANDS[goal()].noParking || !w.power
+            ? [el('p', { className: 'good' }, w.good), el('p', { className: 'bad' }, w.bad)]
             : [el('small', `${Math.round(c.body.hz * 200)} ${i18n.words.width}`), el('p', null, el('b', w.power), w.joke)]),
         );
       }),

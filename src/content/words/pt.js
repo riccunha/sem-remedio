@@ -44,7 +44,7 @@ export default {
   width: 'cm de largura',
   patience: 'Paciência',
   /* what freeloaders make you carry */
-  loads: { potatoes: 'Saco de batatas', bola: 'Bôla', demijohn: 'Garrafão', papers: 'Papéis', hen: 'Galinha alheia' },
+  loads: { potatoes: 'Saco de batatas', bola: 'Bôla', demijohn: 'Garrafão', papers: 'Papéis', printer: 'Impressora', hen: 'Galinha alheia' },
   power: 'Poder',
   left: 'para chegar',
   views: { street: 'Rua', city: 'Cidade', cctv: 'Câmara da câmara' },
@@ -164,6 +164,7 @@ export default {
       bola: ['“Entrega-me esta bôla ali à frente. E não comas nenhum bocado.”', '“Falta aqui um bocado. Não digo nada, mas reparei.”'],
       demijohn: ['“Este garrafão não pesa nada. Eu é que não posso com ele.”', '“Isto era para ontem. Mas pronto.”'],
       papers: ['“Entregas-me estes papéis? Fica-te em caminho. Fica sempre.”', '“Falta uma assinatura. Volta cá amanhã.”'],
+      printer: ['“Tu que és de informática, arranja-me esta impressora. Está ali à frente.”', '“Já funciona? É que nem estava ligada à tomada.”'],
       hen: ['“Segura-me aqui na galinha. É só até ao fundo da rua.”', '“Esta não é a minha galinha. Mas eu fico com ela.”'],
     },
     /* what you pick up. With two lines, the second is for the second one */
@@ -317,9 +318,9 @@ export default {
   homeandroid: 'Android: menu ⋮ e depois «Adicionar ao ecrã principal» ou «Instalar».',
   newTitle: 'Novidades',
   news: {
+    '0.20.0': 'Há gente nova para levar a pé. As vizinhas têm qualquer coisa a dizer de cada uma.',
     '0.19.0': 'Em algumas ruas há mais para ver. Não vem nas instruções.',
     '0.18.0': 'Acabaram as medições do passeio. O que se passa aqui não se mede em centímetros.',
-    '0.17.0': 'Os declives das ruas verdadeiras, e casas em degraus.',
   },
   howto: [
     'Chega a horas, e antes de perderes a paciência.',

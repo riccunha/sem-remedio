@@ -1,7 +1,7 @@
 /* What lies on the way to school: ideas, treats, and what takes a blow for you. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bare, buildStreet, create, run } from './helpers.js';
+import { bare, buildStreet, create, run, without } from './helpers.js';
 import { CHARACTERS } from '../src/content/characters/index.js';
 import { SHIELDS, THINGS, TREATS } from '../src/content/things.js';
 import { FORMAL, LANGUAGES } from '../src/ui/i18n.js';
@@ -12,7 +12,7 @@ const thing = (what, x, id = x) => ({ id, x, z: -1.3, what, got: false });
 const count = (events, t) => events.filter((e) => e.t === t).length;
 
 test('everybody picks up what is on their way, once', () => {
-  for (const { id: who } of CHARACTERS) {
+  for (const { id: who } of without('brings')) {
     const G = create({ who, street: street({ things: [thing('lamp', 4), thing('bola', 7), thing('rue', 10)] }), steady: true }),
       events = run(G, { x: 1, z: 0 }, 7);
     assert.equal(count(events, 'thing'), 3, who);
@@ -72,7 +72,7 @@ test('each protection takes one blow of its own sort, and is gone', () => {
 });
 
 test('she sees whoever walks past, in the road too, and nobody against her wall', () => {
-  for (const { id: who } of CHARACTERS) {
+  for (const { id: who } of without('greeted')) {
     const open = create({ who, street: street({ windows: [{ id: 1, x: 9 }] }), steady: true });
     assert.equal(count(run(open, { x: 1, z: 0 }, 6), 'seen'), 1, who);
     const hidden = create({ who, street: street({ windows: [{ id: 1, x: 9 }] }), steady: true });

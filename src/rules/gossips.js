@@ -4,11 +4,14 @@
    There are two answers to a remark. "I know, I know" always works: it is quick, and costs a little patience. "And you?"
    only works at the right moment, and then they have nothing more to say. At the wrong one, you are the rude one.
    If they have the last word, one of your ideas goes out.
-   Needs from the rules kit: G, S, say, feel, hurt, soothe, streak, endStreak, box, dim, relight, shielded. */
+   Needs from the rules kit: G, S, W, say, feel, hurt, soothe, streak, endStreak, box, dim, relight, shielded. */
 import { TUNE } from './tune.js';
 
-export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box, dim, relight, shielded }) {
-  const T = TUNE.gossip;
+export function createGossips({ G, S, W, say, hurt, soothe, streak, endStreak, box, dim, relight, shielded }) {
+  const T = TUNE.gossip,
+    /* some are stared at for longer, and some make them cover their ears */
+    watch = T.watch * (W.watched || 1),
+    sting = (id, n) => hurt('gossip', id, n * (W.stings ?? 1));
   const remark = (c) => {
     /* another one each time, and not the same first one on every street */
     c.n = S.seed + G.questions++;
@@ -16,7 +19,7 @@ export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box,
     c.open = true;
     /* the right moment, as parts of the time there is: never at once, since the remark has to be read first */
     c.from = T.moment.from + (((c.n * 37) % 11) / 10) * T.moment.more;
-    c.to = c.from + (G.steady ? T.moment.steady : T.moment.wide);
+    c.to = Math.min(0.98, c.from + (G.steady ? T.moment.steady : T.moment.wide) * (W.replies || 1));
     say('question', { id: c.id, n: c.n });
   };
   /* the remark is dealt with. A short silence, and then the next one, or you may go */
@@ -37,9 +40,11 @@ export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box,
   const answer = (how) => {
     const c = G.chat;
     if (!c || !c.open) return false;
+    /* no words for that, in this language */
+    if (how !== 'nod' && W.mute) return false;
     const { id, n } = c;
     if (how === 'nod') {
-      hurt('gossip', id, T.nod);
+      sting(id, T.nod);
       say('nod', { id });
       settle(c, 0.35);
     } else if (rightMoment(c)) {
@@ -51,7 +56,7 @@ export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box,
       relight();
       release(c, true);
     } else {
-      hurt('gossip', id, T.rude);
+      sting(id, T.rude);
       say('rude', { id });
       settle(c, 1.4);
     }
@@ -64,7 +69,7 @@ export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box,
       /* without a clock, they wait for you */
       if (!G.untimed) c.t += dt;
       if (c.t < T.each) return;
-      hurt('gossip', c.id, T.silent);
+      sting(c.id, T.silent);
       settle(c, 0.2);
     } else {
       c.pause -= dt;
@@ -87,10 +92,10 @@ export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box,
         if (S.guest?.gossips !== g.id) say('gossips', { id: g.id });
       }
       /* watch, whisper, watch... `soon`: they are about to look up again */
-      const u = (G.t - g.since) % (T.watch + T.whisper),
+      const u = (G.t - g.since) % (watch + T.whisper),
         /* busy with somebody else: nobody looks at you. See guests.js */
-        mood = u < T.watch && !g.busy ? 'watch' : 'whisper';
-      g.soon = !g.busy && mood === 'whisper' && u > T.watch + T.whisper - T.warn;
+        mood = u < watch && !g.busy ? 'watch' : 'whisper';
+      g.soon = !g.busy && mood === 'whisper' && u > watch + T.whisper - T.warn;
       if (mood !== g.mood) {
         g.mood = mood;
         if (mood === 'whisper' && !g.busy) say('whisper', { id: g.id });
@@ -102,7 +107,7 @@ export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box,
         if (shielded('gossip')) continue;
         G.vx = G.vz = 0;
         G.lock = Math.max(G.lock, 0.1);
-        G.chat = { id: g.id, left: T.questions + (G.known ? T.told : 0) };
+        G.chat = { id: g.id, left: T.questions + (W.asks || 0) + (G.known ? T.told : 0) };
         endStreak();
         say('caught', { id: g.id, known: G.known });
         G.known = false;

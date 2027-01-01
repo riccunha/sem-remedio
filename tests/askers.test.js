@@ -1,7 +1,7 @@
 /* Freeloaders: they can be dodged, by everybody, and what they give you can always be handed over. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bare, buildStreet, create, reachable, run } from './helpers.js';
+import { bare, buildStreet, create, reachable, run, without } from './helpers.js';
 import { CHARACTERS } from '../src/content/characters/index.js';
 import { LOADS } from '../src/content/loads.js';
 import { LANGUAGES } from '../src/ui/i18n.js';
@@ -13,7 +13,7 @@ const street = () =>
 const names = (events) => events.map((e) => e.t).filter((t) => ['ask', 'load', 'deliver', 'dodge'].includes(t));
 
 test('whoever walks straight on gets the load, is slower, and is thanked for it', () => {
-  for (const { id: who } of CHARACTERS) {
+  for (const { id: who } of without('gives', 'asked')) {
     const G = create({ who, street: street(), steady: true });
     const events = [];
     while (!G.load && G.t < 20) events.push(...run(G, { x: 1, z: 0 }, 0.1));
@@ -30,7 +30,7 @@ test('whoever walks straight on gets the load, is slower, and is thanked for it'
 });
 
 test('everybody can dodge: along the curb first, then past on the inside', () => {
-  for (const { id: who } of CHARACTERS) {
+  for (const { id: who } of without('gives', 'willing')) {
     const caught = [];
     /* there must be a comfortable moment to turn, not only one lucky instant */
     for (const turn of [1.2, 1.5, 1.8, 2.1, 2.4, 2.7]) {

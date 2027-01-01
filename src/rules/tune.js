@@ -22,7 +22,7 @@ export const TUNE = {
   garageAsk: 0.5,
   garageLine: 1.3,
   ring: 2.1,
-  lock: { crown: 1.0, favor: 3.9, sign: 3.4, police: 3.0 },
+  lock: { crown: 1.0, power: 1.5, favor: 3.9, sign: 3.4, police: 3.0 },
   visit: 3.0,
   bill: 8,
   lane: [
@@ -94,8 +94,8 @@ export const TUNE = {
   guest: { rare: 6, wall: -2.25, sees: 5.5, turns: 1.6, close: -1.75, passed: 0.7, gone: 3.5, runs: 9, gutter: 0.5, apart: 18 },
   /* an old lady with nothing to do but look. lead: she hears you this many seconds of walking away. warn: seconds until she
      has her elbows on the cushion. looks: for how long. half: how far she sees along the street, each way.
-     blind: closer to her wall than this she sees nothing */
-  window: { lead: 1.5, warn: 0.85, looks: 3, half: 1.5, blind: -1.7, hurt: 8 },
+     blind: closer to her wall than this she sees nothing. greets: patience from her for somebody she went to school with */
+  window: { lead: 1.5, warn: 0.85, looks: 3, half: 1.5, blind: -1.7, hurt: 8, greets: 2 },
   /* what lies on the way to school: `ideas` of them are ideas, and so many of each other sort */
   things: { ideas: 3, bolas: 2, treats: 2, shields: 2, apart: 9 },
   /* the first obstacle of each kind costs this much of its price: you had no way to know */

@@ -15,6 +15,13 @@ export default {
       after: 'You did not go back to the ramp. The car did.',
       /* the answer to the garage question */
       garage: 'I have wheels too.',
+      good: 'The fastest of them all.',
+      bad: 'Cannot take a curb: on and off the road only by the yellow ramps.',
+      remarks: [
+        ['“Poor little thing.”', '“Poor me! My legs are killing me, and nobody says a word.”'],
+        ['“So brave of you! Where are you off to?”', '“To class? Oh. I thought it was a pilgrimage.”'],
+        ['“Do they let you go out alone?”', '“Me, they do not. I sneaked out.”'],
+      ],
       say: { turbo: 'TURBO', parked: 'PARKED IT FOR YOU' },
     },
     pt: {
@@ -25,6 +32,13 @@ export default {
       after: 'Não foi a Inês que voltou à rampa. Foi o carro.',
       /* the answer to the garage question */
       garage: 'Eu também tenho rodas.',
+      good: 'É a mais rápida de todos.',
+      bad: 'Não sobe lancis: só entra e sai da estrada pelas rampas amarelas.',
+      remarks: [
+        ['“Coitadinha.”', '“Coitada sou eu, que não posso com as pernas e ninguém me liga.”'],
+        ['“Que coragem! E vais aonde?”', '“À aula? Ah. Pensei que fosses a Fátima.”'],
+        ['“E deixam-te andar sozinha?”', '“A mim não deixam. Vim às escondidas.”'],
+      ],
       say: { turbo: 'TURBO', parked: 'JÁ ESTÁ ESTACIONADO' },
     },
   },

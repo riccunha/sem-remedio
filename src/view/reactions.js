@@ -30,6 +30,7 @@ export function createReactions(kit) {
     windowPlace,
     getCar,
     jolt,
+    leave,
     escort,
     billed,
     doCousin,
@@ -110,7 +111,10 @@ export function createReactions(kit) {
     },
     power({ id, turn }) {
       const c = getCar(id);
-      if (c) character.power(kit, c, c.position.x, c.position.z, ownSay, turn).catch(console.error);
+      if (!c) return;
+      /* somebody without a power of their own asks, and for once it works */
+      if (!character.power) leave(c).catch(console.error);
+      else character.power(kit, c, c.position.x, c.position.z, ownSay, turn).catch(console.error);
     },
     favor({ id, on, by }) {
       const c = on === 'car' ? getCar(id) : signs[id];
@@ -308,6 +312,9 @@ export function createReactions(kit) {
     streak({ n }) {
       bubble('X' + n, myPlace().x - 0.5, 2.5 + Math.min(n, 6) * 0.08, myPlace().z, 0.9, me);
       if (n > 2) puff(myPlace().x, 0.6, myPlace().z, n, 2);
+    },
+    own() {
+      puff(myPlace().x, 1.4, myPlace().z, 7, 2);
     },
     thing() {
       puff(myPlace().x, 1.2, myPlace().z, 5, 1.8);

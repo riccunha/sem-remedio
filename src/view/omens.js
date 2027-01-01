@@ -76,7 +76,7 @@ export function createOmens(kit) {
       g.visible = u < runs + 1;
       g.legs.forEach((leg, i) => (leg.rotation.x = k > 0 && k < 1 ? Math.sin(u * 22 + (i % 3 ? 0 : Math.PI)) * 0.7 : 0));
       /* the prints appear behind it, and go out one by one when the bad luck is nearly over */
-      g.trail.forEach((paw, i) => (paw.visible = u > 0 && z > paw.position.z && u < stays - (g.trail.length - 1 - i) * 0.07));
+      g.trail.forEach((paw, i) => (paw.visible = !g.o.chased && u > 0 && z > paw.position.z && u < stays - (g.trail.length - 1 - i) * 0.07));
     }
   };
   return { moveCats };

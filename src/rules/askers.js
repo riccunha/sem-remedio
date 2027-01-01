@@ -6,7 +6,8 @@ import { TUNE } from './tune.js';
 import { LOADS } from '../content/loads.js';
 
 export function createAskers({ G, S, W, say, feel, hurt, soothe, streak, endStreak, shielded }) {
-  const T = TUNE.asker;
+  /* somebody who cannot say no is seen from further away, and carries gladly */
+  const T = { ...TUNE.asker, ...W.willing };
   const toward = (from, to, most) => from + Math.max(-most, Math.min(most, to - from));
   const stepAskers = (dt) => {
     const load = G.load;
@@ -26,6 +27,13 @@ export function createAskers({ G, S, W, say, feel, hurt, soothe, streak, endStre
       const ahead = a.x - G.x - W.ox - W.hx;
       if (a.state === 'waits') {
         if (!G.load && ahead > 0 && ahead < T.sees) {
+          /* they wanted something, and got something */
+          if (G.given < (W.gives || 0)) {
+            G.given++;
+            a.state = 'done';
+            say('own');
+            continue;
+          }
           /* sorry, you are on the phone */
           if (shielded('asker')) {
             a.state = 'done';

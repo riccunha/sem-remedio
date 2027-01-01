@@ -44,6 +44,7 @@ export default {
       potatoes: ['“Já agora, leva-me este saco de batatas? É já ali à frente.”', '“Só isto? Costumavam ser dois sacos.”'],
       bola: ['“Entregue-me esta bôla ali à frente. E não coma nenhum bocado.”', '“Falta aqui um bocado. Não digo nada, mas reparei.”'],
       papers: ['“Entrega-me estes papéis? Fica-lhe em caminho. Fica sempre.”', '“Falta uma assinatura. Volte cá amanhã.”'],
+      printer: ['“O senhor é de informática, arranje-me esta impressora. Está ali à frente.”', '“Já funciona? É que nem estava ligada à tomada.”'],
       hen: ['“Segure-me aqui na galinha. É só até ao fundo da rua.”', '“Esta não é a minha galinha. Mas eu fico com ela.”'],
     },
     found: {

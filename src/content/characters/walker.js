@@ -26,7 +26,8 @@ export default {
   id: 'walker',
   /* hx, hz: half length and half width in meters. ox: how far the shape reaches ahead. v: meters a second */
   body: { hx: 0.3, hz: 0.26, ox: 0, v: 3, height: 1.7 },
-  traits: { reads: true },
+  /* the cats run from Biscuit. The neighbors watch this much longer, because of him */
+  traits: { reads: true, chases: true, watched: 1.5 },
   /* seconds the power holds you still */
   powerTime: 3.1,
   words: {
@@ -36,6 +37,14 @@ export default {
       power: 'Acid pee',
       joke: 'Biscuit has been saving it.',
       after: 'Biscuit considered the tire. The tire is no longer a tire.',
+      good: 'Biscuit sees to the black cats.',
+      bad: 'The neighbors adore the dog, and watch for longer.',
+      own: 'Biscuit barked once. The cat remembered it had to be somewhere.',
+      remarks: [
+        ['“That dog eats better than I do.”', '“Mine gets leftovers. The husband, I mean.”'],
+        ['“A dog in an apartment. Such a pity.”', '“Mine is on a chain, in the fresh air. He barks with joy.”'],
+        ['“And children, when?”', '“I have four. They never call. The dog at least comes when you shout.”'],
+      ],
       say: { tss: 'TSSSSS', goodboy: 'GOOD BOY' },
     },
     pt: {
@@ -44,6 +53,14 @@ export default {
       power: 'Xixi ácido',
       joke: 'O Biscoito tem estado a guardar.',
       after: 'O Biscoito avaliou o pneu. O pneu já não é um pneu.',
+      good: 'O Biscoito trata dos gatos pretos.',
+      bad: 'As vizinhas adoram o cão, e vigiam durante mais tempo.',
+      own: 'O Biscoito ladrou uma vez. O gato lembrou-se de que tinha de ir a outro lado.',
+      remarks: [
+        ['“Esse cão come melhor do que eu.”', '“O meu come os restos. O meu marido, digo.”'],
+        ['“Um cão num apartamento. Que pena.”', '“O meu está preso, mas ao ar livre. Até ladra de contente.”'],
+        ['“E filhos, quando?”', '“Tenho quatro. Nunca telefonam. Ao menos o cão vem quando se chama.”'],
+      ],
       say: { tss: 'TSSSSS', goodboy: 'LINDO MENINO' },
     },
   },
