@@ -30,14 +30,28 @@ export function createGossips(kit) {
         /* they have nothing more to say to you, and suddenly the wall is interesting */
         away = g.silenced,
         watching = chat || (!g.done && g.mood === 'watch');
-      warn.visible = !g.done && (g.mood === 'watch' || (!!g.soon && (calm || Math.sin(now * 18) > 0)));
+      warn.visible = !g.done && !g.busy && (g.mood === 'watch' || (!!g.soon && (calm || Math.sin(now * 18) > 0)));
       women.forEach((w, i) => {
         const p = w.position,
-          talks = away ? false : watching ? chat && Math.floor(now * 1.2) % 3 === i : Math.floor(now * 1.6) % 3 === i;
+          argue = g.busy === 'argue',
+          talks = argue ? true : away || g.busy ? false : watching ? chat && Math.floor(now * 1.2) % 3 === i : Math.floor(now * 1.6) % 3 === i;
         /* at you, or at the middle of the three */
-        turn(w, away ? (i === 2 ? 0 : Math.PI) : watching ? Math.atan2(G.x - p.x, G.z - p.z) : Math.atan2(g.x - p.x, -1.3 - p.z), dt);
+        /* hurt by the critic, they have eyes for nobody else */
+        turn(
+          w,
+          g.busy === 'hurt'
+            ? Math.atan2(street.guest.x - p.x, -2.25 - p.z)
+            : away
+              ? i === 2
+                ? 0
+                : Math.PI
+              : watching
+                ? Math.atan2(G.x - p.x, G.z - p.z)
+                : Math.atan2(g.x - p.x, -1.3 - p.z),
+          dt,
+        );
         w.parts.body.rotation.x = watching ? 0 : 0.16;
-        w.parts.armR.rotation.x = talks ? -1.3 + Math.sin(now * 9) * 0.35 : -0.35;
+        w.parts.armR.rotation.x = talks ? -1.3 + Math.sin(now * (argue ? 15 : 9) + i * 2) * (argue ? 0.6 : 0.35) : -0.35;
         w.parts.armL.rotation.x = -0.35;
       });
     }

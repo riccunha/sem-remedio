@@ -43,6 +43,7 @@ content  →  rules  →  events  →  view, sound, narrator
 | `things.js` | picking things up, ideas that go out, and what takes a blow for you |
 | `windows.js` | the old lady: when she looks, what she cannot see, and who she tells |
 | `gossips.js` | the three neighbors: when they watch, when they whisper, their remarks and your answers |
+| `guests.js` | two people who turn up on some streets only, for whoever notices. How often: `guest` in `tune.js` |
 | `traffic.js` | moving cars, and whether they stop at a crossing |
 
 `street.js` builds a street from blocks, `tune.js` has the numbers, `events.js` the list of events.
@@ -107,6 +108,7 @@ A street is made from a number (the seed). Each block has dice of its own, so ch
 | `askers.js` | freeloaders, those who wait for the load, and the load (comes before the character) |
 | `things.js`, `windows.js` | what lies on the sidewalk and the ideas above your head, and the old ladies (come before the character) |
 | `gossips.js` | the three neighbors (comes before the character) |
+| `guests.js` | the two who turn up now and then |
 | `billboards.js` | the tourism boards and their photos |
 
 Names you will meet: `T` is three.js, `G` is the running game, `S` or `street` is the street, `m` is a mesh being built, `hx` and `hz` are half a length and half a width. Characters draw themselves with the same kit, so their files need no imports and also load in Node.

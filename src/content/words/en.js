@@ -8,9 +8,9 @@ export default {
   homeandroid: 'Android: menu ⋮, then Add to Home screen or Install app.',
   newTitle: "What's new",
   news: {
+    '0.19.0': 'On some streets there is more to see. It is not in the instructions.',
     '0.18.0': 'No more measuring the sidewalk. What goes on here is not counted in centimeters.',
     '0.17.0': 'The slopes of the real streets, and houses that stand in steps.',
-    '0.16.0': 'The street goes downhill, like the real one. Nobody gets there any faster.',
   },
   self: 'English',
   fiction: 'A work of fiction. The superstitions are based on a true story.',
@@ -244,6 +244,21 @@ export default {
     rude: ['“Such manners!” That one will be retold until Easter.', 'Too soon. Now you are the rude one.'],
     released: ['They let you go. Now they have something to talk about.', '“Off you go, we will not keep you.” They kept you.'],
     sneak: ['You slipped through. Officially, you were never here.', 'Nobody saw you. They will find that suspicious.'],
+    /* the critic, holding up a grade for you and then for the neighbors */
+    grade: {
+      you: '“Three. I am not judging, it is just my opinion.”',
+      them: '“Two. Amateurs.” Even they thought that was too much. Nobody cares about you any more.',
+    },
+    diva: {
+      pose: '“I never say a word to anybody. But do take a good look at me.”',
+      faint: [
+        '“Oh, I feel faint!” You did not notice. She noticed that you did not.',
+        'She fainted again. Further on, where the view is better.',
+        'She fainted three times. Nobody clapped.',
+      ],
+      stir: '“I did not say it, I only heard it.” Now they are arguing with each other.',
+      hide: '“Who, me? I was not even here.”',
+    },
     dodge: [
       'You got away. The favor is still looking for somebody.',
       'You pretended not to hear. Masterful.',
@@ -390,6 +405,8 @@ export default {
       byway: 'BY THE WAY,',
       thanks: 'AT LAST!',
       hey: 'HEY!',
+      faint: 'OH, OH!',
+      notme: 'NOT ME!',
       home: 'I GIVE UP!',
     },
     arrive: { bakery: 'BREAD!', school: 'PRESENT!' },

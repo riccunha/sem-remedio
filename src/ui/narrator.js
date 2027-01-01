@@ -73,6 +73,13 @@ export const createLines = ({ words, me, tell, recite, shout, first, onCliff, no
   rude: () => shout(any(words().rude)),
   released: () => tell(any(words().released)),
   sneak: () => tell(any(words().sneak)),
+  grade: (e) => shout(words().grade[e.who]),
+  diva(e) {
+    const line = words().diva[e.does];
+    /* one line for each faint. She strikes the same pose every time, but says it once */
+    if (e.does === 'pose') first('diva') && shout(line);
+    else shout(e.does === 'faint' ? line[e.n - 1] : line);
+  },
   load: (e) => shout(words().ask[e.what][0]),
   deliver: (e) => shout(words().ask[e.what][1]),
   dodge: () => tell(any(words().dodge)),

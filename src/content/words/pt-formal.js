@@ -78,6 +78,14 @@ export default {
     rude: ['“Que modos!” Vão contar esta até à Páscoa.', 'Fora de tempo. Agora a falta de educação é sua.'],
     released: ['Pode seguir. Agora já têm assunto.', '“Vá lá, não prendemos mais.” Já prenderam.'],
     sneak: ['Passou de mansinho. Oficialmente, nunca aqui esteve.', 'Ninguém deu por si. Vão achar isso muito suspeito.'],
+    grade: { them: '“Dois. Amadoras.” Até elas acharam exagerado. Já ninguém quer saber de quem passa.' },
+    diva: {
+      faint: [
+        '“Ai, que me dá uma coisa!” Não reparou. Ela reparou que não reparou.',
+        'Desmaiou outra vez. Mais à frente, para se ver melhor.',
+        'Desmaiou três vezes. Ninguém bateu palmas.',
+      ],
+    },
     dodge: ['Escapou. O favor continua à procura de alguém.', 'Fez que não ouviu. De mestre.', '“Tanta pressa!” Ouviu-se na rua toda.'],
     person: ['Foi contra alguém que só ali estava.'],
     cat: ['Um gato preto. Espere que o azar passe, ou vá pela estrada.'],

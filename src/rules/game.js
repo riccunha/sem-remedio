@@ -15,6 +15,7 @@ import { createFinds } from './finds.js';
 import { createOmens } from './omens.js';
 import { createAskers } from './askers.js';
 import { createGossips } from './gossips.js';
+import { createGuests } from './guests.js';
 import { createThings } from './things.js';
 import { createWindows } from './windows.js';
 import { ERRANDS } from '../content/errands.js';
@@ -108,6 +109,7 @@ export function create(opts = {}) {
     createOmens,
     createAskers,
     createGossips,
+    createGuests,
     createWindows,
     createTraffic,
   ]) {
@@ -130,6 +132,7 @@ export function create(opts = {}) {
     stepOmens,
     stepAskers,
     stepGossips,
+    stepGuest,
     stepThings,
     stepWindows,
   } = kit;
@@ -202,6 +205,7 @@ export function create(opts = {}) {
       look();
       stepOmens();
       stepAskers(dt);
+      stepGuest(dt);
       stepGossips(dt);
       stepWindows();
       stepThings();

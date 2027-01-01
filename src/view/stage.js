@@ -14,6 +14,7 @@ import { createPeople } from './people.js';
 import { createOmens } from './omens.js';
 import { createAskers } from './askers.js';
 import { createGossips } from './gossips.js';
+import { createGuests } from './guests.js';
 import { createThings } from './things.js';
 import { createWindows } from './windows.js';
 import { createEffects } from './effects.js';
@@ -38,6 +39,7 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     createOmens,
     createAskers,
     createGossips,
+    createGuests,
     createThings,
     createWindows,
   ])
@@ -59,6 +61,7 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     moveCats,
     moveAskers,
     moveGossips,
+    moveGuest,
     moveThings,
     moveWindows,
     waiting,
@@ -168,6 +171,7 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     moveCats(G);
     moveAskers(G, dt, me, state.now);
     moveGossips(G, dt, state.now, state.calm);
+    moveGuest(G, dt, state.now, state.calm);
     moveThings(G, me, state.now);
     moveWindows(G, state.now, state.calm);
     for (const g of pastryMeshes) {
