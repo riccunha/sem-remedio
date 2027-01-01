@@ -3,6 +3,7 @@ import { $, el, fill } from './dom.js';
 import { titleFor } from '../content/titles.js';
 import { i18n } from './i18n.js';
 import { narrowest } from './screens.js';
+import { TUNE } from '../rules/tune.js';
 
 const W = 1200,
   H = 630;
@@ -28,7 +29,7 @@ function draw(view, G) {
   [
     [L.stats.score, G.score()],
     G.S.noParking ? [L.stats.omens, G.omens] : [L.stats.crowns, G.crowns],
-    [L.stats.narrow, narrowest(G)],
+    G.S.noParking ? [L.stats.ideas, `${G.ideas} / ${TUNE.things.ideas}`] : [L.stats.narrow, narrowest(G)],
     G.S.noParking ? [L.stats.streak, G.bestStreak] : [L.stats.tickets, G.tickets],
   ].forEach(([label, value], i) => {
     const x = 620 + (i % 2) * 290,
@@ -43,7 +44,7 @@ export function createShare(view, game) {
   let card = null;
   $('bShare').onclick = async () => {
     const G = game(),
-      text = fill(i18n.words.goals[G.S.goal].share, { n: G.S.noParking ? G.omens : G.crowns, cm: narrowest(G) });
+      text = fill(i18n.words.goals[G.S.goal].share, { n: G.S.noParking ? G.omens : G.crowns, cm: narrowest(G), ideas: G.ideas });
     card = card || draw(view, G);
     /* phones have a share menu; everywhere else, show the picture */
     try {

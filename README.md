@@ -57,7 +57,7 @@ She has a cushion on the sill and nothing to do but look. She sees the whole str
 ## What lies on the sidewalk
 
 - **Three ideas,** lamps or books. Each one stays lit above your head. When the neighbors have the last word, one goes out.
-- **Rarities that give you patience:** a slice of bôla, a jar of silence, a compliment without a "but", full signal, and a paper with every stamp on it.
+- **Rarities that give you patience:** a slice of bôla, a jar of silence, a compliment without a "but", and a paper with every stamp on it.
 - **Things that take one blow for you:** headphones against the neighbors, rue against bad luck, a phone that is switched off against freeloaders, and dark glasses against windows.
 
 The best ones tend to lie under ladders, and in full view of a window.

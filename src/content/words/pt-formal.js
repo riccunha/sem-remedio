@@ -102,7 +102,7 @@ export default {
   savehow: 'Para guardar, prima a imagem sem largar ou clique com o botão direito.',
   howto: [
     'Chegue a horas, e antes de perder a paciência.',
-    'Passe por onde couber. Quando não cabe, resta a estrada, e a estrada tem trânsito.',
+    'Quando o passeio está ocupado, resta a estrada, e a estrada tem trânsito.',
     'Não tente a sorte: contorne as escadas e o sal entornado, e espere que se apague o rasto do gato preto.',
     'Três vizinhas no passeio? Espere que o «!» desapareça e passe enquanto cochicham, ou vá pela estrada.',
     'Se a conversa for consigo, «pois é, pois é» despacha-a com pouco estrago. «E a senhora?» deixa-as sem resposta, mas só com o marcador na parte dourada.',

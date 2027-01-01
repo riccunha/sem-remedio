@@ -47,13 +47,6 @@ export const THINGS = {
       m.box(0, -0.05, 0.045, 0.16, 0.08, 0.02, '#d8405f', { e: 1 }).box(0, -0.1, 0.045, 0.07, 0.06, 0.02, '#d8405f', { e: 1 });
     },
   },
-  /* full signal */
-  signal: {
-    gain: 6,
-    draw(m) {
-      for (let i = 0; i < 4; i++) m.box(-0.2 + i * 0.135, -0.2, 0, 0.1, 0.12 + i * 0.1, 0.1, '#5fd38a', { e: 1 });
-    },
-  },
   /* a paper with every stamp on it */
   stamps: {
     gain: 7,

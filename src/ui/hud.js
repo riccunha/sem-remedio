@@ -157,7 +157,8 @@ export function createHud({ onAction, onPowerReady }) {
   }
 
   function gap(G) {
-    const tight = !G.onRoad && G.gap !== null && G.gap < 1.15 && !G.over,
+    /* only where parked cars are what makes it narrow */
+    const tight = !G.S.noParking && !G.onRoad && G.gap !== null && G.gap < 1.15 && !G.over,
       no = G.gap < G.W.hz * 2 - 0.005,
       box = $('gap');
     box.classList.toggle('on', tight);

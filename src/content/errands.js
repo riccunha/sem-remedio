@@ -53,7 +53,7 @@ export const ERRANDS = {
     length: 177,
     from: 'hall',
     /* less patience and less time than usual: this is not a street for beginners */
-    patience: 55,
+    patience: 60,
     idle: 0.55,
     time: 120,
     noParking: true,

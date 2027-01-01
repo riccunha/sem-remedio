@@ -116,7 +116,7 @@ export default {
   words: {
     en: {
       name: 'Mr. Norman',
-      kind: 'Retired, with the traffic manual',
+      kind: 'Retired, with the rule book',
       power: 'Reads. Then writes',
       joke: 'All of it, with the footnotes. The next car gets a letter.',
       after: ['He only got to article 49. The driver is fine, and walking.', 'His letter carried a lot of weight. About two tons.'],
@@ -131,7 +131,7 @@ export default {
     },
     pt: {
       name: 'Sr. Norberto',
-      kind: 'Reformado, com o manual do trânsito',
+      kind: 'Reformado, com o livro das regras',
       power: 'Lê. Depois escreve',
       joke: 'Lê tudo, com as notas de rodapé. Ao carro seguinte, manda uma carta.',
       after: ['Só chegou ao artigo 49.º. O condutor está bem, e vai a pé.', 'A carta dele teve muito peso. Umas duas toneladas.'],
