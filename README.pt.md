@@ -57,7 +57,7 @@ Tem uma almofada no parapeito e nada para fazer, a não ser ver quem passa. Vê 
 ## O que há no passeio
 
 - **Três ideias,** lâmpadas ou livros. Cada uma fica acesa por cima da tua cabeça. Quando as vizinhas ficam com a última palavra, apaga-se uma.
-- **Raridades que dão paciência:** uma fatia de bôla, um frasco de silêncio, um elogio sem «mas», a rede toda no telemóvel e um papel com os carimbos todos.
+- **Raridades que dão paciência:** uma fatia de bôla, um frasco de silêncio, um elogio sem «mas» e um papel com os carimbos todos.
 - **Coisas que levam um golpe por ti:** fones contra as vizinhas, arruda contra o azar, um telemóvel desligado contra os aproveitadores e óculos escuros contra as janelas.
 
 As melhores costumam estar debaixo de escadas, e bem à vista de uma janela.

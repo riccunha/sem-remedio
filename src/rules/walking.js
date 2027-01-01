@@ -41,8 +41,9 @@ export function createWalking({ G, W, say, feel, soothe, streak, endStreak, soli
       }
     }
   };
-  /* how narrow did it get */
+  /* how narrow did it get. Only where the cars leave you so little */
   const squeeze = (gap, tight) => {
+    if (G.S.noParking) return;
     if (tight && G.moving) {
       if (!squeezeFrom) squeezeFrom = { w: gap };
       squeezeFrom.w = Math.min(squeezeFrom.w, gap);

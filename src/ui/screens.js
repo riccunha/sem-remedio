@@ -44,8 +44,10 @@ export function createScreens({ goal, onGoal, onChoose }) {
           el('img', { src: `assets/who-${c.id}.png`, alt: '' }),
           el('b', w.name),
           el('span', w.kind),
-          el('small', `${Math.round(c.body.hz * 200)} ${i18n.words.width}`),
-          ERRANDS[goal()].noParking ? '' : el('p', null, el('b', w.power), w.joke),
+          /* how wide they are, and what they do to cars, only matters where there are cars in the way */
+          ...(ERRANDS[goal()].noParking
+            ? []
+            : [el('small', `${Math.round(c.body.hz * 200)} ${i18n.words.width}`), el('p', null, el('b', w.power), w.joke)]),
         );
       }),
     );
@@ -107,8 +109,8 @@ export function createScreens({ goal, onGoal, onChoose }) {
         [L.stats.score, score + (score > best && best ? ' ★' : ''), 's'],
         G.S.noParking ? [L.stats.ideas, `${G.ideas} / ${TUNE.things.ideas}`] : [L.stats.crowns, G.crowns],
         [L.stats.streak, G.bestStreak],
-        [L.stats.narrow, narrowest(G)],
       ];
+      if (!G.S.noParking) rows.push([L.stats.narrow, narrowest(G)]);
       if (G.omens) rows.push([L.stats.omens, G.omens]);
       if (G.seen) rows.push([L.stats.seen, G.seen]);
       if (G.questions) rows.push([L.stats.questions, G.questions]);

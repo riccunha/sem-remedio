@@ -118,7 +118,7 @@ test('every way to school has three ideas at most, bôla, and two old ladies', (
 });
 
 test('everything has its words, in every language', () => {
-  assert.ok(TREATS.length >= 4);
+  assert.ok(TREATS.length > TUNE.things.treats, 'so that not every street has the same ones');
   for (const words of [...Object.values(LANGUAGES), FORMAL.pt]) {
     assert.deepEqual(Object.keys(words.say.found).toSorted(), Object.keys(THINGS).toSorted());
     assert.deepEqual(Object.keys(words.say.used).toSorted(), SHIELDS.toSorted());
@@ -143,4 +143,15 @@ test('what she saw reaches the next neighbors, once', () => {
     return count(events, 'question');
   });
   assert.deepEqual(asked, [TUNE.gossip.questions + TUNE.gossip.told, TUNE.gossip.questions]);
+});
+
+test('nobody measures the sidewalk on the way to school', () => {
+  for (const who of ['walker', 'chair', 'santa']) {
+    const G = create({ who, street: buildStreet(5, 'school'), seed: 5 });
+    for (let k = 0; k < 60 * 90 && !G.over; k++) {
+      G.step({ x: 1, z: G.t % 6 < 3 ? -1 : 1 }, 1 / 60);
+      for (const e of G.take()) assert.notEqual(e.t, 'squeezed', who);
+    }
+    assert.equal(G.narrow, null, who);
+  }
 });
