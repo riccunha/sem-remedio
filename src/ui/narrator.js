@@ -5,6 +5,15 @@ import { i18n } from './i18n.js';
 /* how many seconds a line stays: long lines take longer to read */
 const stay = (text) => Math.max(3, text.length * 0.055);
 
+/* every other remark is about you in particular, if the neighbors have some for you. Answer: the remark, and what the
+   one who made it says when you ask it back */
+const remark = ({ n }, me, words) => {
+  const { question, comeback } = words(),
+    own = me().remarks;
+  if (own && n % 2 === 0) return own[(n / 2) % own.length];
+  const i = own ? (n - 1) / 2 : n;
+  return [question[i % question.length], comeback[i % comeback.length]];
+};
 /* what to say about each event */
 export const createLines = ({ words, me, tell, recite, shout, first, onCliff, noParking = () => false }) => ({
   /* the poem, one verse per car, until the poet gives up */
@@ -68,8 +77,9 @@ export const createLines = ({ words, me, tell, recite, shout, first, onCliff, no
   seen: () => shout(any(words().seen)),
   dim: (e) => tell(words().dim[e.left ? 0 : 1]),
   gossips: () => first('gossips') && shout(words().gossips[0]),
-  question: (e) => shout(words().question[e.n % words().question.length]),
-  comeback: (e) => shout(words().comeback[e.n % words().comeback.length]),
+  question: (e) => shout(remark(e, me, words)[0]),
+  comeback: (e) => shout(remark(e, me, words)[1]),
+  own: () => shout(me().own),
   rude: () => shout(any(words().rude)),
   released: () => tell(any(words().released)),
   sneak: () => tell(any(words().sneak)),

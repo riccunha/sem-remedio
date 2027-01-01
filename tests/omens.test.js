@@ -1,7 +1,7 @@
 /* Superstitions: bad luck for whoever walks into it, and always a way not to. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bare, buildStreet, create, reachable, run } from './helpers.js';
+import { bare, buildStreet, create, reachable, run, without } from './helpers.js';
 import { CHARACTERS } from '../src/content/characters/index.js';
 import { TUNE } from '../src/rules/tune.js';
 
@@ -11,7 +11,7 @@ const on = (events, t) => events.filter((e) => e.t === t);
 
 test('each superstition costs patience once, and stops nobody', () => {
   for (const k of ['ladder', 'salt'])
-    for (const { id: who } of CHARACTERS) {
+    for (const { id: who } of without('omens')) {
       const S = street({ id: 1, k, x: 5, z: -1.3, hx: 0.4, hz: 0.4 }),
         G = create({ who, street: S, steady: true });
       G.patience = 100;
@@ -25,7 +25,7 @@ test('each superstition costs patience once, and stops nobody', () => {
 });
 
 test('everybody has time to stop for the cat, and may pass when its trail is gone', () => {
-  for (const { id: who } of CHARACTERS) {
+  for (const { id: who } of without('chases')) {
     const G = create({ who, street: street(CAT), steady: true });
     let seen = null;
     for (let k = 0; k < 60 * 12; k++) {
@@ -42,9 +42,9 @@ test('everybody has time to stop for the cat, and may pass when its trail is gon
 });
 
 test('whoever does not wait for the cat has bad luck, but not in the road', () => {
-  const G = create({ who: 'walker', street: street(CAT), steady: true });
+  const G = create({ who: 'child', street: street(CAT), steady: true });
   assert.equal(on(run(G, { x: 1, z: 0 }, 6), 'omen').length, 1);
-  const R = create({ who: 'walker', street: street(CAT), steady: true });
+  const R = create({ who: 'child', street: street(CAT), steady: true });
   R.z = 0.7;
   const events = run(R, { x: 1, z: 0 }, 6);
   assert.equal(on(events, 'cat').length, 1);

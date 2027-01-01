@@ -1,7 +1,7 @@
 /* Gossips: they catch whoever does not look, and let through whoever does. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bare, buildStreet, create, reachable, run } from './helpers.js';
+import { bare, buildStreet, create, reachable, run, without } from './helpers.js';
 import { CHARACTERS } from '../src/content/characters/index.js';
 import { FORMAL, LANGUAGES } from '../src/ui/i18n.js';
 import { TUNE } from '../src/rules/tune.js';
@@ -11,7 +11,7 @@ const street = () => Object.assign(bare(), { cars: [], stone: null, crossings: [
 const names = (events) => events.map((e) => e.t).filter((t) => ['caught', 'question', 'released', 'sneak'].includes(t));
 
 test('whoever walks in while they watch hears two remarks, once', () => {
-  for (const { id: who } of CHARACTERS) {
+  for (const { id: who } of without('brings', 'asks', 'stings')) {
     const G = create({ who, street: street(), steady: true });
     G.S.gossips[0].since = 0;
     /* right in front of them, just as they start to watch */
@@ -27,7 +27,7 @@ test('whoever walks in while they watch hears two remarks, once', () => {
 });
 
 test('everybody can slip through while they whisper, even with a demijohn', () => {
-  for (const { id: who } of CHARACTERS)
+  for (const { id: who } of without('watched'))
     for (const load of [null, { id: 9, what: 'demijohn', to: 90, slow: 0.55 }]) {
       const G = create({ who, street: street(), steady: true }),
         events = [];

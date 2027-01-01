@@ -39,12 +39,13 @@ const shape = (v) =>
 for (const c of CHARACTERS)
   test(`character: ${c.id}`, () => {
     for (const key of ['hx', 'hz', 'ox', 'v']) assert.equal(typeof c.body[key], 'number', `body.${key}`);
-    assert.ok(c.powerTime > 0, 'powerTime');
     assert.equal(typeof c.draw, 'function', 'draw');
-    assert.equal(typeof c.power, 'function', 'power');
+    /* a power of their own is only for streets with cars */
+    if (c.power) assert.ok(c.powerTime > 0, 'powerTime');
     for (const lang of Object.keys(LANGUAGES)) {
       assert.ok(c.words[lang], `words.${lang}`);
-      for (const key of ['name', 'kind', 'power', 'joke']) assert.ok(c.words[lang][key], `words.${lang}.${key}`);
+      for (const key of ['name', 'kind', ...(c.power ? ['power', 'joke'] : ['good', 'bad', 'remarks'])])
+        assert.ok(c.words[lang][key], `words.${lang}.${key}`);
       assert.deepEqual(shape(c.words[lang]), shape(c.words.en), `words.${lang} and words.en should have the same lines`);
     }
     assert.ok(existsSync(new URL(`assets/who-${c.id}.png`, root)), `assets/who-${c.id}.png`);
@@ -207,16 +208,31 @@ test('whoever is on wheels has their own answer to the garage question', () => {
     for (const lang of Object.keys(LANGUAGES)) assert.equal(Boolean(words[lang].garage), ['chair', 'bike', 'parent'].includes(id), `${id} ${lang}`);
 });
 
-test('Santa comes first until Christmas, and last after it', () => {
+test('whoever has a season is only in town then, and comes first', () => {
   const on = (month, day) => lineUp(CHARACTERS, new Date(2026, month - 1, day)).map((c) => c.id);
   for (const day of [1, 24, 25]) assert.equal(on(12, day)[0], 'santa', `${day} December`);
+  for (const day of [1, 31]) assert.equal(on(8, day)[0], 'emigrant', `${day} August`);
   for (const [month, day] of [
     [12, 26],
-    [12, 31],
     [1, 1],
-    [11, 30],
+    [7, 31],
+    [9, 1],
   ])
-    assert.equal(on(month, day).at(-1), 'santa', `${day}/${month}`);
+    assert.deepEqual(
+      on(month, day),
+      CHARACTERS.filter((c) => !c.season).map((c) => c.id),
+      `${day}/${month}`,
+    );
+});
+
+test('whoever can be chosen says what the walk is like for them', () => {
+  for (const c of CHARACTERS.filter(({ id }) => RELEASE.characters.includes(id)))
+    for (const lang of Object.keys(LANGUAGES)) {
+      const w = c.words[lang];
+      assert.ok(w.good && w.bad && w.remarks.length >= 3, `${c.id} ${lang}`);
+      /* whoever cannot ask it back never hears an answer */
+      for (const [remark, answer] of w.remarks) assert.ok(remark && (c.traits?.mute ? !answer : answer), `${c.id} ${lang}: ${remark}`);
+    }
 });
 
 test('"What\'s new" is up to date, short and in every language', () => {

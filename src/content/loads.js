@@ -1,5 +1,6 @@
 /* What freeloaders ask you to carry, "since you are going that way". The words are under `loads` and `say.ask`.
-   slow: how much of your speed is left. hen: it moves.
+   slow: how much of your speed is left. hen: it moves. special: nobody is
+   asked for it, except somebody with this in `asked`.
    draw(m) adds boxes to the mesh m, around the middle of the thing, about 40 cm wide. */
 export const LOADS = {
   potatoes: {
@@ -47,6 +48,18 @@ export const LOADS = {
         .box(0.17, 0.27, 0, 0.12, 0.08, 0.04, '#d8433c')
         .box(0.27, 0.14, 0, 0.09, 0.05, 0.06, '#e8a33a');
       m.box(0.2, 0.18, 0.08, 0.04, 0.04, 0.01, '#17182c').box(0.2, 0.18, -0.08, 0.04, 0.04, 0.01, '#17182c');
+    },
+  },
+  /* only for somebody who is known to be good with computers */
+  printer: {
+    slow: 0.68,
+    special: true,
+    draw(m) {
+      m.box(0, -0.18, 0, 0.54, 0.26, 0.4, '#d9dce2')
+        .box(0, 0.08, -0.04, 0.5, 0.06, 0.3, '#a9aeb8')
+        .box(0, 0.1, -0.16, 0.3, 0.28, 0.03, '#ffffff', { rx: -0.25 });
+      m.box(0, -0.1, 0.24, 0.3, 0.02, 0.18, '#ffffff').box(0.18, 0, 0.205, 0.08, 0.05, 0.01, '#d8433c', { e: 1 });
+      m.box(0, -0.06, 0.203, 0.36, 0.04, 0.01, '#2a2540');
     },
   },
 };

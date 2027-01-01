@@ -1,9 +1,9 @@
 /* An old lady with her elbows on the sill. She does nothing at all, except look. She sees the whole width of the street but for the strip
    right under her own sill. If she sees you, that costs patience, and the next neighbors down the street already know.
-   Needs from the rules kit: G, S, W, say, hurt, endStreak, box, shielded. */
+   Needs from the rules kit: G, S, W, say, hurt, soothe, endStreak, box, shielded. */
 import { TUNE } from './tune.js';
 
-export function createWindows({ G, S, W, say, hurt, endStreak, box, shielded }) {
+export function createWindows({ G, S, W, say, hurt, soothe, endStreak, box, shielded }) {
   const T = TUNE.window;
   const stepWindows = () => {
     const me = box(G.x, G.z);
@@ -26,6 +26,12 @@ export function createWindows({ G, S, W, say, hurt, endStreak, box, shielded }) 
         w.saw = true;
         /* she saw somebody. She will wonder all afternoon who it was */
         if (shielded('eyes')) continue;
+        /* or she knew at once, and was glad */
+        if (W.greeted) {
+          soothe(T.greets);
+          say('own');
+          continue;
+        }
         endStreak();
         hurt('window', w.id, T.hurt);
         G.seen++;

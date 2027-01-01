@@ -85,7 +85,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
     },
     /* a freeloader. Who gets what they make you carry is decided when the whole street is there */
     asker(x) {
-      const all = Object.keys(LOADS);
+      const all = Object.keys(LOADS).filter((name) => !LOADS[name].special);
       S.askers.push({ id: id++, x, z: TUNE.asker.wall, what: all[Math.floor(b.r() * all.length)], state: 'waits' });
     },
     /* an old lady at her window */

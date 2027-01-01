@@ -6,7 +6,12 @@ import { THINGS } from '../content/things.js';
 export function createThings({ G, S, W, say, soothe, streak }) {
   /* they talked one out of you */
   const dim = () => {
-    if (!G.ideas) return;
+    if (!G.ideas || W.aloof) return;
+    if (G.kept < (W.keeps || 0)) {
+      G.kept++;
+      say('own');
+      return;
+    }
     G.ideas--;
     G.dimmed++;
     say('dim', { left: G.ideas });

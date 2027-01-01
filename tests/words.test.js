@@ -89,12 +89,12 @@ test('a verse can be read, even when somebody shouts', () => {
   assert.equal(said.at(-1)[1], 'NOW');
 });
 
-test('the judge and Sr. Norberto are addressed formally in Portuguese, everybody else as "tu"', () => {
+test('the judge and the two older men are addressed formally in Portuguese, everybody else as "tu"', () => {
   const was = i18n.lang;
   i18n.lang = 'pt';
   for (const { id } of CHARACTERS) {
     i18n.walker = id;
-    const formal = id === 'judge' || id === 'elder';
+    const formal = ['judge', 'elder', 'freshman'].includes(id);
     assert.equal(i18n.words.tooNarrow, `Estreito demais para ${formal ? 'si' : 'ti'}`, id);
   }
   i18n.walker = null;

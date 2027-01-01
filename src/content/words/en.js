@@ -8,9 +8,9 @@ export default {
   homeandroid: 'Android: menu ⋮, then Add to Home screen or Install app.',
   newTitle: "What's new",
   news: {
+    '0.20.0': 'New people to walk as. The neighbors have something to say about every one of them.',
     '0.19.0': 'On some streets there is more to see. It is not in the instructions.',
     '0.18.0': 'No more measuring the sidewalk. What goes on here is not counted in centimeters.',
-    '0.17.0': 'The slopes of the real streets, and houses that stand in steps.',
   },
   self: 'English',
   fiction: 'A work of fiction. The superstitions are based on a true story.',
@@ -52,7 +52,7 @@ export default {
   width: 'cm wide',
   patience: 'Patience',
   /* what freeloaders make you carry */
-  loads: { potatoes: 'Sack of potatoes', bola: 'Pie', demijohn: 'Demijohn', papers: 'Papers', hen: 'Somebody’s hen' },
+  loads: { potatoes: 'Sack of potatoes', bola: 'Pie', demijohn: 'Demijohn', papers: 'Papers', printer: 'Printer', hen: 'Somebody’s hen' },
   power: 'Power',
   left: 'to go',
   views: { street: 'Street', city: 'City', cctv: 'Council cam' },
@@ -176,6 +176,7 @@ export default {
       bola: ['“Drop this pie at my cousin’s. And do not eat any of it.”', '“A piece is missing. I am not saying anything, but I noticed.”'],
       demijohn: ['“This demijohn weighs nothing. I am just not able to lift it.”', '“That was for yesterday. But thank you.”'],
       papers: ['“Will you hand in these papers? It is on your way. Everything is.”', '“A signature is missing. Come back tomorrow.”'],
+      printer: ['“You are good with computers. Fix my printer, will you? It is further on.”', '“It works? It was not even plugged in.”'],
       hen: ['“Hold my hen for a moment. Only to the end of the street.”', '“This is not my hen. But I will keep it.”'],
     },
     /* what you pick up. With two lines, the second is for the second one */

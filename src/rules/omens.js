@@ -10,7 +10,7 @@ export function createOmens({ G, S, W, say, hurt, endStreak, box, shielded }) {
     o.done = true;
     if (shielded('omen')) return;
     endStreak();
-    hurt(o.k, o.id, T.hurt[o.k]);
+    hurt(o.k, o.id, T.hurt[o.k] * (W.omens || 1));
     G.omens++;
     say('omen', { id: o.id, k: o.k, x: o.x });
   };
@@ -22,6 +22,12 @@ export function createOmens({ G, S, W, say, hurt, endStreak, box, shielded }) {
         const ahead = o.x - o.hx - me.x - me.hx;
         if (o.since === undefined && ahead > 0 && ahead < T.cat.near + W.v * T.cat.lead) {
           o.since = G.t;
+          /* a dog that settles it: the cat leaves in a hurry, and takes its bad luck along */
+          if (W.chases) {
+            o.done = o.chased = true;
+            say('own');
+            continue;
+          }
           say('cat', { id: o.id, x: o.x });
         }
         if (o.since === undefined || G.t - o.since > T.cat.stays) continue;

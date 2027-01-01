@@ -2,8 +2,12 @@
 import { create } from '../src/rules/game.js';
 import { buildStreet } from '../src/rules/street.js';
 import { wayThrough } from '../src/rules/way.js';
+import { CHARACTERS } from '../src/content/characters/index.js';
 
 export { create, buildStreet };
+
+/* everybody for whom the usual rules hold: those without any of these traits. What the traits do is in traits.test.js */
+export const without = (...names) => CHARACTERS.filter(({ traits = {} }) => !names.some((name) => name in traits));
 
 /* one car, one ramp, nothing else */
 export function bare() {

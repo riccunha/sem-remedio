@@ -271,6 +271,27 @@ h2 {
   font-size: 17px;
   line-height: 1.25;
 }
+.card p.good,
+.card p.bad {
+  padding-left: 22px;
+  position: relative;
+}
+.card p.bad {
+  margin-top: 2px;
+  color: var(--soft);
+}
+.card p.good::before,
+.card p.bad::before {
+  content: '+';
+  position: absolute;
+  left: 3px;
+  font-weight: 700;
+  color: #9be08a;
+}
+.card p.bad::before {
+  content: '−';
+  color: #ff9a8a;
+}
 .card p b {
   display: block;
   font-size: 19px;

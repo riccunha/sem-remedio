@@ -62,6 +62,26 @@ She has a cushion on the sill and nothing to do but look. She sees the whole str
 
 The best ones tend to lie under ladders, and in full view of a window.
 
+## Who walks
+
+Everybody has one thing that helps and one that does not. And the neighbors have remarks for each of them in particular.
+
+| | Helps | Does not |
+|---|---|---|
+| **The blue-haired one** | her "And you?" works for longer | one more remark every time |
+| **The computer guy** | leaves home with headphones on | everybody has a printer for him to fix |
+| **The one who came back** | her first idea to be talked out stays lit | every remark costs more |
+| **The freshman, 67** | the old ladies at the windows are glad to see him | the slowest |
+| **The Erasmus student** | remarks cost half and put nothing out | cannot answer back |
+| **The helpful one** | carrying hardly bothers him | freeloaders see him from far away |
+| **The one with the tuba** | the neighbors cover their ears | takes up the sidewalk of two |
+| **Ines** | the fastest | needs the yellow ramps |
+| **Bea and Biscuit** | Biscuit sees to the cats | the neighbors watch for longer |
+| **The emigrant, in August** | more patience than anybody | bad luck costs double |
+| **Santa, until December 25** | a present for the first freeloader | big and slow |
+
+![Eight faces: blue hair, headphones, a diploma, a white moustache under a blue cap, a map, a smile, a tuba, and sunglasses](docs/images/people.png)
+
 ## The walk
 
 The street follows the real way down from the town hall, a third as long: the garden, Praça do Comércio, Rua de Almacave with its two churches under the castle, the shops of Rua da Olaria, and the avenue with trees down the middle. The steps of the sanctuary are always at the end of the view.
@@ -75,8 +95,8 @@ It is a caricature and not a map: everything is on one straight street, and the 
 This is a fork of [Marginal](https://github.com/hugoguh/marginal), a game about cars parked on the sidewalk in the Azores. The parked cars, the council signs, the crowns and the character powers stayed there.
 
 - **Done:** the superstitions, the freeloaders, the gossips, the old ladies, the ideas, the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
-- **Still from Marginal:** the characters, the traffic on the road, and the houses that take the whole sidewalk, where you go in one door and out the other.
-- **In the code, but not on this street:** everything about parked cars. The `bakery` errand still uses it, and so do the tests.
+- **Still from Marginal:** Ines, Bea and Biscuit, Santa, the traffic on the road, and the houses that take the whole sidewalk, where you go in one door and out the other.
+- **In the code, but not on this street:** everything about parked cars, and the other characters of Marginal. The `bakery` errand still uses it, and so do the tests.
 - **Next:** more of Lamego, and tuning how hard it is with people who have never played it.
 
 ## Run it

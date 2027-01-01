@@ -7,6 +7,8 @@ export default {
   seasonEnds: 25,
   /* hx, hz: half length and half width in meters. ox: how far the shape reaches ahead. v: meters a second */
   body: { hx: 0.36, hz: 0.36, ox: 0, v: 2.6, height: 1.8 },
+  /* so many freeloaders get a present, and ask for nothing else */
+  traits: { gives: 1 },
   /* seconds the power holds you still */
   powerTime: 3.9,
   words: {
@@ -16,6 +18,14 @@ export default {
       power: 'No present for you',
       joke: 'The car goes in the sack.',
       after: 'One car, slightly used. Somebody will be very surprised tomorrow.',
+      good: 'The first freeloader gets a present, and is left without an excuse.',
+      bad: 'Big and slow. It is the cookies.',
+      own: 'You gave them a present before they could ask for anything. They did not know what to say.',
+      remarks: [
+        ['“Last year I asked for another son-in-law.”', '“The same one came. They did not even change the ribbon.”'],
+        ['“One night of work a year. That is the life.”', '“Me? I have been resting since 1994.”'],
+        ['“You have put on weight.”', '“It is the coat. I have the same problem, in July.”'],
+      ],
       say: { nogift: 'NO PRESENT FOR YOU!', hoho: 'HO HO HO!', inside: 'I KNOW THE WAY' },
       leave: 'Up the chimney, for once in the right direction.',
     },
@@ -25,6 +35,14 @@ export default {
       power: 'Ficas sem prenda',
       joke: 'O carro vai para o saco.',
       after: 'Um carro, com pouco uso. Amanhã alguém vai ter uma surpresa.',
+      good: 'O primeiro aproveitador recebe uma prenda, e fica sem desculpa.',
+      bad: 'É grande e vagaroso. São as rabanadas.',
+      own: 'Deste-lhe uma prenda antes de te pedir alguma coisa. Ficou sem saber o que dizer.',
+      remarks: [
+        ['“O ano passado pedi outro genro.”', '“Veio o mesmo. Nem lhe mudaram o laço.”'],
+        ['“Trabalhas uma noite por ano. Isso é que é vida.”', '“Eu? Eu estou a descansar desde 1994.”'],
+        ['“Estás mais gordo.”', '“É do casaco. A mim acontece-me o mesmo, em julho.”'],
+      ],
       say: { nogift: 'FICAS SEM PRENDA!', hoho: 'HO HO HO!', inside: 'EU SEI O CAMINHO' },
       leave: 'Pela chaminé acima. Hoje foi ao contrário.',
     },
