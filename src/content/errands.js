@@ -2,7 +2,8 @@
    opens: the clock at the start, in minutes. length: of the street in meters, if not the usual. blocks: the only blocks on this street, or all of them but the freeloaders, the gossips and the old ladies.
    patience, idle, time: how much you start with, how much of it goes every second, and how many seconds there are, if not as in rules/tune.js.
    always: blocks that are on every street, somewhere.
-   noParking: nobody parks here, so there is nothing to crown, call about or move, and those buttons are gone. door: what stands at the door itself (x). building: what waits at the end.
+   noParking: nobody parks here, so there is nothing to crown, call about or move, and those buttons are gone. door: what stands at the door itself (x). building: what waits at the end, or the name of what draws it in view/landmarks.js.
+   front: how wide that building is and where its door is, in meters, if it is not a shop.
    from: the building where the walk starts, if it is not a house like the others. */
 export const ERRANDS = {
   bakery: {
@@ -46,28 +47,19 @@ export const ERRANDS = {
       scene.add(l);
     },
   },
-  /* Instituto Horizonte, a school that does not exist: the calm, modern end of a street full of gossip. The first class is at nine */
+  /* Instituto Horizonte, a school that does not exist: behind a front of granite like the ones that do. The first class is at nine */
   school: {
     opens: 8 * 60 + 58,
-    length: 193,
+    length: 177,
     from: 'hall',
     /* less patience and less time than usual: this is not a street for beginners */
-    patience: 60,
+    patience: 55,
     idle: 0.55,
     time: 120,
     noParking: true,
     always: ['gossips', 'gossips', 'window', 'window', 'asker', 'asker', 'ladder', 'salt', 'cat'],
     blocks: ['gossips', 'window', 'asker', 'ladder', 'salt', 'cat', 'posts', 'doors', 'pinch', 'flowers'],
-    building(kit, m, s, x, w) {
-      const { T, scene, words, house, shop, plate } = kit;
-      house(m, x, w - 0.1, 6.8, '#efece2', { trim: '#8b8d90', plinth: '#8b8d90', corners: '#8b8d90', lintels: 1, shop: 1, z: -2.8 });
-      shop(m, x, 6.8, '#4f6d8a', '#e8edf0', { frame: '#39444f', in: '#dfeaf0', door: '#39444f' });
-      const p = plate([words.shopSign.school], '#ffffff', '#39506b', 3, { glow: 1, pad: 2, border: '#ffffff' });
-      p.position.set(x, 3.32, -2.2);
-      scene.add(p);
-      const l = new T.PointLight('#e6f0ff', 0.45, 8, 1.6);
-      l.position.set(x, 1.9, -0.9);
-      scene.add(l);
-    },
+    front: [32, 16],
+    building: 'school',
   },
 };

@@ -85,7 +85,7 @@ A rua segue a descida verdadeira desde a Câmara, com um terço do comprimento: 
 
 ## Ficção
 
-A escola e quem anda na rua são inventados. O caminho usa os nomes e a ordem de ruas verdadeiras, mas é uma caricatura delas, e a escola não retrata nenhuma escola real. Os cartazes e o brasão são uma paródia. O jogo não tem ligação a nenhuma câmara, escola ou entidade de turismo.
+A escola e quem anda na rua são inventados. O caminho usa os nomes e a ordem de ruas verdadeiras, mas é uma caricatura delas. A fachada da escola lembra uma que existe na avenida. O nome e tudo o que se passa à volta dela são inventados. Os cartazes e o brasão são uma paródia. O jogo não tem ligação a nenhuma câmara, escola ou entidade de turismo.
 
 ## Licença
 

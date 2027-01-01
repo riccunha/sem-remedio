@@ -10,7 +10,7 @@ const GRANITE = ['#8f8a7f', '#9c968a', '#a8a194', '#857f74', '#b0a99b'],
   GLASS = '#5d6f82';
 
 export function createLandmarks(kit) {
-  const { words, scene, plate, random, pick, house, bush } = kit;
+  const { T, words, scene, plate, random, pick, house, bush } = kit;
 
   /* blocks of granite over a flat front. from the ground y0 up to y1; z is the front and f where it faces */
   function ashlar(m, x0, x1, y0, y1, z, f) {
@@ -57,6 +57,18 @@ export function createLandmarks(kit) {
     }
   }
 
+  /* a sign on a bracket across the sidewalk, above everybody's head, to be read from both sides */
+  function hang(m, lines, x, w, paper) {
+    m.box(x, 4.4, -1.75, 0.06, 0.06, 1.9, IRON);
+    for (const d of [-1, 1]) {
+      const p = plate(lines, '#ffffff', paper, w, { glow: 1, pad: 3, border: '#ffffff' });
+      p.position.set(x + d * 0.04, 4.38 - p.geometry.parameters.height / 2, -1.45);
+      p.rotation.y = (d * Math.PI) / 2;
+      scene.add(p);
+    }
+  }
+  const streetSign = (m, name, x) => hang(m, [name], x, 2.6, '#23508a');
+
   /* the town hall, on this side: long, white and granite, with a balcony for whoever has something to announce */
   function hall(m, s) {
     const { x0, x1 } = s,
@@ -100,6 +112,94 @@ export function createLandmarks(kit) {
     const p = plate([words.hall], '#3a3f46', '#d9d4c6', 4.8, { pad: 3, border: '#8a8478' });
     p.position.set(x, 3.24, z + 0.22);
     scene.add(p);
+  }
+
+  /* the school: two long floors of pale granite under a tiled roof, and in the middle a gable over three round doors */
+  function school(m, s) {
+    const { x0, x1 } = s,
+      x = (x0 + x1) / 2,
+      w = x1 - x0 - 0.1,
+      z = -2.8,
+      h = 7,
+      half = 4.7,
+      front = z + 0.22,
+      pale = ['#cfc8b8', '#c6beae', '#d6cfc0', '#bfb7a6', '#cbc3b2'],
+      wood = '#7c3f2a',
+      edge = '#dcd6c8';
+    const blocks = (a, b, top, at) => {
+      m.box((a + b) / 2, 0, at - 0.3, b - a, top, 0.6, '#b3ab9a');
+      for (let y = 0.1, row = 0; y < top - 0.05; y += 0.55, row++)
+        for (let X = a - (row % 2) * 0.6; X < b; X += 1.2) {
+          const l = Math.max(X, a),
+            r = Math.min(X + 1.18, b);
+          if (r - l > 0.08) m.box((l + r) / 2, y, at + 0.01, r - l, Math.min(0.53, top - y), 0.04, pick(pale));
+        }
+    };
+    m.box(x, 0, z - 5, w, h, 9.6, '#c9c1b0');
+    blocks(x - w / 2, x - half, h, z);
+    blocks(x + half, x + w / 2, h, z);
+    blocks(x - half, x + half, h + 0.2, front);
+    m.box(x, 0.1, z + 0.05, w, 0.7, 0.12, '#a59d8c').box(x, h - 0.1, z + 0.12, w + 0.5, 0.26, 0.5, edge);
+    m.box(x, h + 0.16, z - 4.8, w + 0.9, 2.5, 10.4, '#c2633d', { tx: 0.74, tz: 0.03 });
+    /* the gable, with its own bit of roof */
+    m.box(x, h + 0.1, front - 0.5, half * 2 + 0.5, 0.24, 1.2, edge).box(x, h + 0.34, front - 0.35, half * 2, 1.7, 0.6, pale[2], { tx: 0.01 });
+    const tilt = Math.atan2(1.7, half),
+      long = Math.hypot(1.7, half) + 0.35;
+    for (const d of [-1, 1]) m.box(x + (d * half) / 2, h + 1.16, front - 1.4, long, 0.2, 3.2, '#b8583a', { rz: -d * tilt });
+
+    /* tall windows, three by three, with a ledge under those upstairs */
+    const three = (X, y, high, at) => {
+      m.box(X, y - 0.12, at + 0.03, 2.75, high + 0.26, 0.1, edge);
+      for (const d of [-0.88, 0, 0.88]) {
+        m.box(X + d, y, at + 0.08, 0.72, high, 0.06, wood).box(
+          X + d,
+          y + 0.07,
+          at + 0.1,
+          0.56,
+          high - 0.14,
+          0.05,
+          pick([GLASS, '#6d8093', '#7c8fa0']),
+        );
+        m.box(X + d, y, at + 0.13, 0.05, high, 0.03, wood).box(X + d, y + high * 0.66, at + 0.13, 0.6, 0.06, 0.03, wood);
+      }
+    };
+    for (const side of [-1, 1])
+      for (let i = 0; i < 3; i++) {
+        const X = x + side * (half + 2 + i * 3.6);
+        three(X, 1.15, 1.75, z);
+        three(X, 4.5, 1.8, z);
+        for (const d of [-0.88, 0, 0.88]) {
+          m.box(X + d, 4.14, z + 0.2, 0.8, 0.2, 0.44, edge).box(X + d, 3.98, z + 0.14, 0.6, 0.16, 0.3, edge);
+          for (const k of [-0.2, 0, 0.2]) m.box(X + d + k, 3.2, z + 0.05, 0.08, 0.78, 0.05, '#a59d8c');
+        }
+      }
+    for (const d of [-3.1, 0, 3.1]) {
+      m.box(x + d, 4.55, front + 0.04, 1.75, 1.95, 0.1, edge);
+      for (const k of [-0.4, 0.4])
+        m.box(x + d + k, 4.65, front + 0.08, 0.72, 1.75, 0.06, wood)
+          .box(x + d + k, 4.72, front + 0.1, 0.56, 1.6, 0.05, GLASS)
+          .box(x + d + k, 5.8, front + 0.13, 0.6, 0.06, 0.03, wood);
+      m.box(x + d, 4.3, front + 0.14, 1.95, 0.18, 0.34, edge);
+      /* one arch of stone, one of wood, and the light of the hall behind the glass */
+      m.box(x + d, 0.12, front + 0.03, 2.3, 1.95, 0.1, edge).cyl(x + d, 2.07, front + 0.03, 1.15, 0.1, edge, { rx: Math.PI / 2, n: 22 });
+      m.box(x + d, 0.14, front + 0.08, 1.8, 1.93, 0.1, wood).cyl(x + d, 2.07, front + 0.08, 0.9, 0.1, wood, { rx: Math.PI / 2, n: 22 });
+      m.cyl(x + d, 2.12, front + 0.12, 0.74, 0.08, '#dfe6e2', { rx: Math.PI / 2, n: 22, e: 1 }).box(x + d, 1.3, front + 0.16, 1.6, 0.82, 0.08, wood);
+      for (const k of [-0.42, 0.42]) m.box(x + d + k, 0.35, front + 0.18, 0.6, 1.5, 0.05, d ? '#8fa3a8' : '#ffe9b8', { e: d ? 0 : 1 });
+      for (const k of [-0.36, 0.36]) m.box(x + d + k, 2.12, front + 0.18, 0.05, 0.62, 0.04, wood);
+      m.box(x + d, 0.1, front + 0.25, 2, 0.08, 0.5, '#a59d8c');
+      /* three poles, one flag */
+      m.box(x + d * 0.5, 4.5, front + 0.9, 0.05, 2.7, 0.05, '#3a3f46', { rx: 0.3 });
+    }
+    m.box(x - 0.19, 5.7, front + 1.02, 0.3, 0.85, 0.04, '#2c7a3f').box(x + 0.2, 5.7, front + 1.02, 0.48, 0.85, 0.04, '#c8322e');
+
+    /* the name: letters on the stone, and a sign that people see coming from up the street */
+    const name = plate([words.shopSign.school], '#43281c', null, 8.2, { glow: 1, pad: 1 });
+    name.position.set(x, 3.76, front + 0.09);
+    scene.add(name);
+    hang(m, words.shopSign.school.split(' '), x - half - 3.8, 2.3, '#7c3f2a');
+    const l = new T.PointLight('#ffeccc', 0.45, 9, 1.6);
+    l.position.set(x, 1.9, -0.9);
+    scene.add(l);
   }
 
   /* what can be across the road. a and b: from where to where */
@@ -267,15 +367,6 @@ export function createLandmarks(kit) {
     },
   };
 
-  /* the name of the street, on a bracket across the sidewalk, above everybody's head */
-  function streetSign(m, name, x) {
-    m.box(x, 4.02, -1.75, 0.06, 0.06, 1.9, IRON);
-    const p = plate([name], '#ffffff', '#23508a', 2.6, { glow: 1, pad: 3, border: '#ffffff', two: 1 });
-    p.position.set(x - 0.05, 3.72, -1.45);
-    p.rotation.y = -Math.PI / 2;
-    scene.add(p);
-  }
-
   /* the castle from far away, over the roofs at the end of the street. The one above the houses is only seen from close by */
   function tower(sky, { x, z }) {
     sky.box(x, -3, z - 2, 8, 17, 15, '#5f7f4c', { e: 1, tz: 0.55 });
@@ -304,7 +395,7 @@ export function createLandmarks(kit) {
     sky.box(x - 2.6, top + 0.2, z, 0.1, 1.6, 0.8, '#6a4a3a', { e: 1 });
   }
 
-  return { hall, across, above, streetSign, sanctuary, tower, lamp };
+  return { hall, school, across, above, streetSign, sanctuary, tower, lamp };
 }
 
 /* The stretches of the walk, in this street's meters. The town gives the real ones, and the street is shorter: same shape, smaller.

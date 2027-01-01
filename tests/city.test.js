@@ -7,6 +7,7 @@ import { LANGUAGES } from '../src/ui/i18n.js';
 import { createKit } from '../src/view/kit.js';
 import { createLandmarks, stretches } from '../src/view/landmarks.js';
 import { buildStreet } from '../src/rules/street.js';
+import { ERRANDS } from '../src/content/errands.js';
 
 const src = new URL('../src/', import.meta.url),
   cities = readdirSync(new URL('content/cities/', src));
@@ -41,7 +42,8 @@ const shape = (v) =>
   Array.isArray(v) ? 'list' : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).map((k) => [k, shape(v[k])])) : typeof v;
 const kit = createKit({ T: new Proxy({}, { get: () => class {} }), street: { seed: 1 } }),
   { F } = kit,
-  { across, above } = createLandmarks(kit);
+  landmarks = createLandmarks(kit),
+  { across, above } = landmarks;
 /* a town may have these on its horizon, or not */
 const MAYBE = ['sanctuary', 'tower'];
 
@@ -103,11 +105,18 @@ for (const name of cities) {
   });
 }
 
-test('the walk to school starts at the town hall', () => {
+test('something draws the building at the end of every errand', () => {
+  for (const { building } of Object.values(ERRANDS)) assert.equal(typeof (typeof building === 'string' ? landmarks[building] : building), 'function');
+});
+
+test('the walk to school starts at the town hall and ends in the middle of the school', () => {
   for (const seed of [1, 2, 3]) {
     const [first] = buildStreet(seed, 'school').segs;
     assert.equal(first.k, 'hall');
     assert.ok(first.x0 < 0 && first.x1 > 0, 'right behind you');
+    const S = buildStreet(seed, 'school'),
+      school = S.segs.find((s) => s.k === 'shop');
+    assert.ok(Math.abs((school.x0 + school.x1) / 2 - S.shopX) < 0.01, 'at the middle door');
   }
 });
 

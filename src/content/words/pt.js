@@ -303,9 +303,9 @@ export default {
   homeandroid: 'Android: menu ⋮ e depois «Adicionar ao ecrã principal» ou «Instalar».',
   newTitle: 'Novidades',
   news: {
+    '0.15.1': 'A escola tem fachada nova: granito, três portas em arco e o nome por extenso.',
     '0.15.0': 'O caminho verdadeiro: a Câmara, o castelo, duas igrejas e a avenida.',
     '0.14.0': 'As velhotas arrumaram os baldes. Agora só espreitam, que é pior.',
-    '0.13.0': 'Velhotas à janela, coisas estranhas no passeio, e uma rua mais difícil.',
   },
   howto: [
     'Chega a horas, e antes de perderes a paciência.',
@@ -387,7 +387,7 @@ export default {
       home: 'DESISTO!',
     },
     arrive: { bakery: 'PÃO!', school: 'PRESENTE!' },
-    shopSign: { bakery: 'PADARIA', school: 'HORIZONTE' },
+    shopSign: { bakery: 'PADARIA', school: 'INSTITUTO HORIZONTE' },
     hall: 'CÂMARA MUNICIPAL',
   },
 };

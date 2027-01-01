@@ -143,11 +143,15 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   /* what is on every street comes among the first, with two others to keep it guessing */
   if (!plan && errand.always) order.push(...mix([...errand.always, ...deal().slice(0, 2)]));
   const stop = (errand.length || TUNE.length) - 14;
-  for (let slot = 0; b.x < stop; slot++) {
+  /* what must be on every street, and is not there yet. It still comes when the row is full */
+  const owed = plan ? [] : [...(errand.always || [])];
+  for (let slot = 0; b.x < stop || owed.length; slot++) {
     if (!order.length) order.push(...deal());
     b.r = dice(seed * 7919 + 101 * (slot + 1));
     wide = false;
-    BLOCKS[order.shift()](b);
+    const name = b.x < stop ? order.shift() : owed[0];
+    if (owed.includes(name)) owed.splice(owed.indexOf(name), 1);
+    BLOCKS[name](b);
     /* some breathing space between blocks, now and then with a billboard */
     const k = b.r();
     if (k < 0.55) {
@@ -158,8 +162,9 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   b.r = shuffle;
   b.seg(b.plain(), 4);
   const end = b.x;
-  b.seg('shop', 8.4);
-  S.shopX = end + 6.7;
+  const [frontage, door] = errand.front || [8.4, 6.7];
+  b.seg('shop', frontage);
+  S.shopX = end + door;
   b.ramp(end + 1);
   if (errand.door) errand.door(b, S.shopX);
   for (const [k, w] of [
