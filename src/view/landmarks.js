@@ -127,6 +127,7 @@ export function createLandmarks(kit) {
       pale = ['#cfc8b8', '#c6beae', '#d6cfc0', '#bfb7a6', '#cbc3b2'],
       wood = '#7c3f2a',
       edge = '#dcd6c8';
+    m.level(x);
     const blocks = (a, b, top, at) => {
       m.box((a + b) / 2, 0, at - 0.3, b - a, top, 0.6, '#b3ab9a');
       for (let y = 0.1, row = 0; y < top - 0.05; y += 0.55, row++)
@@ -197,6 +198,7 @@ export function createLandmarks(kit) {
     const name = plate([words.shopSign.school], '#43281c', null, 8.2, { glow: 1, pad: 1 });
     name.position.set(x, 3.76, front + 0.09);
     scene.add(name);
+    m.level(null);
     hang(m, words.shopSign.school.split(' '), x - half - 3.8, 2.3, '#7c3f2a');
     const l = new T.PointLight('#ffeccc', 0.45, 9, 1.6);
     l.position.set(x, 1.9 + rise(x), -0.9);
@@ -223,6 +225,8 @@ export function createLandmarks(kit) {
       const x = a + (b - a) * 0.6,
         w = (b - a) * 0.72,
         z = 14;
+      m.level(x);
+      m.box((a + b) / 2, -1.8, z + 5, b - a - 0.4, 1.8, 9.9, STONE);
       m.box(x, 0, z + 5, w, 5.2, 10, WHITE).box(x, 5.2, z + 5, w, 2.7, 10, WHITE, { tx: 0.01 });
       m.box(x, 0.1, z - 0.04, w, 0.7, 0.12, STONE);
       const tilt = Math.atan2(2.7, w / 2),
@@ -261,6 +265,7 @@ export function createLandmarks(kit) {
       m.box(X, 7.9, z + 2.2 + 1.8, 3.7, 0.16, 3.7, STONE)
         .box(X, 10.4, z + 4, 3.9, 0.2, 3.9, STONE)
         .box(X, 10.6, z + 4, 3.9, 1, 3.9, '#b8603f', { tx: 0.05, tz: 0.05 });
+      m.level(null);
       m.box((a + b) / 2, 0, z + 8, b - a, 3.4, 2, STONE).box((a + b) / 2, -0.2, z + 4, b - a, 0.35, 10, '#8d887c');
     },
     /* a friars' church: a great flat front of granite between two heavy pillars, round at the top */
@@ -268,6 +273,8 @@ export function createLandmarks(kit) {
       const x = (a + b) / 2 - 0.8,
         w = b - a - 3,
         z = 14;
+      m.level(x);
+      m.box(x, -1.8, z + 4, w + 2, 1.8, 8.6, STONE);
       m.box(x, 0, z + 4, w, 7.4, 8, STONE);
       ashlar(m, x - w / 2, x + w / 2, 0.1, 7.2, z, -1);
       m.cyl(x, 7.2, z + 0.5, w * 0.37, 1, STONE, { rx: Math.PI / 2, n: 26 }).box(x, 7.2, z - 0.1, w + 0.3, 0.3, 0.5, STONE);
@@ -282,6 +289,7 @@ export function createLandmarks(kit) {
         for (let k = 0; k < 3; k++) m.box(X, top + 0.1 + k * 0.4, z, 1.5 - k * 0.45, 0.3, 1.5 - k * 0.45, STONE);
         if (s > 0) m.box(X, 8.6, z - 0.62, 0.6, 1.1, 0.12, '#26241f').cyl(X, 8.95, z - 0.72, 0.22, 0.45, '#8a7238', { r2: 0.13, n: 10 });
       }
+      m.level(null);
     },
     /* narrow houses with a shop below: hams in one window, bread in the next */
     stores(m, a, b) {
@@ -296,6 +304,7 @@ export function createLandmarks(kit) {
             ['#3f5f8a', '#eef0ee'],
           ]);
         house(m, x, w - 0.1, 6.4, look.wall, { ...look, shop: 1, z: 14, f: -1 });
+        m.level(x);
         m.box(x, 0.3, 13.9, w - 0.9, 2.4, 0.16, '#4a3a30')
           .box(x - 0.5, 0.8, 13.82, w - 2.6, 1.7, 0.1, '#ffe7b4', { e: 1 })
           .box(x + w / 2 - 1.1, 0.15, 13.82, 0.85, 2.3, 0.1, c1);
@@ -307,6 +316,7 @@ export function createLandmarks(kit) {
           if (i % 2) m.box(X, 1, 13.74, 0.5, 0.24, 0.12, pick(['#c98a3a', '#b9772e', '#d9a052']), { tx: 0.7 });
           else m.box(X, 1.55, 13.74, 0.3, 0.7, 0.14, '#8a4030', { tx: 0.35 }).box(X, 2.22, 13.74, 0.05, 0.3, 0.05, '#e8dcc4');
         }
+        m.level(null);
       }
     },
     /* the avenue with a garden down the middle: two rows of trees, a pool, and even the statues are talking about you */
@@ -354,7 +364,8 @@ export function createLandmarks(kit) {
     /* a hill with walls round it and one square tower */
     castle(m, x) {
       const z = -13.5;
-      m.box(x, 0, z - 1, 46, 15, 9, '#5f7f4c', { tx: 0.6, tz: 0.5 });
+      m.level(x);
+      m.box(x, -4, z - 1, 46, 19, 9, '#5f7f4c', { tx: 0.6, tz: 0.5 });
       for (let i = 0; i < 26; i++) bush(m, x - 18 + random() * 36, 4 + random() * 9, z + 1 + random() * 2, 1.3);
       m.box(x, 14.4, z - 2, 25, 3.4, 5, STONE);
       ashlar(m, x - 12.5, x + 12.5, 14.4, 17.8, z + 0.5, 1);
@@ -365,6 +376,7 @@ export function createLandmarks(kit) {
         for (const s of [-1, 1])
           m.box(x - 3.1 + k * 1.55, 29.4, z - 1 + s * 3.2, 0.9, 1, 0.6, '#857566').box(x + s * 3.2, 29.4, z - 4.1 + k * 1.55, 0.6, 1, 0.9, '#857566');
       m.box(x - 3.6, 25, z - 1, 0.12, 1.6, 0.6, '#26241f').box(x, 25, z + 2.6, 0.6, 1.6, 0.12, '#26241f');
+      m.level(null);
     },
   };
 

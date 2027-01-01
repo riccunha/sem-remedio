@@ -8,9 +8,9 @@ export default {
   homeandroid: 'Android: menu ⋮, then Add to Home screen or Install app.',
   newTitle: "What's new",
   news: {
+    '0.17.0': 'The slopes of the real streets, and houses that stand in steps.',
     '0.16.0': 'The street goes downhill, like the real one. Nobody gets there any faster.',
     '0.15.1': 'A new front for the school: granite, three round doors and its name in full.',
-    '0.15.0': 'The real way down: the town hall, the castle, two churches and the avenue.',
   },
   self: 'English',
   fiction: 'A work of fiction. The superstitions are based on a true story.',

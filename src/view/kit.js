@@ -1,5 +1,7 @@
 /* The drawing kit: coloured boxes merged into one mesh, pixel lettering, and repeatable dice.
    Everything else in the view, and every character, draws with these. */
+import { rise } from './slope.js';
+
 export function createKit(kit) {
   const { T, street } = kit;
   const F = {
@@ -147,6 +149,7 @@ export function createKit(kit) {
   function MeshBuilder() {
     this.a = [[], [], []];
     this.b = [[], [], []];
+    this.at = null;
   }
   const M4 = new T.Matrix4(),
     Q = new T.Quaternion(),
@@ -167,11 +170,18 @@ export function createKit(kit) {
     CO.set(col);
     for (let i = 0; i < P.count; i++) {
       V.fromBufferAttribute(P, i).applyMatrix4(M4);
+      if (this.at !== null) V.y += rise(this.at) - rise(V.x);
       t[0].push(V.x, V.y, V.z);
       V.fromBufferAttribute(NN, i).applyMatrix3(N3).normalize();
       t[1].push(V.x, V.y, V.z);
       t[2].push(CO.r, CO.g, CO.b);
     }
+    return this;
+  };
+  /* what comes next stands straight, as high as the street is at x, instead of leaning with it. null: lean again.
+     Only for what is drawn at its own place in the street, and not moved afterwards */
+  MeshBuilder.prototype.level = function (x) {
+    this.at = x;
     return this;
   };
   MeshBuilder.prototype.box = function (x, y, z, w, h, d, col, o = {}) {

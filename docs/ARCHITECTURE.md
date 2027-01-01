@@ -96,7 +96,7 @@ A street is made from a number (the seed). Each block has dice of its own, so ch
 | `light.js` | `scene`, `sun` |
 | `buildings.js` | `house`, `stoneWall`, `hedge`, `tree`, `pole`... each draws into a mesh |
 | `scenery.js` | the ground, the row of buildings, the far side, the sky, the abyss |
-| `slope.js` | the way down. Everything else thinks that the street is flat |
+| `slope.js` | the way down. Everything else thinks that the street is flat. `level()` in `kit.js` keeps a building straight |
 | `landmarks.js` | the town hall, the churches, the castle, the avenue: what each stretch of the walk has. The order is in the town folder, under `route` |
 | `vehicles.js`, `signs.js`, `people.js` | `car`, `cars`, `signs`, `signMesh`, `person`, `part`, `SKIN` |
 | the character | `me` |

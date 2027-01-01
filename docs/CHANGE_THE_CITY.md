@@ -12,7 +12,7 @@ Cars on sidewalks are not a local problem. Everything that makes the game look l
 
    - `route`: the walk itself, one stretch after another. For each one, how many meters it is in real life, its street sign, which `houses` it has, and what is across the road: a garden, a church, shops. The street of the game is shorter and keeps the proportions. What can go there is drawn in `src/view/landmarks.js`: change it, or leave `across` empty and there will be houses.
 
-   - `slope`: where the street goes down, and how steeply. It is only in the picture: nobody walks faster or slower. Leave it out for a flat town.
+   - `slope`: where the street goes down, and how steeply. It is only in the picture: nobody walks faster or slower. Houses stand straight, in steps. Leave it out for a flat town.
 
    In `words.js`, in every language: `sender` (who pays for the billboards), `slogans` (two lines each, five or more, the best one first) and `flowers` (what is said when you bump into them).
 3. **Switch to it.** `src/content/city.js` has one line. Change the name of the folder there.

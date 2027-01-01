@@ -254,14 +254,15 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     snap = false;
     state.shake = Math.max(0, state.shake - dt * 1.6);
     const j = state.shake * state.shake * 1.2;
-    cam.position.set(CP.x + (Math.random() - 0.5) * j, CP.y + rise(CP.x) + (Math.random() - 0.5) * j, CP.z);
+    /* how much the street lowers the camera, and what it looks at. From behind, both the same: a camera that leans down with
+       the street makes it look flat. Partway to her own height, so that she stays in the middle of the picture */
+    const here = rise(CP.x),
+      low = behind && !fixed ? here + (rise(me.position.x) - here) * 0.6 : null;
+    cam.position.set(CP.x + (Math.random() - 0.5) * j, CP.y + (low ?? here) + (Math.random() - 0.5) * j, CP.z);
     cam.fov = fov;
     cam.aspect = asp;
     cam.updateProjectionMatrix();
-    /* from behind, keep the horizon level: a camera that leans down with the street makes it look flat */
-    const ahead = rise(CT.x),
-      level = behind && !fixed ? 0.8 : 0;
-    cam.lookAt(CT.x, CT.y + ahead + (rise(CP.x) - ahead) * level, CT.z);
+    cam.lookAt(CT.x, CT.y + (low ?? rise(CT.x)), CT.z);
     for (const q of live) {
       const d = CP.distanceTo(q.b.position),
         h = d * Math.tan((fov * Math.PI) / 360) * 0.105 * Math.min(1, asp * 0.8);
