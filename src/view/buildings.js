@@ -31,6 +31,9 @@ export function createBuildings(kit) {
       frames = o.frames || '#f1eee6',
       doorColor = o.doorColor || '#2a6b52',
       gable = 1.6;
+    /* houses stand straight on a street that goes down: one end is in the ground, and under the other there is a base */
+    m.level(x);
+    m.box(x, -1.8, z - (f * D) / 2, w, 1.8, D - 0.04, plinth).box(x, -1.8, Z(0.03), w + 0.02, 1.93, 0.08, plinth);
     m.box(x, 0, z - (f * D) / 2, w, h, D, col);
     m.box(x, 0.12, Z(0.03), w + 0.02, 0.85, 0.08, plinth);
     m.box(x, h - 0.26, Z(0.1), w + 0.1, 0.26, 0.24, o.cornice || trim);
@@ -81,12 +84,15 @@ export function createBuildings(kit) {
         }
     };
     const door = (X) => {
+      /* a door is always at the height of the street */
+      m.level(X);
       m.box(X, 0.15, Z(0.06), 1.32, 2.62, 0.14, trim);
       m.box(X, 2.77, Z(0.14), 1.6, 0.14, 0.32, trim);
       m.box(X, 0.2, Z(0.12), 0.96, 2.4, 0.08, doorColor);
       for (const s of [-1, 1]) for (let k = 0; k < 3; k++) m.box(X + s * 0.22, 0.36 + k * 0.72, Z(0.17), 0.3, 0.56, 0.03, o.doorPanels || '#1f5641');
       m.box(X + 0.36, 1.15, Z(0.2), 0.08, 0.08, 0.08, '#e2c25a');
       if (!o.flush) m.box(X, 0.12, Z(0.3), 1.3, 0.1, 0.5, '#5f6066');
+      m.level(x);
     };
     /* no door or window where a moving shutter goes; the front door moves along to the next free place */
     const at = (i) => x - w / 2 + (w * (i + 0.5)) / n,
@@ -106,10 +112,12 @@ export function createBuildings(kit) {
     }
     /* a window one leaf wide, for the shutter that moves */
     for (const q of o.hatches || []) {
+      m.level(q);
       m.box(q, 1.01, Z(0.05), 0.78, 1.79, 0.12, trim);
       m.box(q, 0.95, Z(0.12), 0.92, 0.12, 0.28, trim);
       m.box(q, 1.15, Z(0.1), 0.5, 1.45, 0.06, '#55657c');
     }
+    m.level(x);
     if (o.balcony) {
       const X = x - w / 2 + (w * ((n >> 1) + 0.5)) / n;
       m.box(X, 3.3, Z(0.42), 1.9, 0.13, 0.8, trim);
@@ -145,6 +153,7 @@ export function createBuildings(kit) {
       m.box(x + w * 0.22, h + 0.6, z - f * 2.2, 0.9, 2, 0.9, col)
         .box(x + w * 0.22, h + 2.6, z - f * 2.2, 1.06, 0.16, 1.06, trim)
         .box(x + w * 0.22, h + 2.76, z - f * 2.2, 0.5, 0.3, 0.5, '#b95f44');
+    m.level(null);
   }
   const { stone, flowers: bloom } = CITY;
   function stoneWall(m, x0, x1, h, o = {}) {
