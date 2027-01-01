@@ -65,6 +65,14 @@ export default {
     { wall: '#a39d90', height: 6.6, trim: '#c0b9aa', plinth: '#857f74', balcony: 1, lintels: 1, oldTiles: 1, stains: '#918b7f' },
     { wall: '#dfc07e', height: 6.8, trim: '#8f8a7f', plinth: '#8f8a7f', corners: '#8f8a7f', balcony: 1, lintels: 1, stains: '#cbab69' },
   ],
+  /* the way down, drawn by view/slope.js. from: meters along the game's street. down: how steep, so 0.05 is 5 in 100.
+     The real one drops about 30 m: some 5 in 100 as far as the second church, and about twice that on Rua da Olaria.
+     Much steeper than this and the houses look crooked, because they lean with the street */
+  slope: [
+    { from: 34, down: 0.05 },
+    { from: 128, down: 0.09 },
+    { from: 170, down: 0 },
+  ],
   /* the walk from the town hall to the school, in the order of the real streets. The game's street is shorter, so this keeps
      the proportions. See view/landmarks.js for everything that can be on it.
      meters: how long the real one is (from OpenStreetMap). name: on the sign where it starts, in pixel letters

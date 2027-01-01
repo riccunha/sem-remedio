@@ -2,6 +2,7 @@
    shops and the avenue. Each one is drawn into a kit mesh `m`. The town folder says which goes where, under `route`.
    They are simple versions of old buildings, and the fountain on the avenue is invented. */
 import { CITY } from '../content/city.js';
+import { rise } from './slope.js';
 
 const GRANITE = ['#8f8a7f', '#9c968a', '#a8a194', '#857f74', '#b0a99b'],
   WHITE = '#f3f1ea',
@@ -198,7 +199,7 @@ export function createLandmarks(kit) {
     scene.add(name);
     hang(m, words.shopSign.school.split(' '), x - half - 3.8, 2.3, '#7c3f2a');
     const l = new T.PointLight('#ffeccc', 0.45, 9, 1.6);
-    l.position.set(x, 1.9, -0.9);
+    l.position.set(x, 1.9 + rise(x), -0.9);
     scene.add(l);
   }
 

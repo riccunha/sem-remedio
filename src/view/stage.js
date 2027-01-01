@@ -4,6 +4,7 @@
 import { CAMERAS, SPOT, pastCorner } from '../content/cameras.js';
 import { byId } from '../content/characters/index.js';
 import { createKit } from './kit.js';
+import { rise, tilt } from './slope.js';
 import { createLight } from './light.js';
 import { createBuildings } from './buildings.js';
 import { createScenery } from './scenery.js';
@@ -253,13 +254,16 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     snap = false;
     state.shake = Math.max(0, state.shake - dt * 1.6);
     const j = state.shake * state.shake * 1.2;
-    cam.position.set(CP.x + (Math.random() - 0.5) * j, CP.y + (Math.random() - 0.5) * j, CP.z);
+    cam.position.set(CP.x + (Math.random() - 0.5) * j, CP.y + rise(CP.x) + (Math.random() - 0.5) * j, CP.z);
     cam.fov = fov;
     cam.aspect = asp;
     cam.updateProjectionMatrix();
-    cam.lookAt(CT);
+    /* from behind, keep the horizon level: a camera that leans down with the street makes it look flat */
+    const ahead = rise(CT.x),
+      level = behind && !fixed ? 0.8 : 0;
+    cam.lookAt(CT.x, CT.y + ahead + (rise(CP.x) - ahead) * level, CT.z);
     for (const q of live) {
-      const d = cam.position.distanceTo(q.b.position),
+      const d = CP.distanceTo(q.b.position),
         h = d * Math.tan((fov * Math.PI) / 360) * 0.105 * Math.min(1, asp * 0.8);
       q.b.scale.set(h * q.b.asp, h, 1);
     }
@@ -275,8 +279,9 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     billboards.far.visible = farSide.visible;
     skyDome.position.x = CP.x + (behind || fixed ? 28 : 60);
     walkPast(CP.x);
-    sun.target.position.set(me.position.x + 3, 0, 0);
-    sun.position.set(me.position.x + 19, 15, 13);
+    const ground = rise(me.position.x + 3);
+    sun.target.position.set(me.position.x + 3, ground, 0);
+    sun.position.set(me.position.x + 19, ground + 15, 13);
     post.render(scene, cam, { green: !!own.green && !fixed, time: state.calm ? 0 : state.now });
   }
   return {
@@ -299,7 +304,7 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
     },
     /* where a place in the street is on the screen, from 0 to 1 in each direction */
     where(x, y, z) {
-      const q = new T.Vector3(x, y, z).project(cam);
+      const q = new T.Vector3(x, y + rise(x), z).project(cam);
       return [(q.x + 1) / 2, (1 - q.y) / 2];
     },
     /* a fixed camera, for the title screen: {p, t, f} as in content/cameras.js */
@@ -340,6 +345,7 @@ function createWorld(T, renderer, size, { street, who, words, lang, calm }) {
 
 /* one canvas, one street at a time */
 export function createStage(T, canvas, size) {
+  tilt(T);
   const renderer = new T.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(1);
   renderer.setSize(size.w, size.h, false);
