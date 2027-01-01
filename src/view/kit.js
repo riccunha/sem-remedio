@@ -175,7 +175,8 @@ export function createKit(kit) {
     return this;
   };
   MeshBuilder.prototype.box = function (x, y, z, w, h, d, col, o = {}) {
-    const g = new T.BoxGeometry(w, h, d);
+    /* long things in short pieces, so that they can follow the street down */
+    const g = new T.BoxGeometry(w, h, d, Math.ceil(w / 4));
     if (o.tx || o.tz || o.sx) {
       const p = g.attributes.position;
       for (let i = 0; i < p.count; i++)

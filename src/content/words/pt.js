@@ -303,9 +303,9 @@ export default {
   homeandroid: 'Android: menu ⋮ e depois «Adicionar ao ecrã principal» ou «Instalar».',
   newTitle: 'Novidades',
   news: {
+    '0.16.0': 'A rua agora desce, como a verdadeira. Nem por isso se chega mais depressa.',
     '0.15.1': 'A escola tem fachada nova: granito, três portas em arco e o nome por extenso.',
     '0.15.0': 'O caminho verdadeiro: a Câmara, o castelo, duas igrejas e a avenida.',
-    '0.14.0': 'As velhotas arrumaram os baldes. Agora só espreitam, que é pior.',
   },
   howto: [
     'Chega a horas, e antes de perderes a paciência.',

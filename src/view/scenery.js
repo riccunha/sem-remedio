@@ -44,7 +44,7 @@ export function createScenery(kit) {
       const t = new T.CanvasTexture(c);
       t.wrapS = t.wrapT = T.RepeatWrapping;
       t.repeat.set((r.x1 - r.x0) / 2.6, 9.9 / 2.6);
-      const m = new T.Mesh(new T.PlaneGeometry(r.x1 - r.x0, 9.9), new T.MeshLambertMaterial({ map: t }));
+      const m = new T.Mesh(new T.PlaneGeometry(r.x1 - r.x0, 9.9, Math.ceil((r.x1 - r.x0) / 2)), new T.MeshLambertMaterial({ map: t }));
       m.rotation.x = -Math.PI / 2;
       m.position.set((r.x0 + r.x1) / 2, 0.004, 5);
       m.receiveShadow = true;
@@ -115,7 +115,7 @@ export function createScenery(kit) {
       t.magFilter = T.NearestFilter;
       t.generateMipmaps = false;
       t.minFilter = T.LinearFilter;
-      const m = new T.Mesh(new T.PlaneGeometry(X1 - X0, 2.58), new T.MeshLambertMaterial({ map: t }));
+      const m = new T.Mesh(new T.PlaneGeometry(X1 - X0, 2.58, Math.ceil((X1 - X0) / 2)), new T.MeshLambertMaterial({ map: t }));
       m.rotation.x = -Math.PI / 2;
       m.position.set((X0 + X1) / 2, 0.152, z);
       m.receiveShadow = true;

@@ -3,6 +3,7 @@
    The photos are taken in the game itself, once, before the walk starts. */
 import { RED } from '../content/looks.js';
 import { CITY } from '../content/city.js';
+import { rise } from './slope.js';
 
 const SHAPE = 1.7; /* a poster is this many times wider than high */
 const STRIP = { head: 0.19, slogan: 0.25 }; /* the parts of the height that hold words. The photo gets the rest */
@@ -112,11 +113,12 @@ export function createBillboards(kit) {
   /* cars and houses seen from the curb, as a tourist would */
   function streetShot(target, x) {
     const cam = new T.PerspectiveCamera(42, PHOTO, 0.2, 260);
-    cam.position.set(x - 4.7, 1.6, 2.1);
-    cam.lookAt(x + 3, 1.25, -1);
+    const ground = rise(x + 3);
+    cam.position.set(x - 4.7, 1.6 + rise(x - 4.7), 2.1);
+    cam.lookAt(x + 3, 1.25 + ground, -1);
     skyDome.position.x = x + 20;
-    sun.target.position.set(x + 3, 0, 0);
-    sun.position.set(x + 19, 15, 13);
+    sun.target.position.set(x + 3, ground, 0);
+    sun.position.set(x + 19, ground + 15, 13);
     sun.target.updateMatrixWorld();
     renderer.setRenderTarget(target);
     renderer.render(scene, cam);

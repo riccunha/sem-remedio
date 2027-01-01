@@ -105,6 +105,7 @@ const FILES = [
   'src/view/reactions.js',
   'src/view/scenery.js',
   'src/view/signs.js',
+  'src/view/slope.js',
   'src/view/stage.js',
   'src/view/things.js',
   'src/view/vehicles.js',
