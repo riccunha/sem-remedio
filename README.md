@@ -89,7 +89,7 @@ This is a fork of [Marginal](https://github.com/hugoguh/marginal), a game about 
 
 ## Fiction
 
-The school and everyone on the street are invented. The walk borrows the names and the order of real streets, but it is a caricature of them, and the school is not a portrait of any real one. The billboards and the coat of arms are parody. The game has no link to any town council, school or tourism body.
+The school and everyone on the street are invented. The walk borrows the names and the order of real streets, but it is a caricature of them. The front of the school looks like one that stands on the avenue. Its name and everything that goes on around it are made up. The billboards and the coat of arms are parody. The game has no link to any town council, school or tourism body.
 
 ## License
 

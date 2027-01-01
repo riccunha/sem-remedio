@@ -81,7 +81,7 @@ test('every errand and camera has its words', () => {
     for (const id of Object.keys(ERRANDS)) {
       for (const key of ['name', 'sub', 'closes', 'start', 'win', 'closed', 'share']) assert.ok(words.goals[id]?.[key], `goals.${id}.${key}`);
       assert.ok(words.world.arrive[id] && words.world.shopSign[id], `world words for ${id}`);
-      assert.equal(typeof ERRANDS[id].building, 'function');
+      assert.ok(ERRANDS[id].building, `${id} has nothing at the end`);
     }
     for (const id of Object.keys(CAMERAS)) assert.ok(words.views[id], `views.${id}`);
   }

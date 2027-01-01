@@ -246,7 +246,9 @@ export function createScenery(kit) {
       landmarks.hall(m, s);
     },
     shop({ m, s, w, x }) {
-      ERRANDS[street.goal].building(kit, m, s, x, w);
+      const { building } = ERRANDS[street.goal];
+      if (typeof building === 'string') landmarks[building](m, s);
+      else building(kit, m, s, x, w);
     },
   };
   const build = (m, s, far) => {
