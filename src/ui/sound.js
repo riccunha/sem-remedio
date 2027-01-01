@@ -202,6 +202,16 @@ const S = {
   sneak() {
     [659, 784, 988].forEach((f, i) => tone(f, i * 0.07, 0.14, 'triangle', 0.35));
   },
+  /* like a quiz show, for a wrong answer */
+  grade() {
+    [330, 262].forEach((f, i) => tone(f, i * 0.16, 0.2, 'square', 0.26));
+  },
+  diva({ does }) {
+    if (does === 'faint') {
+      tone(1047, 0, 0.7, 'triangle', 0.4, 262);
+      noise(0.16, 0.25, 0.72, 220);
+    } else if (does === 'pose') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.08, 0.3, 'triangle', 0.3));
+  },
   ask() {
     [330, 392].forEach((f, i) => tone(f, i * 0.14, 0.16, 'triangle', 0.4));
   },

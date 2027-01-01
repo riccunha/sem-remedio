@@ -232,6 +232,21 @@ export default {
     rude: ['“Que modos!” Vão contar esta até à Páscoa.', 'Fora de tempo. Agora a falta de educação é tua.'],
     released: ['Deixaram-te ir. Agora já têm assunto.', '“Vai lá, não te prendemos mais.” Já prenderam.'],
     sneak: ['Passaste de mansinho. Oficialmente, nunca aqui estiveste.', 'Ninguém te viu. Vão achar isso muito suspeito.'],
+    /* the critic, holding up a grade for you and then for the neighbors */
+    grade: {
+      you: '“Três. Não é julgar, é a minha opinião.”',
+      them: '“Dois. Amadoras.” Até elas acharam exagerado. Já ninguém quer saber de ti.',
+    },
+    diva: {
+      pose: '“Eu não digo nada a ninguém. Mas reparem bem em mim.”',
+      faint: [
+        '“Ai, que me dá uma coisa!” Não reparaste. Ela reparou que não reparaste.',
+        'Desmaiou outra vez. Mais à frente, para se ver melhor.',
+        'Desmaiou três vezes. Ninguém bateu palmas.',
+      ],
+      stir: '“Não fui eu que disse, foi o que ouvi.” Ficaram a discutir umas com as outras.',
+      hide: '“Quem, eu? Eu nem estava aqui.”',
+    },
     dodge: ['Escapaste. O favor continua à procura de alguém.', 'Fizeste que não ouviste. De mestre.', '“Tanta pressa!” Ouviu-se na rua toda.'],
     person: ['Foste contra alguém que só ali estava.'],
     cat: ['Um gato preto. Espera que o azar passe, ou vai pela estrada.'],
@@ -302,9 +317,9 @@ export default {
   homeandroid: 'Android: menu ⋮ e depois «Adicionar ao ecrã principal» ou «Instalar».',
   newTitle: 'Novidades',
   news: {
+    '0.19.0': 'Em algumas ruas há mais para ver. Não vem nas instruções.',
     '0.18.0': 'Acabaram as medições do passeio. O que se passa aqui não se mede em centímetros.',
     '0.17.0': 'Os declives das ruas verdadeiras, e casas em degraus.',
-    '0.16.0': 'A rua agora desce, como a verdadeira. Nem por isso se chega mais depressa.',
   },
   howto: [
     'Chega a horas, e antes de perderes a paciência.',
@@ -383,6 +398,8 @@ export default {
       byway: 'JÁ AGORA,',
       thanks: 'ATÉ QUE ENFIM!',
       hey: 'EI!',
+      faint: 'AI, AI!',
+      notme: 'NÃO FUI EU!',
       home: 'DESISTO!',
     },
     arrive: { bakery: 'PÃO!', school: 'PRESENTE!' },

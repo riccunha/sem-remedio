@@ -46,6 +46,9 @@ export const EVENTS = {
   rude: ['id'],
   released: ['id'],
   sneak: ['id'],
+  /* the critic gives a grade: to you or to the neighbors ('them'). The diva does something: pose, faint, stir or hide. n: faints */
+  grade: ['who'],
+  diva: ['does', 'n'],
   /* freeloaders: one heads for you, you carry something for them, you hand it over, or you got past */
   ask: ['id', 'what'],
   load: ['id', 'what'],

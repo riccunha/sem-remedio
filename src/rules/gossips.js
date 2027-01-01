@@ -83,15 +83,17 @@ export function createGossips({ G, S, say, hurt, soothe, streak, endStreak, box,
         if (ahead > T.sees) continue;
         g.since = G.t;
         g.mood = 'watch';
-        say('gossips', { id: g.id });
+        /* next to the critic, the neighbors are about to have something else on their minds */
+        if (S.guest?.gossips !== g.id) say('gossips', { id: g.id });
       }
       /* watch, whisper, watch... `soon`: they are about to look up again */
       const u = (G.t - g.since) % (T.watch + T.whisper),
-        mood = u < T.watch ? 'watch' : 'whisper';
-      g.soon = mood === 'whisper' && u > T.watch + T.whisper - T.warn;
+        /* busy with somebody else: nobody looks at you. See guests.js */
+        mood = u < T.watch && !g.busy ? 'watch' : 'whisper';
+      g.soon = !g.busy && mood === 'whisper' && u > T.watch + T.whisper - T.warn;
       if (mood !== g.mood) {
         g.mood = mood;
-        if (mood === 'whisper') say('whisper', { id: g.id });
+        if (mood === 'whisper' && !g.busy) say('whisper', { id: g.id });
       }
       const among = !G.onRoad && Math.abs(me.x - g.x) < g.hx + me.hx;
       if (among && mood === 'watch') {

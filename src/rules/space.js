@@ -14,6 +14,7 @@ export function createSpace({ G, S, W }) {
     /* whoever waits for a delivery stands against the wall */
     for (const a of S.askers) b.push({ x: a.to, z: TUNE.asker.wall, hx: 0.2, hz: 0.16, ref: a, k: 'person' });
     for (const g of S.gossips) for (const w of GOSSIPS) b.push({ x: g.x + w.dx, z: w.z, hx: 0.18, hz: 0.14, ref: g, k: 'person' });
+    if (S.guest?.k === 'critic') b.push({ x: S.guest.x, z: TUNE.guest.wall, hx: 0.2, hz: 0.16, ref: S.guest, k: 'person' });
     for (const c of S.posts) b.push({ x: c.x, z: c.z, hx: c.hx, hz: c.hz, ref: c, k: 'post' });
     for (const d of S.doors)
       if (d.open > 0.25) b.push({ x: d.x, z: d.z + (d.reach * d.open) / 2, hx: d.hx, hz: (d.reach * d.open) / 2, ref: d, k: 'door' });

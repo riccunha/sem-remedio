@@ -35,6 +35,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
     crossings: [],
     bays: [],
     boards: [],
+    guest: null,
     poles: [],
     stone: null,
     shopX: 0,
@@ -181,6 +182,7 @@ export function buildStreet(seed, goal = 'bakery', plan = null) {
   placeTakers(S);
   if (S.noParking) {
     placeThings(S, dice(seed * 313 + 7));
+    if (!plan) placeGuest(S, dice(seed * 131 + 17));
   }
   /* the stone is only there for the poem about the car */
   if (!S.noParking) S.stone = placeStone(S, dice(seed * 101 + 5));
@@ -290,6 +292,26 @@ function placeThings(S, r) {
   /* ideas first, so that a street without room for everything still has those */
   const ranked = [...all.filter((what) => THINGS[what].idea), ...all.filter((what) => !THINGS[what].idea)].slice(0, spots.length);
   S.things = mix(ranked).map((what, i) => ({ id: 9000 + i, x: spots[i].x, z: spots[i].z, what, got: false }));
+}
+
+/* now and then, somebody worth noticing. Who they are and what they do is in guests.js */
+function placeGuest(S, r) {
+  const T = TUNE.guest,
+    luck = r() * T.rare,
+    near = (list, x, d) => list.some((q) => Math.abs(q.x - x) < d),
+    free = (x) => !near(S.things, x, 1.6) && !near(S.posts, x, 1.4) && !S.askers.some((a) => Math.abs(a.to - x) < 2);
+  if (luck < 1) {
+    /* next to the first neighbors, just before you get to them */
+    for (const g of S.gossips)
+      for (let d = 3.9; d <= 4.6; d += 0.1)
+        if (!S.guest && free(g.x - d) && S.segs.some((q) => q.k === 'house' && q.x0 < g.x - d - 0.4 && q.x1 > g.x))
+          S.guest = { k: 'critic', x: g.x - d, gossips: g.id, mood: 'selfie' };
+  } else if (luck < 2) {
+    const stops = [];
+    for (let x = 16; x < S.shopX - 14 && stops.length < 3; x += 0.5)
+      if (roomy(S, x) && free(x) && (!stops.length || x - stops[stops.length - 1] >= T.apart)) stops.push(x);
+    if (stops.length === 3) S.guest = { k: 'diva', x: stops.shift(), stops, mood: 'waits', faints: 0 };
+  }
 }
 
 /* one small stone in the middle of the way, with nothing else around it. It stops nobody. It comes early, before

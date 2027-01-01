@@ -88,6 +88,10 @@ export const TUNE = {
     comeback: 5,
     moment: { from: 0.42, more: 0.28, wide: 0.16, steady: 0.3 },
   },
+  /* the two who turn up now and then, each on one street in `rare`. sees: they notice you this many meters before. turns: and
+     the critic turns to the neighbors this close to her. close: nearer the wall than this is right up to the diva. passed,
+     gone: past her by this much she faints, and gets up again. runs: meters a second. apart: between two faints, at least */
+  guest: { rare: 6, wall: -2.25, sees: 5.5, turns: 1.6, close: -1.75, passed: 0.7, gone: 3.5, runs: 9, gutter: 0.5, apart: 18 },
   /* an old lady with nothing to do but look. lead: she hears you this many seconds of walking away. warn: seconds until she
      has her elbows on the cushion. looks: for how long. half: how far she sees along the street, each way.
      blind: closer to her wall than this she sees nothing */
