@@ -294,7 +294,7 @@ function placeThings(S, r) {
   S.things = mix(ranked).map((what, i) => ({ id: 9000 + i, x: spots[i].x, z: spots[i].z, what, got: false }));
 }
 
-/* now and then, somebody worth noticing. Who they are and what they do is in guests.js */
+/* on some streets, one of the two special characters. Who they are and what they do is in guests.js */
 function placeGuest(S, r) {
   const T = TUNE.guest,
     luck = r() * T.rare,
@@ -305,12 +305,12 @@ function placeGuest(S, r) {
     for (const g of S.gossips)
       for (let d = 3.9; d <= 4.6; d += 0.1)
         if (!S.guest && free(g.x - d) && S.segs.some((q) => q.k === 'house' && q.x0 < g.x - d - 0.4 && q.x1 > g.x))
-          S.guest = { k: 'critic', x: g.x - d, gossips: g.id, mood: 'selfie' };
+          S.guest = { k: 'critic', x: g.x - d, gossips: g.id, mood: 'selfie', n: 0, t: 0 };
   } else if (luck < 2) {
     const stops = [];
     for (let x = 16; x < S.shopX - 14 && stops.length < 3; x += 0.5)
       if (roomy(S, x) && free(x) && (!stops.length || x - stops[stops.length - 1] >= T.apart)) stops.push(x);
-    if (stops.length === 3) S.guest = { k: 'diva', x: stops.shift(), stops, mood: 'waits', faints: 0 };
+    if (stops.length === 3) S.guest = { k: 'diva', x: stops.shift(), stops, mood: 'waits', faints: 0, hid: 0 };
   }
 }
 

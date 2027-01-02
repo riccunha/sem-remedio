@@ -16,6 +16,7 @@ import { createNarrator } from './ui/narrator.js';
 import { createScreens, show, showing } from './ui/screens.js';
 import { createShare } from './ui/share.js';
 import { Sound } from './ui/sound.js';
+import { createSpecials } from './ui/specials.js';
 
 const STEP = 1 / 60; /* the rules always move in steps of this many seconds */
 const PAUSE_BEFORE_END = { win: 2300, snap: 2300, closed: 700 };
@@ -46,6 +47,7 @@ else if (store.get('sound') === '1') Sound.insist();
 const walking = () => showing() === 'play' && !paused;
 const narrator = createNarrator();
 const hud = createHud({ onAction: act, onPowerReady: narrator.powerReady });
+const specials = createSpecials();
 const share = createShare(canvas, () => G);
 const screens = createScreens({
   goal: () => goal,
@@ -54,6 +56,7 @@ const screens = createScreens({
     store.set('goal', id);
   },
   onChoose: (who) => begin(who, newSeed()),
+  onList: () => specials.translate(),
 });
 const input = createInput({
   canvas,
@@ -105,6 +108,7 @@ function begin(who, seed, errand = goal) {
     spare = 0;
     last = performance.now();
     narrator.start(G);
+    specials.clear();
     hud.start(G);
   });
 }
@@ -220,6 +224,7 @@ function pause() {
 }
 function translate() {
   screens.translate();
+  specials.translate();
   hud.translate();
   $('bView').textContent = i18n.words.views[view];
 }
@@ -330,6 +335,7 @@ function deliver(events) {
   narrator.hear(events);
   for (const e of events) {
     Sound.play(e.t, e);
+    if (e.t === 'special') specials.meet(e.k);
     if (PAUSE_BEFORE_END[e.t]) setTimeout(finish, PAUSE_BEFORE_END[e.t], G);
   }
 }
@@ -346,6 +352,7 @@ function loop(t) {
     if (events.length) deliver(events);
     hud.update(G);
     narrator.tick(dt);
+    specials.tick(dt);
   }
   if (!paused) world.sync(G, dt);
   world.frame(dt);

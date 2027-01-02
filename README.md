@@ -82,6 +82,17 @@ Everybody has one thing that helps and one that does not. And the neighbors have
 
 ![Eight faces: blue hair, headphones, a diploma, a white moustache under a blue cap, a map, a smile, a tuba, and sunglasses](docs/images/people.png)
 
+## Special characters
+
+★ Two people are out on the street who are not part of the walk. Nobody can choose them, no instructions mention them, and they cost no patience and no time. They are an extra, and a challenge: **can you find them both?**
+
+![Two dark shapes on a purple background, one with straight hair and one with a lot of it, each with a question mark](docs/images/special.png)
+
+- **The Modern One** gives everybody a grade. Nobody asked her to.
+- **The Diva** always has a spotlight on her. Nobody knows who pays for it.
+
+One of them is on about every second street, never both. Whoever you have found stays in the collection, under the characters. And when somebody sighs behind you, turn around.
+
 ## The walk
 
 The street follows the real way down from the town hall, a third as long: the garden, Praça do Comércio, Rua de Almacave with its two churches under the castle, the shops of Rua da Olaria, and the avenue with trees down the middle. The steps of the sanctuary are always at the end of the view.

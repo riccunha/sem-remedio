@@ -202,15 +202,24 @@ const S = {
   sneak() {
     [659, 784, 988].forEach((f, i) => tone(f, i * 0.07, 0.14, 'triangle', 0.35));
   },
-  /* like a quiz show, for a wrong answer */
-  grade() {
-    [330, 262].forEach((f, i) => tone(f, i * 0.16, 0.2, 'square', 0.26));
+  /* somebody special: the town band, all four notes of it */
+  special() {
+    [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, i === 3 ? 0.5 : 0.16, 'square', 0.28));
+  },
+  /* like a quiz show: a wrong answer for you, one for each of them, and a right one for her */
+  grade({ who }) {
+    if (who === 'looks' || who === 'asks' || who === 'over') return;
+    if (who === 'them') [330, 294, 247].forEach((f, i) => tone(f, i * 0.45, 0.25, 'square', 0.26));
+    else if (who === 'back') [784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.25, 'square', 0.24));
+    else [330, 262].forEach((f, i) => tone(f, i * 0.16, 0.2, 'square', 0.26));
   },
   diva({ does }) {
     if (does === 'faint') {
       tone(1047, 0, 0.7, 'triangle', 0.4, 262);
       noise(0.16, 0.25, 0.72, 220);
-    } else if (does === 'pose') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.08, 0.3, 'triangle', 0.3));
+    } else if (does === 'follow') tone(880, 0, 0.9, 'triangle', 0.3, 440);
+    else if (does === 'hide') [1319, 1175, 1319, 988].forEach((f, i) => tone(f, i * 0.16, 0.14, 'sine', 0.3));
+    else if (does === 'pose') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.08, 0.3, 'triangle', 0.3));
   },
   ask() {
     [330, 392].forEach((f, i) => tone(f, i * 0.14, 0.16, 'triangle', 0.4));

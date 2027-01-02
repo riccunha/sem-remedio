@@ -82,6 +82,17 @@ Cada um tem uma coisa que ajuda e outra que não. E as vizinhas têm comentário
 
 ![Oito caras: cabelo azul, fones, um diploma, um bigode branco debaixo de um boné azul, um mapa, um sorriso, uma tuba e óculos de sol](docs/images/people.png)
 
+## Personagens especiais
+
+★ Há duas pessoas à solta pela rua que não fazem parte do caminho. Não se escolhem, não vêm nas instruções, e não tiram paciência nem tempo. São um extra, e um desafio: **consegues encontrar as duas?**
+
+![Duas silhuetas escuras sobre fundo roxo, uma de cabelo liso e outra com muito cabelo, cada uma com um ponto de interrogação](docs/images/special.png)
+
+- **A Moderna** dá notas a toda a gente, sem ninguém ter pedido.
+- **A Diva** anda sempre com um holofote em cima. Ninguém sabe quem o paga.
+
+Em cerca de metade das ruas está uma delas, nunca as duas. Quem já encontraste fica na coleção, por baixo das personagens. E se alguém suspirar atrás de ti, vira-te.
+
 ## O caminho
 
 A rua segue a descida verdadeira desde a Câmara, com um terço do comprimento: o jardim, a Praça do Comércio, a Rua de Almacave com as duas igrejas por baixo do castelo, as lojas da Rua da Olaria e a avenida com as árvores ao meio. O escadório do santuário está sempre ao fundo.

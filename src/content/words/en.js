@@ -8,9 +8,9 @@ export default {
   homeandroid: 'Android: menu ⋮, then Add to Home screen or Install app.',
   newTitle: "What's new",
   news: {
+    '0.21.0': 'Two special characters are out on the street. See if you can find them.',
     '0.20.1': 'Two people got the name the street gives them: the one in a hurry, and the one with the dog.',
     '0.20.0': 'New people to walk as. The neighbors have something to say about every one of them.',
-    '0.19.0': 'On some streets there is more to see. It is not in the instructions.',
   },
   self: 'English',
   fiction: 'A work of fiction. The superstitions are based on a true story.',
@@ -61,7 +61,16 @@ export default {
   pause: 'Pause',
   gap: 'Free sidewalk',
   tooNarrow: 'Too narrow for you',
-  act: { enter: 'Go inside', crown: 'Crown', power: 'Power', call: 'Phone', favor: 'Favor', nod: 'I know, I know', back: 'And you?' },
+  act: {
+    enter: 'Go inside',
+    crown: 'Crown',
+    power: 'Power',
+    call: 'Phone',
+    favor: 'Favor',
+    nod: 'I know, I know',
+    back: 'And you?',
+    you: 'And you?',
+  },
   plank: 'The plank is holding',
   callTo: { police: 'Police', council: 'Council', end: 'Council' },
   phone: {
@@ -245,20 +254,33 @@ export default {
     rude: ['“Such manners!” That one will be retold until Easter.', 'Too soon. Now you are the rude one.'],
     released: ['They let you go. Now they have something to talk about.', '“Off you go, we will not keep you.” They kept you.'],
     sneak: ['You slipped through. Officially, you were never here.', 'Nobody saw you. They will find that suspicious.'],
-    /* the critic, holding up a grade for you and then for the neighbors */
+    /* the critic: one grade for each thing that is wrong with you, and then the neighbors */
     grade: {
-      you: '“Three. I am not judging, it is just my opinion.”',
-      them: '“Two. Amateurs.” Even they thought that was too much. Nobody cares about you any more.',
+      looks: '“Hold on. Let me have a good look at you.”',
+      you: [
+        '“Walk: four. Anybody would think you are going somewhere.”',
+        '“Clothes: three. And nobody at home said a word?”',
+        '“Attitude: two. I see symptoms of an opinion of your own.”',
+      ],
+      asks: '“Average: three. I am not judging, it is just my opinion. Anything to say?”',
+      nod: '“Admitting it helps.” She added half a point, and said it was out of kindness.',
+      back: '“Me? Ten. I did the grading.”',
+      road: '“Taking the road, to get out of your grade? Zero.”',
+      them: '“And those three? Two, one and two. Past all treatment.”',
+      over: '“Amateurs.” Even they thought that was too much. Nobody cares about you any more.',
     },
     diva: {
       pose: '“I never say a word to anybody. But do take a good look at me.”',
+      near: '“Do not look at me!” And she changed her pose, to be seen better.',
       faint: [
         '“Oh, I feel faint!” You did not notice. She noticed that you did not.',
         'She fainted again. Further on, where the view is better.',
         'She fainted three times. Nobody clapped.',
       ],
+      /* she comes after you, and when you turn around it was not her */
+      follow: ['Somebody is walking behind you, sighing. Louder every time.', 'Here she comes again. And so does the spotlight.'],
+      hide: ['“Who, me? I was not even here.”', 'Now she is looking at the wall. The spotlight gives her away.'],
       stir: '“I did not say it, I only heard it.” Now they are arguing with each other.',
-      hide: '“Who, me? I was not even here.”',
     },
     dodge: [
       'You got away. The favor is still looking for somebody.',
@@ -305,7 +327,26 @@ export default {
     saint: 'A saint. No crowns, no comments',
     pedestrian: 'A pedestrian, an endangered species',
   },
+  /* the two special characters: the banner when one turns up, and the collection under the characters */
+  special: {
+    title: 'Special character',
+    fresh: 'Found!',
+    again: 'Here she is again.',
+    list: 'Special characters',
+    about: 'Nobody can choose them: they turn up on some streets, and cost no patience and no time. Find them both.',
+    critic: {
+      name: 'The Modern One',
+      hint: 'Gives everybody a grade. Nobody asked her to.',
+      known: 'Gave herself a ten. You, we will see.',
+    },
+    diva: {
+      name: 'The Diva',
+      hint: 'Always has a spotlight on her. Nobody knows who pays for it.',
+      known: 'She was never there. Nor was she following you.',
+    },
+  },
   stats: {
+    special: 'Special character',
     score: 'Score',
     crowns: 'Kings crowned',
     ideas: 'Ideas still lit',
@@ -407,6 +448,8 @@ export default {
       thanks: 'AT LAST!',
       hey: 'HEY!',
       faint: 'OH, OH!',
+      wait: 'HOLD ON!',
+      sigh: 'SIIIGH...',
       notme: 'NOT ME!',
       home: 'I GIVE UP!',
     },
