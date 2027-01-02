@@ -75,8 +75,8 @@ Everybody has one thing that helps and one that does not. And the neighbors have
 | **The Erasmus student** | remarks cost half and put nothing out | cannot answer back |
 | **The helpful one** | carrying hardly bothers him | freeloaders see him from far away |
 | **The one with the tuba** | the neighbors cover their ears | takes up the sidewalk of two |
-| **Ines** | the fastest | needs the yellow ramps |
-| **Bea and Biscuit** | Biscuit sees to the cats | the neighbors watch for longer |
+| **The one in a hurry** | the fastest | on wheels, and needs the yellow ramps |
+| **The one with the dog** | the dog sees to the cats | the neighbors watch for longer |
 | **The emigrant, in August** | more patience than anybody | bad luck costs double |
 | **Santa, until December 25** | a present for the first freeloader | big and slow |
 
@@ -95,7 +95,7 @@ It is a caricature and not a map: everything is on one straight street, and the 
 This is a fork of [Marginal](https://github.com/hugoguh/marginal), a game about cars parked on the sidewalk in the Azores. The parked cars, the council signs, the crowns and the character powers stayed there.
 
 - **Done:** the superstitions, the freeloaders, the gossips, the old ladies, the ideas, the town, the billboards, the walk to Instituto Horizonte, an invented school, the name.
-- **Still from Marginal:** Ines, Bea and Biscuit, Santa, the traffic on the road, and the houses that take the whole sidewalk, where you go in one door and out the other.
+- **Still from Marginal:** the one in a hurry, the one with the dog, Santa, the traffic on the road, and the houses that take the whole sidewalk, where you go in one door and out the other.
 - **In the code, but not on this street:** everything about parked cars, and the other characters of Marginal. The `bakery` errand still uses it, and so do the tests.
 - **Next:** more of Lamego, and tuning how hard it is with people who have never played it.
 

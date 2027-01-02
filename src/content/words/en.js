@@ -8,9 +8,9 @@ export default {
   homeandroid: 'Android: menu ⋮, then Add to Home screen or Install app.',
   newTitle: "What's new",
   news: {
+    '0.20.1': 'Two people got the name the street gives them: the one in a hurry, and the one with the dog.',
     '0.20.0': 'New people to walk as. The neighbors have something to say about every one of them.',
     '0.19.0': 'On some streets there is more to see. It is not in the instructions.',
-    '0.18.0': 'No more measuring the sidewalk. What goes on here is not counted in centimeters.',
   },
   self: 'English',
   fiction: 'A work of fiction. The superstitions are based on a true story.',

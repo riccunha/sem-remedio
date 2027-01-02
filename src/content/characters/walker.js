@@ -1,4 +1,4 @@
-/* Comes with Biscuit, who does the work. */
+/* Comes with a dog, who does the work. */
 import { createFollower } from '../../view/follow.js';
 
 const DOG = { long: 0.62, wide: 0.14 }; /* from his middle to nose or tail, and to a side */
@@ -26,20 +26,20 @@ export default {
   id: 'walker',
   /* hx, hz: half length and half width in meters. ox: how far the shape reaches ahead. v: meters a second */
   body: { hx: 0.3, hz: 0.26, ox: 0, v: 3, height: 1.7 },
-  /* the cats run from Biscuit. The neighbors watch this much longer, because of him */
+  /* the cats run from her dog. The neighbors watch this much longer, because of him */
   traits: { reads: true, chases: true, watched: 1.5 },
   /* seconds the power holds you still */
   powerTime: 3.1,
   words: {
     en: {
-      name: 'Bea and Biscuit',
-      kind: 'Dog walker',
+      name: 'The one with the dog',
+      kind: 'Walks the dog, or the other way around',
       power: 'Acid pee',
-      joke: 'Biscuit has been saving it.',
-      after: 'Biscuit considered the tire. The tire is no longer a tire.',
-      good: 'Biscuit sees to the black cats.',
+      joke: 'The dog has been saving it.',
+      after: 'The dog considered the tire. The tire is no longer a tire.',
+      good: 'Her dog sees to the black cats.',
       bad: 'The neighbors adore the dog, and watch for longer.',
-      own: 'Biscuit barked once. The cat remembered it had to be somewhere.',
+      own: 'The dog barked once. The cat remembered it had to be somewhere.',
       remarks: [
         ['“That dog eats better than I do.”', '“Mine gets leftovers. The husband, I mean.”'],
         ['“A dog in an apartment. Such a pity.”', '“Mine is on a chain, in the fresh air. He barks with joy.”'],
@@ -48,14 +48,14 @@ export default {
       say: { tss: 'TSSSSS', goodboy: 'GOOD BOY' },
     },
     pt: {
-      name: 'Bia e Biscoito',
-      kind: 'Passeia o cão',
+      name: 'A do cão',
+      kind: 'Passeia o cão, ou o contrário',
       power: 'Xixi ácido',
-      joke: 'O Biscoito tem estado a guardar.',
-      after: 'O Biscoito avaliou o pneu. O pneu já não é um pneu.',
-      good: 'O Biscoito trata dos gatos pretos.',
+      joke: 'O cão tem estado a guardar.',
+      after: 'O cão avaliou o pneu. O pneu já não é um pneu.',
+      good: 'O cão dela trata dos gatos pretos.',
       bad: 'As vizinhas adoram o cão, e vigiam durante mais tempo.',
-      own: 'O Biscoito ladrou uma vez. O gato lembrou-se de que tinha de ir a outro lado.',
+      own: 'O cão ladrou uma vez. O gato lembrou-se de que tinha de ir a outro lado.',
       remarks: [
         ['“Esse cão come melhor do que eu.”', '“O meu come os restos. O meu marido, digo.”'],
         ['“Um cão num apartamento. Que pena.”', '“O meu está preso, mas ao ar livre. Até ladra de contente.”'],

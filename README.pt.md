@@ -75,8 +75,8 @@ Cada um tem uma coisa que ajuda e outra que não. E as vizinhas têm comentário
 | **A de Erasmus** | os comentários custam metade e não apagam nada | não consegue responder |
 | **O prestável** | carregar quase não lhe custa | os aproveitadores veem-no de longe |
 | **O da tuba** | as vizinhas tapam os ouvidos | ocupa o passeio de dois |
-| **Inês** | é a mais rápida | precisa das rampas amarelas |
-| **Bia e Biscoito** | o Biscoito trata dos gatos | as vizinhas vigiam mais tempo |
+| **A apressada** | é a mais rápida | anda sobre rodas, e precisa das rampas amarelas |
+| **A do cão** | o cão trata dos gatos | as vizinhas vigiam mais tempo |
 | **O emigrante, em agosto** | mais paciência do que ninguém | os azares custam o dobro |
 | **Pai Natal, até 25 de dezembro** | uma prenda para o primeiro aproveitador | grande e vagaroso |
 
@@ -95,7 +95,7 @@ A rua segue a descida verdadeira desde a Câmara, com um terço do comprimento: 
 É um fork do [Marginal](https://github.com/hugoguh/marginal), um jogo sobre os carros estacionados nos passeios dos Açores. Os carros estacionados, os sinais da câmara, as coroas e os poderes das personagens ficaram por lá.
 
 - **Feito:** as superstições, os aproveitadores, as coscuvilheiras, as velhotas, as ideias, a cidade, os cartazes, o caminho até ao Instituto Horizonte e o nome.
-- **Ainda do Marginal:** a Inês, a Bia e o Biscoito, o Pai Natal, o trânsito na estrada e as casas que ocupam o passeio todo, onde se entra por uma porta e se sai pela outra.
+- **Ainda do Marginal:** a apressada, a do cão, o Pai Natal, o trânsito na estrada e as casas que ocupam o passeio todo, onde se entra por uma porta e se sai pela outra.
 - **No código, mas fora desta rua:** tudo o que tem a ver com carros estacionados, e as outras personagens do Marginal. O destino `bakery` ainda o usa, tal como os testes.
 - **A seguir:** mais Lamego, e afinar a dificuldade com quem nunca jogou.
 
