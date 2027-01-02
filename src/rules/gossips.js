@@ -40,6 +40,8 @@ export function createGossips({ G, S, W, say, hurt, soothe, streak, endStreak, b
   const answer = (how) => {
     const c = G.chat;
     if (!c || !c.open) return false;
+    /* somebody with answers of her own: see guests.js. Whoever has no words for it can still only nod */
+    if (c.reply) return how !== 'nod' && W.mute ? false : c.reply(how);
     /* no words for that, in this language */
     if (how !== 'nod' && W.mute) return false;
     const { id, n } = c;

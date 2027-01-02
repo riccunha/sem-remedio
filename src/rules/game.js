@@ -85,6 +85,8 @@ export function create(opts = {}) {
     given: 0,
     shields: W.brings ? [W.brings] : [],
     found: 0,
+    /* the special character of this street, once you have come across her */
+    met: null,
     streak: 0,
     bestStreak: 0,
     bonus: 0,
@@ -199,7 +201,7 @@ export function create(opts = {}) {
     if (G.untimed) G.unhurried = true;
     /* while a sign comes down, the clock and your patience wait */
     if (G.show > 0) G.show = Math.max(0, G.show - dt);
-    else if (!G.untimed) G.left = Math.max(0, G.left - dt);
+    else if (!G.untimed && !G.chat?.guest) G.left = Math.max(0, G.left - dt);
     if (G.lock > 0) G.lock = Math.max(0, G.lock - dt);
     restWalking(dt);
     restTraffic(dt);
@@ -209,15 +211,19 @@ export function create(opts = {}) {
     else {
       walk(inp, dt);
       look();
-      stepOmens();
-      stepAskers(dt);
       stepGuest(dt);
-      stepGossips(dt);
-      stepWindows();
+      /* while the critic has you, the rest of the street waits */
+      const held = !!G.chat?.guest;
+      if (!held) {
+        stepOmens();
+        stepAskers(dt);
+        stepGossips(dt);
+        stepWindows();
+      }
       stepThings();
       /* on a zebra crossing you are where you should be: only the honking wears you down */
       const crossing = !G.cliff && crossingUnderfoot() !== undefined;
-      if (!crossing) feel(-idle * dt);
+      if (!crossing && !held) feel(-idle * dt);
       if (G.onRoad && !crossing) {
         G.roadTime += dt;
         feel(-TUNE.drain.road * (W.roadCost || 1) * dt);

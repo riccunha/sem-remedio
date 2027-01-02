@@ -130,7 +130,8 @@ export function createHud({ onAction, onPowerReady }) {
         on = reply ? chat.open : !!can[shown],
         /* the phone button says who will answer */
         who = name === 'call' && on && i18n.words.callTo[can.callTo],
-        label = who || i18n.words.act[shown];
+        /* the critic is not one of the older ladies */
+        label = who || i18n.words.act[shown === 'back' && chat.guest ? 'you' : shown];
       b.hidden = !!G.S.noParking && !door && !reply;
       if (b.lastChild.textContent !== label) {
         write(b.lastChild, label);
@@ -150,7 +151,7 @@ export function createHud({ onAction, onPowerReady }) {
   function moment({ chat, untimed, W }) {
     const box = $('moment'),
       [right, now] = box.children;
-    box.hidden = !chat?.open || !!W.mute;
+    box.hidden = !chat?.open || !!chat.guest || !!W.mute;
     if (box.hidden) return;
     right.style.left = (untimed ? 0 : chat.from * 100) + '%';
     right.style.width = (untimed ? 1 : chat.to - chat.from) * 100 + '%';

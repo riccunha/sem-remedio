@@ -243,12 +243,18 @@ export function createReactions(kit) {
     sneak() {
       puff(myPlace().x, 0.4, myPlace().z, 4, 1.2);
     },
+    grade({ who }) {
+      const p = guestPlace();
+      if (who === 'looks') bubble(say.wait, p.x, 2.7, p.z, 1.6);
+      else if (who === 'you' || who === 'them') jolt(0.06);
+    },
     diva({ does }) {
       const p = guestPlace();
       if (does === 'faint') {
         bubble(say.faint, p.x, 2.4, p.z, 1.6);
         puff(p.x - 0.6, 0.4, p.z + 0.3, 6, 1.4);
       } else if (does === 'hide') bubble(say.notme, p.x, 2.4, p.z, 1.6);
+      else if (does === 'follow') bubble(say.sigh, p.x, 2.4, p.z, 1.8);
     },
     ask({ id }) {
       const p = askerPlace(id);

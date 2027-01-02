@@ -43,7 +43,7 @@ content  →  rules  →  events  →  view, sound, narrator
 | `things.js` | picking things up, ideas that go out, and what takes a blow for you |
 | `windows.js` | the old lady: when she looks, what she cannot see, and who she tells |
 | `gossips.js` | the three neighbors: when they watch, when they whisper, their remarks and your answers |
-| `guests.js` | two people who turn up on some streets only, for whoever notices. How often: `guest` in `tune.js` |
+| `guests.js` | the two special characters, on some streets only: the critic, who stops you with `G.chat.guest`, and the diva. How often and how long: `guest` in `tune.js` |
 | `traffic.js` | moving cars, and whether they stop at a crossing |
 
 `street.js` builds a street from blocks, `tune.js` has the numbers, `events.js` the list of events.
@@ -73,6 +73,7 @@ content  →  rules  →  events  →  view, sound, narrator
 | make it easier or harder, or change the points | `src/rules/tune.js` |
 | add a file the game loads | also list it in `FILES` in `sw.js`, or it is missing without a connection |
 | choose what is in this release | `src/content/release.js`: which characters and errands players see |
+| change what the special characters say, or how they are announced | `say.grade`, `say.diva` and `special` in the words, and `src/ui/specials.js` for the banner and the collection |
 | change the colors | sky, light, houses, stone and flowers: the town's folder. Cars: `src/content/looks.js` |
 | change the pixel filter | `src/view/post.js` (outlines, glow, palette) |
 | change the silly titles at the end | `src/content/titles.js`, and `titles` in the words |
@@ -108,7 +109,7 @@ A street is made from a number (the seed). Each block has dice of its own, so ch
 | `askers.js` | freeloaders, those who wait for the load, and the load (comes before the character) |
 | `things.js`, `windows.js` | what lies on the sidewalk and the ideas above your head, and the old ladies (come before the character) |
 | `gossips.js` | the three neighbors (comes before the character) |
-| `guests.js` | the two who turn up now and then |
+| `guests.js` | the two special characters, and the grades over the neighbors |
 | `billboards.js` | the tourism boards and their photos |
 
 Names you will meet: `T` is three.js, `G` is the running game, `S` or `street` is the street, `m` is a mesh being built, `hx` and `hz` are half a length and half a width. Characters draw themselves with the same kit, so their files need no imports and also load in Node.

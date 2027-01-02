@@ -79,13 +79,25 @@ export default {
     rude: ['“Que modos!” Vão contar esta até à Páscoa.', 'Fora de tempo. Agora a falta de educação é sua.'],
     released: ['Pode seguir. Agora já têm assunto.', '“Vá lá, não prendemos mais.” Já prenderam.'],
     sneak: ['Passou de mansinho. Oficialmente, nunca aqui esteve.', 'Ninguém deu por si. Vão achar isso muito suspeito.'],
-    grade: { them: '“Dois. Amadoras.” Até elas acharam exagerado. Já ninguém quer saber de quem passa.' },
+    grade: {
+      looks: '“Espere aí. Deixe-me olhar bem para si.”',
+      you: [
+        '“Andar: quatro. Até parece que vai para algum lado.”',
+        '“Roupa: três. E ninguém em casa lhe disse nada?”',
+        '“Atitude: dois. Noto-lhe sintomas de opinião própria.”',
+      ],
+      asks: '“Média: três. Não é julgar, é a minha opinião. Tem alguma coisa a dizer?”',
+      nod: '“Reconhecer já ajuda.” Subiu-lhe a nota meio valor, e disse que foi por simpatia.',
+      over: '“Amadoras.” Até elas acharam exagerado. Já ninguém quer saber de quem passa.',
+    },
     diva: {
+      near: '“Não olhe para mim!” E mudou de pose, para se ver melhor.',
       faint: [
         '“Ai, que me dá uma coisa!” Não reparou. Ela reparou que não reparou.',
         'Desmaiou outra vez. Mais à frente, para se ver melhor.',
         'Desmaiou três vezes. Ninguém bateu palmas.',
       ],
+      follow: ['Vem alguém atrás de si, a suspirar. Cada vez mais alto.', 'Lá vem ela outra vez. E o holofote também.'],
     },
     dodge: ['Escapou. O favor continua à procura de alguém.', 'Fez que não ouviu. De mestre.', '“Tanta pressa!” Ouviu-se na rua toda.'],
     person: ['Foi contra alguém que só ali estava.'],

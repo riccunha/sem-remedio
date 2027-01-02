@@ -825,7 +825,7 @@ legend {
   }
   #say {
     font-size: 18px;
-    bottom: calc(94px + env(safe-area-inset-bottom));
+    bottom: calc(112px + env(safe-area-inset-bottom));
     padding: 6px 14px 8px;
   }
   #gap b {
@@ -1028,5 +1028,120 @@ p.meter {
 @media (hover: none) and (pointer: coarse) and (max-width: 640px) {
   .keys {
     display: none;
+  }
+}
+/* special characters: they are extra, and look like it. A banner in the street, and the collection under the characters */
+#special {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translate(-50%, -24px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 11px 10px;
+  box-shadow:
+    0 0 0 3px var(--gold),
+    0 0 0 6px var(--deep);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0.25s;
+}
+#special.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+#special img,
+.sp img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  image-rendering: pixelated;
+}
+#special i,
+.sp i {
+  flex: none;
+  background: #5a3f86;
+  box-shadow: 0 0 0 3px var(--deep);
+}
+#special div,
+.sp div {
+  display: grid;
+  line-height: 1.15;
+}
+#special b {
+  font-size: 24px;
+}
+#special span {
+  font-size: 16px;
+  color: #ffd978;
+  white-space: nowrap;
+}
+#specials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(236px, 1fr));
+  gap: 10px 14px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 3px solid var(--gold);
+}
+#specials h3,
+#specials p {
+  grid-column: 1/-1;
+  margin: 0;
+}
+#specials h3 {
+  font-size: 22px;
+  color: var(--gold);
+}
+#specials p {
+  font-size: 17px;
+  color: var(--soft);
+}
+.sp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: var(--deep);
+}
+.sp b {
+  font-size: 20px;
+}
+.sp span {
+  font-size: 16px;
+  color: var(--soft);
+}
+.unknown img {
+  filter: brightness(0);
+}
+.unknown i {
+  background: #6b6f96;
+}
+/* below the clock and the buttons, where there is no room beside them */
+@media (max-width: 820px) {
+  #special {
+    top: 134px;
+  }
+}
+@media (max-width: 640px) {
+  #special {
+    top: 224px;
+  }
+}
+/* a small phone held sideways: under your own panel, and above the line being said */
+@media (max-height: 520px) and (max-width: 820px) {
+  #special {
+    left: var(--pad);
+    top: 100px;
+    padding: 5px 12px 6px 6px;
+    transform: translate(0, -12px);
+  }
+  #special.on {
+    transform: none;
   }
 }

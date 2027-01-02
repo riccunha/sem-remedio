@@ -88,10 +88,31 @@ export const TUNE = {
     comeback: 5,
     moment: { from: 0.42, more: 0.28, wide: 0.16, steady: 0.3 },
   },
-  /* the two who turn up now and then, each on one street in `rare`. sees: they notice you this many meters before. turns: and
-     the critic turns to the neighbors this close to her. close: nearer the wall than this is right up to the diva. passed,
-     gone: past her by this much she faints, and gets up again. runs: meters a second. apart: between two faints, at least */
-  guest: { rare: 6, wall: -2.25, sees: 5.5, turns: 1.6, close: -1.75, passed: 0.7, gone: 3.5, runs: 9, gutter: 0.5, apart: 18 },
+  /* the two special characters, each on about one street in `rare`. sees: they notice you this many meters before.
+     The critic. stops: this close, she has you. each: seconds for one grade. waits: for what you have to say. answer: her
+     answer to that. shock: and the neighbors need this long to believe theirs.
+     The diva. close: nearer the wall than this is right up to her. passed, gone: past her by this much she faints, and gets up
+     again. behind: meters between you when she comes after you, at `hurries` meters a second at most. tires: after so many
+     meters she runs ahead, `runs` meters a second. apart: between two faints, at least */
+  guest: {
+    rare: 3.2,
+    wall: -2.25,
+    sees: 5.5,
+    stops: 1.4,
+    each: 3,
+    waits: 6,
+    answer: 2.8,
+    shock: 2.2,
+    close: -1.75,
+    passed: 0.7,
+    gone: 3.5,
+    behind: 2,
+    hurries: 4.5,
+    tires: 9,
+    runs: 9,
+    gutter: 0.5,
+    apart: 18,
+  },
   /* an old lady with nothing to do but look. lead: she hears you this many seconds of walking away. warn: seconds until she
      has her elbows on the cushion. looks: for how long. half: how far she sees along the street, each way.
      blind: closer to her wall than this she sees nothing. greets: patience from her for somebody she went to school with */

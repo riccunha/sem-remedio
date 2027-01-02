@@ -53,7 +53,7 @@ export default {
   pause: 'Pausa',
   gap: 'Passeio livre',
   tooNarrow: 'Estreito demais para ti',
-  act: { enter: 'Entrar', crown: 'Coroar', power: 'Poder', call: 'Ligar', favor: 'Favor', nod: 'Pois é, pois é', back: 'E a senhora?' },
+  act: { enter: 'Entrar', crown: 'Coroar', power: 'Poder', call: 'Ligar', favor: 'Favor', nod: 'Pois é, pois é', back: 'E a senhora?', you: 'E tu?' },
   plank: 'A prancha ainda aguenta',
   callTo: { police: 'Polícia', council: 'Câmara', end: 'Câmara' },
   phone: {
@@ -233,20 +233,33 @@ export default {
     rude: ['“Que modos!” Vão contar esta até à Páscoa.', 'Fora de tempo. Agora a falta de educação é tua.'],
     released: ['Deixaram-te ir. Agora já têm assunto.', '“Vai lá, não te prendemos mais.” Já prenderam.'],
     sneak: ['Passaste de mansinho. Oficialmente, nunca aqui estiveste.', 'Ninguém te viu. Vão achar isso muito suspeito.'],
-    /* the critic, holding up a grade for you and then for the neighbors */
+    /* the critic: one grade for each thing that is wrong with you, and then the neighbors */
     grade: {
-      you: '“Três. Não é julgar, é a minha opinião.”',
-      them: '“Dois. Amadoras.” Até elas acharam exagerado. Já ninguém quer saber de ti.',
+      looks: '“Espera aí. Deixa-me olhar bem para ti.”',
+      you: [
+        '“Andar: quatro. Até parece que vais para algum lado.”',
+        '“Roupa: três. E ninguém em casa te disse nada?”',
+        '“Atitude: dois. Noto-te sintomas de opinião própria.”',
+      ],
+      asks: '“Média: três. Não é julgar, é a minha opinião. Tens alguma coisa a dizer?”',
+      nod: '“Reconhecer já ajuda.” Subiu-te a nota meio valor, e disse que foi por simpatia.',
+      back: '“Eu? Dez. Fui eu que corrigi.”',
+      road: '“A fugir pela estrada, para não ter nota? Zero.”',
+      them: '“E aquelas três? Dois, um e dois. Ali já não há tratamento.”',
+      over: '“Amadoras.” Até elas acharam exagerado. Já ninguém quer saber de ti.',
     },
     diva: {
       pose: '“Eu não digo nada a ninguém. Mas reparem bem em mim.”',
+      near: '“Não olhes para mim!” E mudou de pose, para se ver melhor.',
       faint: [
         '“Ai, que me dá uma coisa!” Não reparaste. Ela reparou que não reparaste.',
         'Desmaiou outra vez. Mais à frente, para se ver melhor.',
         'Desmaiou três vezes. Ninguém bateu palmas.',
       ],
+      /* she comes after you, and when you turn around it was not her */
+      follow: ['Vem alguém atrás de ti, a suspirar. Cada vez mais alto.', 'Lá vem ela outra vez. E o holofote também.'],
+      hide: ['“Quem, eu? Eu nem estava aqui.”', 'Pôs-se a olhar para a parede. O holofote é que não disfarça.'],
       stir: '“Não fui eu que disse, foi o que ouvi.” Ficaram a discutir umas com as outras.',
-      hide: '“Quem, eu? Eu nem estava aqui.”',
     },
     dodge: ['Escapaste. O favor continua à procura de alguém.', 'Fizeste que não ouviste. De mestre.', '“Tanta pressa!” Ouviu-se na rua toda.'],
     person: ['Foste contra alguém que só ali estava.'],
@@ -289,7 +302,26 @@ export default {
     saint: 'Uma paz de alma. Sem coroas nem comentários',
     pedestrian: 'Um peão, espécie em vias de extinção',
   },
+  /* the two special characters: the banner when one turns up, and the collection under the characters */
+  special: {
+    title: 'Personagem especial',
+    fresh: 'Encontrada!',
+    again: 'Cá está ela outra vez.',
+    list: 'Personagens especiais',
+    about: 'Não se escolhem: aparecem em algumas ruas, e não tiram paciência nem tempo. Encontra as duas.',
+    critic: {
+      name: 'A Moderna',
+      hint: 'Dá notas a toda a gente, sem ninguém ter pedido.',
+      known: 'Deu-se dez. A ti, logo se vê.',
+    },
+    diva: {
+      name: 'A Diva',
+      hint: 'Anda sempre com um holofote em cima. Ninguém sabe quem o paga.',
+      known: 'Nunca esteve ali. Nem andou atrás de ti.',
+    },
+  },
   stats: {
+    special: 'Personagem especial',
     score: 'Pontos',
     crowns: 'Reis coroados',
     ideas: 'Ideias acesas',
@@ -318,9 +350,9 @@ export default {
   homeandroid: 'Android: menu ⋮ e depois «Adicionar ao ecrã principal» ou «Instalar».',
   newTitle: 'Novidades',
   news: {
+    '0.21.0': 'Há duas personagens especiais à solta pela rua. Vê se as encontras.',
     '0.20.1': 'Duas pessoas passaram a ter o nome que a rua lhes dá: a apressada e a do cão.',
     '0.20.0': 'Há gente nova para levar a pé. As vizinhas têm qualquer coisa a dizer de cada uma.',
-    '0.19.0': 'Em algumas ruas há mais para ver. Não vem nas instruções.',
   },
   howto: [
     'Chega a horas, e antes de perderes a paciência.',
@@ -400,6 +432,8 @@ export default {
       thanks: 'ATÉ QUE ENFIM!',
       hey: 'EI!',
       faint: 'AI, AI!',
+      wait: 'ESPERA AÍ!',
+      sigh: 'AAAI...',
       notme: 'NÃO FUI EU!',
       home: 'DESISTO!',
     },

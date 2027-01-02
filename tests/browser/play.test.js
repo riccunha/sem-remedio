@@ -174,6 +174,43 @@ test('a plain tap counts once', async () => {
   await context.close();
 });
 
+/* street 8 has the critic, just before the first neighbors */
+const meetTheCritic = async (page, who = 'blue') => {
+  await page.evaluate((id) => globalThis.Game.begin(id, 8), who);
+  await showing(page, 'play');
+  await page.evaluate(() => {
+    const { G } = globalThis.Game;
+    G.S.askers.length = G.S.windows.length = G.S.omens.length = 0;
+    G.x = G.S.guest.x - 1.2;
+    G.z = -1.2;
+  });
+  await page.waitForFunction(() => globalThis.Game.G.S.guest.mood === 'you' && document.getElementById('special').classList.contains('on'));
+  await page.waitForTimeout(500);
+};
+for (const [name, size] of Object.entries(SCREENS))
+  test(`a special character is announced, and covers nothing (${name})`, async () => {
+    const { page, context, errors } = await open({ size, touch: size[0] < 1200 });
+    await meetTheCritic(page);
+    assert.deepEqual(await clashes(page, ['#acts button', '#bView', '#bSound', '#bPause', '.me', '.info', '#special', '#say.on']), []);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+test('whoever has been found stays in the collection, and the other one is only a shape', async () => {
+  const { page, context, errors } = await open();
+  const names = () => page.locator('#specials b').allTextContents();
+  await page.locator('#bPlay').click();
+  assert.deepEqual(await names(), ['???', '???']);
+  await meetTheCritic(page);
+  await page.locator('#a-power').click();
+  await page.waitForFunction(() => globalThis.Game.G.S.guest.mood === 'back');
+  await page.reload();
+  await showing(page, 'title');
+  await page.locator('#bPlay').click();
+  assert.deepEqual(await names(), ['The Modern One', '???']);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('keys 1 to 4 do what the buttons do', async () => {
   const { page, context } = await open();
   for (const [key, name] of [

@@ -1,5 +1,6 @@
 /* The screens around the game: title, choosing, the end, and everything that must change with the language. */
 import { $, all, el, store } from './dom.js';
+import { foundOf } from './specials.js';
 import { i18n, LANGUAGES } from './i18n.js';
 import { CHARACTERS, lineUp } from '../content/characters/index.js';
 import { titleFor } from '../content/titles.js';
@@ -33,7 +34,7 @@ const line = () =>
     new Date(),
   );
 
-export function createScreens({ goal, onGoal, onChoose }) {
+export function createScreens({ goal, onGoal, onChoose, onList }) {
   function cards() {
     $('cards').replaceChildren(
       ...line().map((c) => {
@@ -93,6 +94,7 @@ export function createScreens({ goal, onGoal, onChoose }) {
       for (const list of all('.keys')) list.replaceChildren(...L.keys.flatMap(([key, use]) => [el('b', key), el('span', use)]));
     },
     choose() {
+      onList();
       show('choose');
       $('cards').firstElementChild.focus({ preventScroll: true });
     },
@@ -111,6 +113,7 @@ export function createScreens({ goal, onGoal, onChoose }) {
         [L.stats.streak, G.bestStreak],
       ];
       if (!G.S.noParking) rows.push([L.stats.narrow, narrowest(G)]);
+      if (G.met) rows.push([L.stats.special, `${L.special[G.met].name} (${foundOf()})`]);
       if (G.omens) rows.push([L.stats.omens, G.omens]);
       if (G.seen) rows.push([L.stats.seen, G.seen]);
       if (G.questions) rows.push([L.stats.questions, G.questions]);
