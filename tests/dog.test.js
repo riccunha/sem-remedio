@@ -1,4 +1,4 @@
-/* Biscuit. */
+/* The dog. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dogSpot } from '../src/content/characters/walker.js';

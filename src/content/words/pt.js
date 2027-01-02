@@ -318,9 +318,9 @@ export default {
   homeandroid: 'Android: menu ⋮ e depois «Adicionar ao ecrã principal» ou «Instalar».',
   newTitle: 'Novidades',
   news: {
+    '0.20.1': 'Duas pessoas passaram a ter o nome que a rua lhes dá: a apressada e a do cão.',
     '0.20.0': 'Há gente nova para levar a pé. As vizinhas têm qualquer coisa a dizer de cada uma.',
     '0.19.0': 'Em algumas ruas há mais para ver. Não vem nas instruções.',
-    '0.18.0': 'Acabaram as medições do passeio. O que se passa aqui não se mede em centímetros.',
   },
   howto: [
     'Chega a horas, e antes de perderes a paciência.',

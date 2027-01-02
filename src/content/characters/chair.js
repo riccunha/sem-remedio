@@ -8,8 +8,8 @@ export default {
   powerTime: 2.5,
   words: {
     en: {
-      name: 'Ines',
-      kind: 'Wheelchair user',
+      name: 'The one in a hurry',
+      kind: 'Knows where every ramp is missing',
       power: 'Turbo push',
       joke: 'Needs ramps. So will the car.',
       after: 'You did not go back to the ramp. The car did.',
@@ -25,11 +25,11 @@ export default {
       say: { turbo: 'TURBO', parked: 'PARKED IT FOR YOU' },
     },
     pt: {
-      name: 'Inês',
-      kind: 'Anda em cadeira de rodas',
+      name: 'A apressada',
+      kind: 'Sabe onde falta cada rampa',
       power: 'Empurrão turbo',
       joke: 'Precisa de rampas. O carro também vai precisar.',
-      after: 'Não foi a Inês que voltou à rampa. Foi o carro.',
+      after: 'Não foste tu que voltaste à rampa. Foi o carro.',
       /* the answer to the garage question */
       garage: 'Eu também tenho rodas.',
       good: 'É a mais rápida de todos.',
